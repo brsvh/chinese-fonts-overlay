@@ -100,6 +100,7 @@
                 babelstone-jurchen-fonts
                 babelstone-khitan-fonts
                 babelstone-phagspa-fonts
+                babelstone-tangut-fonts
                 buttaiwan-fonts
                 chill-jinshu-fonts
                 chill-movable-type-fonts

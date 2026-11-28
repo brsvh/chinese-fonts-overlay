@@ -126,6 +126,22 @@ let
       phagspa-tibetan-b
     ];
 
+  babelstoneTangutPackages =
+    with babelstonePackages; [
+      tangut-components
+      tangut-hxm2004
+      tangut-kyc2006
+      tangut-lfw1986
+      tangut-lfw1986x
+      tangut-lfw1997
+      tangut-nishida1966
+      tangut-sofronov1968
+      tangut-wenhai
+      tangut-whyjindex
+      tangut-yinchuan
+      tangut-yinchuan-inverse
+    ];
+
   buttaiwanPackages = mkVendorPackages "buttaiwan";
 
   chillJinshuPackages = with chilltypePackages; [
@@ -375,6 +391,11 @@ in
     babelstonePackages.combine'
       "babelstone-phagspa-fonts"
       (drv: elem drv babelstonePhagspaPackages);
+
+  babelstone-tangut-fonts =
+    babelstonePackages.combine'
+      "babelstone-tangut-fonts"
+      (drv: elem drv babelstoneTangutPackages);
 
   buttaiwan-fonts = buttaiwanPackages.combine (
     _: true
