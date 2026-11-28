@@ -102,6 +102,7 @@
                 babelstone-ogham-fonts
                 babelstone-phagspa-fonts
                 babelstone-runic-fonts
+                babelstone-symbols-fonts
                 babelstone-tangut-fonts
                 buttaiwan-fonts
                 chill-jinshu-fonts
