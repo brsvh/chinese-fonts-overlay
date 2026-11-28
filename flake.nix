@@ -97,6 +97,7 @@
                 alimama-fonts
                 babelstone-fonts
                 babelstone-han-fonts
+                babelstone-jurchen-fonts
                 babelstone-phagspa-fonts
                 buttaiwan-fonts
                 chill-jinshu-fonts
