@@ -11,6 +11,15 @@
   #:export (pack-site unpack-site validate-release release-name))
 
 (define maximum-size 1000000000)
+(define maximum-files 1000000)
+
+(define sha256-regexp (make-regexp "^[0-9a-f]{64}$"))
+(define octal-regexp (make-regexp "^[0-7]+$"))
+(define manual-html-regexp (make-regexp "^manual/[A-Za-z0-9_-]+\\.html$"))
+(define preview-image-regexp
+  (make-regexp "^assets/images/[0-9a-f]{64}\\.webp$"))
+(define preview-manifest-regexp
+  (make-regexp "^assets/previews/[0-9a-f]{64}\\.json$"))
 
 (define (required-public-paths)
   "Return the required relative filenames for a complete public site."
@@ -23,16 +32,16 @@
   (unless condition (apply error message arguments)))
 
 (define (matches? pattern value)
-  "Match PATTERN against VALUE only when it is a string."
-  (and (string? value) (regexp-exec (make-regexp pattern) value)))
+  "Match compiled regexp PATTERN against VALUE only when it is a string."
+  (and (string? value) (regexp-exec pattern value)))
 
 (define (public-path? name)
   "Recognize a relative regular-file NAME permitted in the public archive."
-  (or (member name (required-public-paths))
-      (member name (commercial-font-names))
-      (matches? "^manual/[A-Za-z0-9_-]+\\.html$" name)
-      (matches? "^assets/images/[0-9a-f]{64}\\.webp$" name)
-      (matches? "^assets/previews/[0-9a-f]{64}\\.json$" name)))
+  (or (matches? preview-image-regexp name)
+      (matches? preview-manifest-regexp name)
+      (matches? manual-html-regexp name)
+      (member name (required-public-paths))
+      (member name (commercial-font-names))))
 
 (define (release-name manifest)
   "Return the immutable basename for a validated release MANIFEST."
@@ -50,7 +59,7 @@
            "Invalid release manifest fields")
   (require (and (equal? (jref manifest "schema") 1)
                 (valid-revision? (jref manifest "source"))
-                (matches? "^[0-9a-f]{64}$" (jref manifest "sha256")))
+                (matches? sha256-regexp (jref manifest "sha256")))
            "Invalid release identity")
   (for-each
    (lambda (key)
@@ -58,8 +67,9 @@
        (require (and (exact-integer? value) (< 0 value maximum-size))
                 "Invalid release size" key)))
    '("files" "size" "unpackedSize"))
-  (require (<= (length (required-public-paths)) (jref manifest "files") 100000)
-           "Invalid release file count")
+  (let ((files (jref manifest "files")))
+    (require (<= (length (required-public-paths)) files maximum-files)
+             "Invalid release file count" files maximum-files))
   manifest)
 
 (define (public-files directory)
@@ -96,10 +106,13 @@
   "Pack validated public output. DESTINATION must be a new owned directory."
   (require (valid-revision? source) "Invalid source revision")
   (let* ((files (public-files directory))
+         (count (length files))
          (size (fold (lambda (file total)
                        (+ total (stat:size (stat (string-append directory
                                                                 "/" file)))))
                      0 files)))
+    (require (<= (length (required-public-paths)) count maximum-files)
+             "Invalid release file count" count maximum-files)
     (require (< 0 size maximum-size) "Website exceeds Pages size limit")
     (require (equal? source
                      (jref (read-json (string-append directory "/catalog.json"))
@@ -145,7 +158,7 @@
                               ("sha256" . ,(file-digest archive))
                               ("size" . ,(stat:size (stat archive)))
                               ("unpackedSize" . ,size)
-                              ("files" . ,(length files)))))
+                              ("files" . ,count))))
                  (base (string-append destination "/" (release-name manifest))))
             (rename-file archive (string-append base ".tar.gz"))
             (write-json (string-append base ".json") manifest)
@@ -166,7 +179,7 @@
 (define (octal-field header start count)
   "Read an octal number from COUNT bytes of HEADER at byte offset START."
   (let ((text (string-trim-both (header-string header start count))))
-    (require (matches? "^[0-7]+$" text) "Invalid tar numeric field")
+    (require (matches? octal-regexp text) "Invalid tar numeric field")
     (string->number text 8)))
 
 (define (read-exactly port count)
@@ -178,13 +191,25 @@
 
 (define (zero-block? bytes)
   "Return true when every byte in the bytevector BYTES is zero."
-  (every zero? (bytevector->u8-list bytes)))
+  (let ((length (bytevector-length bytes)))
+    (let loop ((index 0))
+      (or (= index length)
+          (and (zero? (bytevector-u8-ref bytes index))
+               (loop (+ index 1)))))))
+
+(define (header-checksum header)
+  "Sum the unsigned bytes of tar HEADER after blanking the checksum field."
+  (let loop ((index 0) (total 0))
+    (if (= index 512)
+        total
+        (loop (+ index 1) (+ total (bytevector-u8-ref header index))))))
 
 (define (extract-files port destination manifest)
   "Extract bounded ustar data from PORT into the owned DESTINATION directory."
   ;; Only our regular-file ustar subset is accepted; no links, PAX overrides,
   ;; absolute paths, directories, duplicate entries or executable file modes.
-  (let ((seen (make-hash-table)))
+  (let ((seen (make-hash-table))
+        (directories (make-hash-table)))
     (let loop ((count 0) (total 0))
       (let ((header (read-exactly port 512)))
         (if (zero-block? header)
@@ -214,14 +239,17 @@
                        "Unsafe site archive entry" name)
               (do ((i 148 (+ i 1))) ((= i 156))
                 (bytevector-u8-set! header i 32))
-              (require (= checksum (apply + (bytevector->u8-list header)))
+              (require (= checksum (header-checksum header))
                        "Invalid tar checksum")
               (require (and (< (+ total size) maximum-size)
                             (<= (+ total size) (jref manifest "unpackedSize"))
                             (< count (jref manifest "files")))
                        "Site archive exceeds declared limits")
-              (let ((path (string-append destination "/" name)))
-                (mkdir-p (dirname path))
+              (let* ((path (string-append destination "/" name))
+                     (parent (dirname path)))
+                (unless (hash-ref directories parent)
+                  (mkdir-p parent)
+                  (hash-set! directories parent #t))
                 (call-with-output-file path
                   (lambda (output)
                     (let copy ((remaining size))

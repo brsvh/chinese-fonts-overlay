@@ -86,6 +86,17 @@
                               (string-append root "/bad"))))
               "digest or size mismatch")
              (not (file-exists? (string-append root "/bad")))))
+      (test-assert "Accept large catalog file counts within manifest bounds"
+        (and (equal? (validate-release (jset manifest "files" 250000))
+                     (jset manifest "files" 250000))
+             (string-contains
+              (failure-message
+               (lambda () (validate-release (jset manifest "files" 1))))
+              "Invalid release file count")
+             (string-contains
+              (failure-message
+               (lambda () (validate-release (jset manifest "files" 10000000))))
+              "Invalid release file count")))
       (let ((script (string-append public "/navigation.js"))
             (saved (string-append root "/navigation.js")))
         (dynamic-wind
