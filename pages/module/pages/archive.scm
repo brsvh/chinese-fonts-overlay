@@ -2,6 +2,7 @@
   #:use-module (chinese-fonts-overlay pages util)
   #:use-module (chinese-fonts-overlay pages presentation assets)
   #:use-module (chinese-fonts-overlay pages presentation fonts)
+  #:use-module (ice-9 format)
   #:use-module (ice-9 ftw)
   #:use-module (ice-9 popen)
   #:use-module (ice-9 regex)
@@ -24,7 +25,7 @@
 (define (required-public-paths)
   "Return the required relative filenames for a complete public site."
   (append (browser-assets)
-          '("index.html" "catalog.json" "previews.json"
+          '("index.html" "catalog.json"
             "manual/index.html" "manual/chinese-fonts-overlay.info")))
 
 (define (require condition message . arguments)
@@ -102,18 +103,48 @@
                "Incomplete commercial interface fonts"))
     files))
 
+(define (size-breakdown directory files)
+  "Return (total images previews manual other) byte counts for FILES."
+  (let loop ((rest files)
+             (total 0)
+             (images 0)
+             (previews 0)
+             (manual 0)
+             (other 0))
+    (if (null? rest)
+        (list total images previews manual other)
+        (let* ((file (car rest))
+               (bytes (stat:size (stat (string-append directory "/" file)))))
+          (cond
+           ((string-prefix? "assets/images/" file)
+            (loop (cdr rest) (+ total bytes) (+ images bytes)
+                  previews manual other))
+           ((string-prefix? "assets/previews/" file)
+            (loop (cdr rest) (+ total bytes) images
+                  (+ previews bytes) manual other))
+           ((string-prefix? "manual/" file)
+            (loop (cdr rest) (+ total bytes) images
+                  previews (+ manual bytes) other))
+           (else
+            (loop (cdr rest) (+ total bytes) images
+                  previews manual (+ other bytes))))))))
+
 (define (pack-site directory source destination)
   "Pack validated public output. DESTINATION must be a new owned directory."
   (require (valid-revision? source) "Invalid source revision")
   (let* ((files (public-files directory))
          (count (length files))
-         (size (fold (lambda (file total)
-                       (+ total (stat:size (stat (string-append directory
-                                                                "/" file)))))
-                     0 files)))
+         (sizes (size-breakdown directory files))
+         (size (car sizes)))
+    (format
+     (current-error-port)
+     "Archive: ~a files, ~a bytes (images ~a, previews ~a, manual ~a, other ~a)~%"
+     count size (list-ref sizes 1) (list-ref sizes 2)
+     (list-ref sizes 3) (list-ref sizes 4))
     (require (<= (length (required-public-paths)) count maximum-files)
              "Invalid release file count" count maximum-files)
-    (require (< 0 size maximum-size) "Website exceeds Pages size limit")
+    (require (< 0 size maximum-size)
+             "Website exceeds Pages size limit" size maximum-size)
     (require (equal? source
                      (jref (read-json (string-append directory "/catalog.json"))
                            "sourceRevision"))

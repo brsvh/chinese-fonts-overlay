@@ -24,7 +24,9 @@
             append-child!
             observe!
             json-parse
-            json-object
+            json-array
+            json-at
+            json-length
             json-text
             json-has
             current-url
@@ -151,9 +153,17 @@
   "json" "parse"
   (ref string) -> (ref extern))
 
-(define-foreign json-object
-  "json" "object"
+(define-foreign json-array
+  "json" "array"
   (ref extern) (ref string) -> (ref extern))
+
+(define-foreign json-at
+  "json" "at"
+  (ref extern) i32 -> (ref string))
+
+(define-foreign json-length
+  "json" "length"
+  (ref extern) -> i32)
 
 (define-foreign json-text
   "json" "text"

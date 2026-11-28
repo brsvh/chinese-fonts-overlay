@@ -3,10 +3,21 @@
   #:use-module (chinese-fonts-overlay pages preview samples)
   #:use-module ((chinese-fonts-overlay pages presentation layout)
                 #:select (source-repository))
+  #:use-module (ice-9 regex)
   #:use-module (json)
   #:use-module (srfi srfi-1)
   #:use-module (web uri)
-  #:export (index-preview-manifests! write-public-catalog!))
+  #:export (sample-image-digest index-preview-manifests! write-public-catalog!))
+
+(define sample-image-url-regexp
+  (make-regexp "^assets/images/([0-9a-f]{64})\\.webp$"))
+
+(define (sample-image-digest url)
+  "Extract the 64-character hex digest from a prepared sample image URL."
+  (let ((found (and (string? url) (regexp-exec sample-image-url-regexp url))))
+    (unless found
+      (error "Unexpected sample image URL" url))
+    (match:substring found 1)))
 
 (define (merge object fields)
   "Return OBJECT extended with the public FIELDS."
@@ -25,9 +36,27 @@
              (else "unknown"))))
         (if (null? licenses) '(()) licenses))))
 
+(define (compact-sample tag sample)
+  "Encode SAMPLE for TAG as #(digest width height) or with a text index."
+  (let* ((digest (sample-image-digest (jref sample "url")))
+         (width (jref sample "width"))
+         (height (jref sample "height"))
+         (text (jref sample "text"))
+         (index (list-index (lambda (choice) (string=? (car choice) text))
+                            (candidates tag))))
+    (unless index
+      (error "Sample text does not match language candidates" tag text))
+    (if (zero? index)
+        (vector digest width height)
+        (vector digest width height index))))
+
 (define (write-face-manifest! face destination)
-  "Write one public face manifest and attach its content-addressed URL."
-  (let* ((content (scm->json-string `(("samples" . ,(jref face "samples")))))
+  "Write one compact public face manifest and attach its content-addressed URL."
+  (let* ((compact
+          (map (lambda (entry)
+                 (cons (car entry) (compact-sample (car entry) (cdr entry))))
+               (jref face "samples")))
+         (content (scm->json-string compact))
          (name
           (string-append "assets/previews/" (text-digest content) ".json")))
     (let ((path (string-append destination "/" name)))

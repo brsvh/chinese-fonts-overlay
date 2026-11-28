@@ -121,10 +121,18 @@ function catalogImports(view, pushURL) {
 
     json: {
       parse: (text) => JSON.parse(text),
-      object: (value, key) =>
-        value !== null && typeof value === 'object' && Object.hasOwn(value, key)
-          ? (value[key] ?? {})
-          : {},
+      array: (value, key) =>
+        value !== null &&
+        typeof value === 'object' &&
+        Object.hasOwn(value, key) &&
+        Array.isArray(value[key])
+          ? value[key]
+          : [],
+      at: (value, index) =>
+        Array.isArray(value) && index >= 0 && index < value.length
+          ? String(value[index] ?? '')
+          : '',
+      length: (value) => (Array.isArray(value) ? value.length : 0),
       text: (value, key) =>
         value !== null && typeof value === 'object' && Object.hasOwn(value, key)
           ? String(value[key] ?? '')

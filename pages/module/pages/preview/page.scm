@@ -1,5 +1,7 @@
 (define-module (chinese-fonts-overlay pages preview page)
   #:use-module (chinese-fonts-overlay pages util)
+  #:use-module ((chinese-fonts-overlay pages preview catalog)
+                #:select (sample-image-digest))
   #:use-module (chinese-fonts-overlay pages preview samples)
   #:use-module (chinese-fonts-overlay pages presentation layout)
   #:use-module (ice-9 format)
@@ -22,7 +24,7 @@
   `(svg (@ (aria-hidden "true") (viewBox "0 0 24 24"))
         (use (@ (href ,(string-append "#icon-" name))) "")))
 
-(define (preview-html face cover?)
+(define (preview-html face cover? image-base)
   "Render a face's default sample and hooks for language-specific enhancement."
   (let* ((tag (jref face "defaultLanguage"))
          (sample (jref (jref face "samples") tag))
@@ -44,7 +46,11 @@
                            (tabindex "0")
                            (role "region")
                            (aria-label "字体预览，可横向滚动"))
-                        (img (@ (src ,(jref sample "url"))
+                        (img (@ (src
+                                 ,(string-append
+                                   image-base
+                                   (sample-image-digest (jref sample "url"))
+                                   ".webp"))
                                 (alt ,(string-append
                                        name
                                        "："
@@ -108,7 +114,7 @@
                      `(li (a (@ (href ,url)) (span ,url) ,(icon "arrow"))))
                    urls)))))))
 
-(define (package-html package notice-level-labels)
+(define (package-html package notice-level-labels image-base)
   "Render a package with localized notices, font disclosures and source links."
   (let* ((p (lambda (key) (jref package key)))
          (faces (jarray (jref (p "preview") "faces")))
@@ -146,8 +152,8 @@
        (details
         (@ (class "face-list"))
         (summary ,(format #f "~a 款字体" (length faces)) ,(icon "down"))
-        ,@(map (lambda (face) (preview-html face #f)) faces))
-       ,(preview-html (p "cover") #t)
+        ,@(map (lambda (face) (preview-html face #f image-base)) faces))
+       ,(preview-html (p "cover") #t image-base)
        (div (@ (class "row-bottom"))
             (button
              (@ (class "btn btn-ghost btn-xs copy-package")
@@ -309,7 +315,14 @@
         (substring name (+ start 1) end)
         name)))
 
-(define (write-preview-page! catalog destination)
+(define (sample-texts-map languages)
+  "Build candidate sample-text arrays for every language present plus unknown."
+  (map (lambda (tag)
+         (cons tag (list->vector (map car (candidates tag)))))
+       (delete-duplicates (append (map car languages) '("unknown")))))
+
+(define* (write-preview-page! catalog destination
+                              #:optional (image-base "assets/images/"))
   "Write the interactive preview page with readable static package cards."
   (let* ((packages (jarray (jref catalog "packages")))
          (languages (jref catalog "languageLabels"))
@@ -361,11 +374,20 @@
                  (string-replace-substring (scm->json-string languages)
                                            "<" "\\u003c")
                  "</script>"))
+            ("<!-- sample-texts -->"
+             . ,(string-append
+                 "<script id=\"sample-texts\" type=\"application/json\""
+                 " data-image-base=\"" image-base "\">"
+                 (string-replace-substring
+                  (scm->json-string (sample-texts-map languages))
+                  "<" "\\u003c")
+                 "</script>"))
             ("<!-- packages -->"
              . ,(string-join
                  (map (lambda (package)
                         (package-html package
-                                      (jref catalog "noticeLevelLabels")))
+                                      (jref catalog "noticeLevelLabels")
+                                      image-base))
                       packages)
                  "\n"))))
          (page (substitute-template (read-text (web-file "index.html"))

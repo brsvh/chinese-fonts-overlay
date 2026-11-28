@@ -20,6 +20,7 @@ SYSTEM ?=
 export MAKEINFO
 REFERENCE ?=
 WEBFONTS_DIR ?=
+IMAGE_BASE_URL ?=
 export PACKAGES WEBFONTS_DIR
 
 override BUILD_DIR := $(abspath $(BUILD_DIR))
@@ -55,7 +56,7 @@ all: $(NATIVE) $(ASSETS) inputs manual interface
 	$(SCHEME_ENV) $(SCHEME) "$(SOURCE_DIR)/build-aux/build.scm" \
 	  "$(SOURCE_DIR)" "$(BUILD_DIR)" "$(CACHE_DIR)" \
 	  "$(CATALOG)" "$(FONT_INPUTS)" "$(SOURCE_REVISION)" \
-	  "$(abspath $(MANUAL))"
+	  "$(abspath $(MANUAL))" "$(IMAGE_BASE_URL)"
 
 manual: | $(BUILD_DIR)
 ifeq ($(origin MANUAL),file)

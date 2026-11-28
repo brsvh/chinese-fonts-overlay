@@ -8,21 +8,36 @@
   #:use-module (chinese-fonts-overlay pages presentation assets)
   #:use-module (chinese-fonts-overlay pages presentation fonts)
   #:use-module (chinese-fonts-overlay pages presentation layout)
+  #:use-module (ice-9 regex)
   #:export (build-site))
 
-(define (assemble-site! catalog prepared manual output revision)
+(define external-image-base-regexp
+  (make-regexp "^https://[A-Za-z0-9.-]+(:[0-9]+)?(/[A-Za-z0-9._~-]+)*/$"))
+
+(define (valid-image-base-url? value)
+  "Accept empty local mode or an explicit HTTPS URL ending in a slash."
+  (and (string? value)
+       (or (string-null? value)
+           (and (if (regexp-exec external-image-base-regexp value) #t #f)
+                (not (string-contains value "/./"))
+                (not (string-contains value "/../"))))))
+
+(define (assemble-site! catalog prepared manual output revision image-base-url)
   "Assemble the prepared previews, manual and browser assets in OUTPUT."
-  (for-each
-   (lambda (file)
-     (let ((target
-            (string-append output (substring file (string-length prepared)))))
-       (mkdir-p (dirname target))
-       (copy-file file target)))
-   (files-under prepared))
+  (when (string-null? image-base-url)
+    (for-each
+     (lambda (file)
+       (let ((target
+              (string-append output (substring file (string-length prepared)))))
+         (mkdir-p (dirname target))
+         (copy-file file target)))
+     (files-under (string-append prepared "/assets"))))
   (let* ((rendered (read-json (string-append prepared "/previews.json")))
-         (indexed (index-preview-manifests! catalog rendered output revision)))
+         (indexed (index-preview-manifests! catalog rendered output revision))
+         (image-base
+          (if (string-null? image-base-url) "assets/images/" image-base-url)))
     (write-public-catalog! indexed output)
-    (write-preview-page! indexed output))
+    (write-preview-page! indexed output image-base))
   (install-manual manual output revision)
   (for-each
    (lambda (name)
@@ -69,11 +84,13 @@
                  (map file-state (filter font-file? (files-under path)))))))
    inputs))
 
-(define (build-site root directory cache catalog-file fonts-file
-                    revision manual)
+(define* (build-site root directory cache catalog-file fonts-file
+                     revision manual #:optional (image-base-url ""))
   "Build DIRECTORY/public from declared inputs, reusing unchanged stages."
   (unless (valid-revision? revision)
     (error "Expected a full source commit SHA" revision))
+  (unless (valid-image-base-url? image-base-url)
+    (error "Expected an HTTPS image base URL ending with '/'" image-base-url))
   (let* ((catalog (read-json catalog-file))
          (fonts (read-json fonts-file))
          (web (or (nonempty-env "FONT_PAGES_WEB")
@@ -117,13 +134,13 @@
                     (files-under (string-append root "/etc"))
                     (files-under manual)
                     (files-under web))
-            (list revision preview-digest))))
+            (list revision preview-digest image-base-url))))
       (if (current? stamp digest output)
           (format #t "Website is up to date: ~a~%" output)
           (begin
             (replace-directory! output
               (lambda (staging)
                 (assemble-site! catalog preview-output manual staging
-                                revision)))
+                                revision image-base-url)))
             (record! stamp digest output)
             (format #t "Built website: ~a~%" output))))))

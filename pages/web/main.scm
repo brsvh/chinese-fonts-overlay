@@ -23,6 +23,10 @@
 
 (define language-labels #f)
 
+(define sample-texts #f)
+
+(define image-base "assets/images/")
+
 (define-record-type <preview-state>
   (make-preview-state row slot retry generation selection ready? timers)
   preview-state?
@@ -84,24 +88,37 @@
   (set-preview-ready! state #f)
   (clear-children! (preview-slot state)))
 
+(define (sample-image-url entry)
+  "Build the preview image URL for a compact manifest ENTRY."
+  (string-append image-base (json-at entry 0) ".webp"))
+
+(define (sample-text tag entry)
+  "Resolve the localized sample text for TAG and compact manifest ENTRY."
+  (let* ((raw (if (> (json-length entry) 3) (json-at entry 3) ""))
+         (parsed (and (not (string-null? raw)) (string->number raw)))
+         (index (if (and (exact-integer? parsed) (>= parsed 0)) parsed 0)))
+    (json-at (json-array sample-texts tag) index)))
+
 (define (sample-groups data languages cover?)
   "Group LANGUAGES sharing an image; a cover shows only the first match."
-  (let ((samples (json-object data "samples")))
-    (let loop ((tags languages) (groups '()))
-      (if (or (null? tags) (and cover? (pair? groups)))
-          groups
-          (let ((tag (car tags)))
-            (if (= 0 (json-has samples tag))
-                (loop (cdr tags) groups)
-                (let* ((sample (json-object samples tag))
-                       (url (json-text sample "url"))
-                       (found (assoc url groups)))
-                  (if found
-                      (begin
-                        (set-cdr! found (append (cdr found) (list tag)))
-                        (loop (cdr tags) groups))
-                      (loop (cdr tags)
-                            (append groups (list (list url tag))))))))))))
+  (let loop ((tags languages) (groups '()))
+    (if (or (null? tags) (and cover? (pair? groups)))
+        groups
+        (let ((tag (car tags)))
+          (if (= 0 (json-has data tag))
+              (loop (cdr tags) groups)
+              (let ((entry (json-array data tag)))
+                (if (or (< (json-length entry) 3)
+                        (string-null? (json-at entry 0)))
+                    (loop (cdr tags) groups)
+                    (let* ((url (sample-image-url entry))
+                           (found (assoc url groups)))
+                      (if found
+                          (begin
+                            (set-cdr! found (append (cdr found) (list tag)))
+                            (loop (cdr tags) groups))
+                          (loop (cdr tags)
+                                (append groups (list (list url tag)))))))))))))
 
 (define (show-images! state data groups generation retry?)
   "Load selected images, keeping successes and reporting partial failures."
@@ -115,7 +132,8 @@
     (for-each
      (lambda (group)
        (let* ((tags (cdr group))
-              (sample (json-object (json-object data "samples") (car tags)))
+              (tag (car tags))
+              (entry (json-array data tag))
               (labels
                (string-join
                 (map (lambda (tag) (json-text language-labels tag)) tags)
@@ -171,9 +189,9 @@
            "："
            labels
            "，"
-           (json-text sample "text")))
-         (set-attribute! image "width" (json-text sample "width"))
-         (set-attribute! image "height" (json-text sample "height"))
+           (sample-text tag entry)))
+         (set-attribute! image "width" (json-at entry 1))
+         (set-attribute! image "height" (json-at entry 2))
          (set-hidden! box 1)
          (listen! image "load" (lambda () (finish #t)))
          (listen! image "error" (lambda () (finish #f)))
@@ -287,6 +305,11 @@
   "Initialize once, preserving native links and disclosures on failure."
   (set! language-labels
         (json-parse (element-text (element-by-id "language-labels"))))
+  (let* ((samples-node (element-by-id "sample-texts"))
+         (configured (element-attribute samples-node "data-image-base")))
+    (set! sample-texts (json-parse (element-text samples-node)))
+    (unless (string-null? configured)
+      (set! image-base configured)))
   (initialize-filters! schedule-filter-update!)
   (for-each
    (lambda (row)

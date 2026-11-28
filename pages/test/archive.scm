@@ -50,7 +50,7 @@
     (for-each
      (lambda (name) (write-text (string-append public "/" name) name))
      (append (browser-assets)
-             '("index.html" "catalog.json" "previews.json"
+             '("index.html" "catalog.json"
                "manual/index.html" "manual/chinese-fonts-overlay.info"
                "manual/Installation.html")))
     (write-json (string-append public "/catalog.json")
@@ -59,7 +59,7 @@
     (mkdir-p (string-append public "/assets/previews"))
     (write-json (string-append public "/assets/previews/"
                                (make-string 64 #\b) ".json")
-                '(("samples" . #())))
+                '())
     (for-each (lambda (asset)
                 (let ((declared (string-append ui-inputs "/" (car asset))))
                   (write-text declared (car asset))
@@ -122,6 +122,18 @@
                              (string-append root "/unpublished"))))
                "Unexpected public file")))
           (lambda () (delete-file template))))
+      (let ((previews (string-append public "/previews.json")))
+        (dynamic-wind
+          (lambda () (write-text previews "{}"))
+          (lambda ()
+            (test-assert "Reject unpublished monolithic previews manifest"
+              (string-contains
+               (failure-message
+                (lambda ()
+                  (pack-site public source
+                             (string-append root "/stray-previews"))))
+               "Unexpected public file")))
+          (lambda () (delete-file previews))))
       (let* ((name (caar ui-assets))
              (declared (string-append ui-inputs "/" name))
              (published (string-append public "/" name)))

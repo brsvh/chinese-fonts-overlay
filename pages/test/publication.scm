@@ -151,7 +151,8 @@
                             . ,(string-append temporary "/"
                                               (jref package "pname"))))))
                  packages)))
-      (define* (build-result metadata sources #:optional (commit revision))
+      (define* (build-result metadata sources
+                             #:optional (commit revision) (image-base-url ""))
         (let ((catalog-file (string-append temporary "/catalog.json"))
               (inputs-file (string-append temporary "/inputs.json")))
           (write-json catalog-file metadata)
@@ -162,7 +163,8 @@
                (lambda ()
                  (build-site source-root temporary
                              (string-append temporary "/cache")
-                             catalog-file inputs-file commit manual)
+                             catalog-file inputs-file commit manual
+                             image-base-url)
                  0)
                (lambda (key . args)
                  (print-exception (current-error-port) #f key args)
@@ -198,9 +200,8 @@
              (published-samples
               (lambda (name)
                 (let ((face (car (published-faces name))))
-                  (jref (read-json
-                         (string-append output "/" (jref face "manifest")))
-                        "samples"))))
+                  (read-json
+                   (string-append output "/" (jref face "manifest"))))))
              (snapshot (published-files)))
         (test-assert
           "Readable metadata is preserved and escaped; unsafe links are omitted"
@@ -305,9 +306,14 @@
           "Static output includes only selected interface fonts and assets"
           (and (every (lambda (name) (assoc name snapshot))
                       (append (browser-assets)
-                              '("index.html" "catalog.json" "previews.json")))
+                              '("index.html" "catalog.json")))
+               (not (assoc "previews.json" snapshot))
                (not (assoc "notices-dialog.html" snapshot))
                (not (assoc "startup-head.html" snapshot))
+               (string-contains
+                page
+                (string-append "id=\"sample-texts\" type=\"application/json\" "
+                               "data-image-base=\"assets/images/\""))
                (equal? (filter font-file? (map car snapshot))
                        '("yuyang-medium.ttf" "yuyang-regular.ttf"))
                (equal? (filter (lambda (name) (string-suffix? ".woff2" name))
@@ -343,8 +349,9 @@
                    (delete-file style)
                    (write-text
                     (string-append
-                     output "/"
-                     (jref (cdar (published-samples "english")) "url"))
+                     output "/assets/images/"
+                     (vector-ref (cdar (published-samples "english")) 0)
+                     ".webp")
                     "damaged published image")
                    (write-text image "damaged prepared preview")
                    (write-text (in-vicinity temporary "previews/previews.json")
@@ -435,6 +442,35 @@
                       (string-contains (cdr result) "\"inspect\"")))))))
         (test-equal "Failed builds preserve the entire previous site"
           snapshot (published-files))
+        (let* ((external-base
+                "https://assets.brsvh.org/chinese-fonts-overlay/images/")
+               (english-digest
+                (vector-ref (cdar (published-samples "english")) 0))
+               (result (build-result catalog inputs revision external-base)))
+          (test-assert
+            "External image base omits local images and rewrites URLs"
+            (and (zero? (car result))
+                 (null? (files-under (string-append output "/assets/images")))
+                 (pair? (files-under
+                         (string-append temporary "/previews/assets/images")))
+                 (let ((external-page
+                        (read-text (string-append output "/index.html"))))
+                   (and (string-contains
+                         external-page
+                         (string-append "data-image-base=\""
+                                        external-base "\""))
+                        (string-contains
+                         external-page
+                         (string-append "src=\"" external-base
+                                        english-digest ".webp\"")))))))
+        (let ((bad-base
+               (build-result catalog inputs revision
+                             "http://assets.brsvh.org/images/")))
+          (test-assert "Reject non-HTTPS image base URLs"
+            (and (= 1 (car bad-base))
+                 (string-contains
+                  (cdr bad-base)
+                  "Expected an HTTPS image base URL ending with '/'"))))
         (let ((missing-image (string-append temporary "/missing.webp")))
           (render-jobs
            (list (list (string-append fixtures "/static.ttf") "0" "-" "en" "AZ"
