@@ -12,7 +12,10 @@ export class GarageBucket {
     this.bucket = bucket;
     this.directory = fs.mkdtempSync(path.join(os.tmpdir(), 'garage-'));
     const config = path.join(this.directory, 'config');
-    fs.writeFileSync(config, '[default]\ns3 =\n    addressing_style = path\n');
+    fs.writeFileSync(
+      config,
+      '[default]\ns3 =\n    addressing_style = path\n    max_concurrent_requests = 32\n',
+    );
 
     this.env = sanitizedEnv({
       AWS_ACCESS_KEY_ID: accessKeyId,
@@ -56,5 +59,50 @@ export class GarageBucket {
     );
 
     return result ? parseJson(result) : {};
+  }
+
+  callText(operation, ...args) {
+    return command(
+      'aws',
+      [
+        '--endpoint-url',
+        endpoint,
+        '--region',
+        'garage',
+        '--no-cli-pager',
+        '--cli-connect-timeout',
+        '30',
+        '--cli-read-timeout',
+        '300',
+        's3api',
+        operation,
+        '--bucket',
+        this.bucket,
+        ...args,
+        '--output',
+        'text',
+      ],
+      { env: this.env },
+    );
+  }
+
+  s3(args, options = {}) {
+    return command(
+      'aws',
+      [
+        '--endpoint-url',
+        endpoint,
+        '--region',
+        'garage',
+        '--no-cli-pager',
+        '--cli-connect-timeout',
+        '30',
+        '--cli-read-timeout',
+        '300',
+        's3',
+        ...args,
+      ],
+      { env: this.env, ...options },
+    );
   }
 }
