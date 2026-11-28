@@ -50,6 +50,22 @@
     url = "https://www.yuque.com/alimama_ai-font/vfse9w/msvuh9i9895org09";
   };
 
+  babelstone-free-non-resale-license = {
+    free = false;
+    fullName = "BabelStone Free Non-Resale Font Terms";
+    redistributable = true;
+    shortName = "babelstone-free-non-resale-license";
+    url = "https://www.babelstone.co.uk/Fonts/JurchenScan.html";
+  };
+
+  babelstone-tangut-yinchuan-license = {
+    free = false;
+    fullName = "Tangut Yinchuan Font License (Prof. Jing Yongshi)";
+    redistributable = false;
+    shortName = "babelstone-tangut-yinchuan-license";
+    url = "https://www.babelstone.co.uk/Fonts/Yinchuan.html";
+  };
+
   chilltype-bitmap-7px-license = {
     free = true;
     fullName = "寒蝉点阵体 7px 自由字体许可协议";
