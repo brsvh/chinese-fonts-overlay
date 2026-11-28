@@ -95,6 +95,7 @@
               inherit (pkgs)
                 alibaba-fonts
                 alimama-fonts
+                babelstone-fonts
                 buttaiwan-fonts
                 chill-jinshu-fonts
                 chill-movable-type-fonts

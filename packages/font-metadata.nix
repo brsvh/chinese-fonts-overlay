@@ -55,6 +55,7 @@ let
   vendors = {
     alibaba = "Alibaba Design（阿里巴巴）";
     alimama = "Alimama（阿里妈妈）";
+    babelstone = "BabelStone";
     buttaiwan = "ZiHi（字嗨）";
     chilltype = "ChillType（寒蝉字型）";
     chiron = "Chiron Fonts（昭源字體）";

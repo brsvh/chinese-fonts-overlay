@@ -91,6 +91,8 @@ let
 
   alimamaPackages = mkVendorPackages "alimama";
 
+  babelstonePackages = mkVendorPackages "babelstone";
+
   buttaiwanPackages = mkVendorPackages "buttaiwan";
 
   chillJinshuPackages = with chilltypePackages; [
@@ -282,6 +284,7 @@ in
   inherit
     alibabaPackages
     alimamaPackages
+    babelstonePackages
     buttaiwanPackages
     chilltypePackages
     chironPackages
@@ -316,6 +319,10 @@ in
   alibaba-fonts = alibabaPackages.combine (_: true);
 
   alimama-fonts = alimamaPackages.combine (_: true);
+
+  babelstone-fonts = babelstonePackages.combine (
+    _: true
+  );
 
   buttaiwan-fonts = buttaiwanPackages.combine (
     _: true
