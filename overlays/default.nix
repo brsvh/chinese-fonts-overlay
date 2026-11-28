@@ -158,6 +158,19 @@ let
       runic-staveless-ruled
     ];
 
+  babelstoneSymbolsPackages =
+    with babelstonePackages; [
+      commons
+      flags
+      flags-pua
+      maritime
+      mayan-numerals
+      pseudographica
+      pseudographica-colour
+      xiangqi
+      xiangqi-colour
+    ];
+
   babelstoneTangutPackages =
     with babelstonePackages; [
       tangut-components
@@ -433,6 +446,11 @@ in
     babelstonePackages.combine'
       "babelstone-runic-fonts"
       (drv: elem drv babelstoneRunicPackages);
+
+  babelstone-symbols-fonts =
+    babelstonePackages.combine'
+      "babelstone-symbols-fonts"
+      (drv: elem drv babelstoneSymbolsPackages);
 
   babelstone-tangut-fonts =
     babelstonePackages.combine'
