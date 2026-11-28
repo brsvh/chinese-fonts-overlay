@@ -17,6 +17,7 @@ import {
 import { GitHub, output } from './github.mjs';
 import { GarageBucket } from './garage.mjs';
 import { PagesArtifactStore } from './pages-artifacts.mjs';
+import { PreviewImageStore, previewImageBaseUrl } from './pages-previews.mjs';
 import {
   deployWorkflow,
   latestDeployedPages,
@@ -344,11 +345,29 @@ async function uploadPagesArchive(source, checkout, store, secrets, limit) {
     fs.rmSync(verified, { recursive: true, force: true });
   }
 
-  store.reserve(source, base, limit);
-  await store.upload(source + '/' + base + '.tar.gz', archive);
+  const previews = new PreviewImageStore(secrets.previewImages.data);
+  try {
+    const synced = previews.sync(
+      path.join(stateDirectory, 'build', 'previews', 'assets', 'images'),
+    );
 
-  // This atomic marker is written only after the validated archive arrives.
-  await store.upload(source + '/manifest.json', file);
+    if (source !== remoteMain()) return false;
+
+    store.reserve(source, base, limit);
+    await store.upload(source + '/' + base + '.tar.gz', archive);
+
+    // This atomic marker is written only after the validated archive arrives.
+    await store.upload(source + '/manifest.json', file);
+
+    previews.pruneOrphans(
+      synced.localKeys,
+      synced.remoteKeys,
+      path.join(stateDirectory, 'preview-orphans.json'),
+    );
+  } finally {
+    previews.close();
+  }
+
   return true;
 }
 
@@ -401,6 +420,7 @@ function buildArchive(source, checkout, library) {
 
   command('nix', [...args, 'check'], { stdio: 'inherit' });
   args.push('WEBFONTS_DIR=' + library);
+  args.push('IMAGE_BASE_URL=' + previewImageBaseUrl);
   command('nix', [...args, 'all'], { stdio: 'inherit' });
 
   const releases = path.join(stateDirectory, 'releases');

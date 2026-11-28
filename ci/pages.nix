@@ -56,6 +56,7 @@ effects.mkEffect {
   secretsMap = {
     pagesArtifacts = "chinese-fonts-overlay-pages-artifact-upload";
     pagesDispatch = "chinese-fonts-overlay-pages-dispatch";
+    previewImages = "chinese-fonts-overlay-pages-preview-upload";
     webfonts = "chinese-fonts-overlay-pages-webfont-input-read";
   };
 }
