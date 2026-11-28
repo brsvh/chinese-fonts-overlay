@@ -98,6 +98,7 @@
                 babelstone-fonts
                 babelstone-han-fonts
                 babelstone-jurchen-fonts
+                babelstone-khitan-fonts
                 babelstone-phagspa-fonts
                 buttaiwan-fonts
                 chill-jinshu-fonts

@@ -107,6 +107,15 @@ let
       jurchen-toyo-bunko
     ];
 
+  babelstoneKhitanPackages =
+    with babelstonePackages; [
+      khitan-large-glyphs
+      khitan-seal-glyphs
+      khitan-seals
+      khitan-small-linear
+      khitan-small-seal
+    ];
+
   babelstonePackages = mkVendorPackages "babelstone";
 
   babelstonePhagspaPackages =
@@ -356,6 +365,11 @@ in
     babelstonePackages.combine'
       "babelstone-jurchen-fonts"
       (drv: elem drv babelstoneJurchenPackages);
+
+  babelstone-khitan-fonts =
+    babelstonePackages.combine'
+      "babelstone-khitan-fonts"
+      (drv: elem drv babelstoneKhitanPackages);
 
   babelstone-phagspa-fonts =
     babelstonePackages.combine'
