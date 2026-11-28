@@ -100,6 +100,14 @@ let
 
   babelstonePackages = mkVendorPackages "babelstone";
 
+  babelstonePhagspaPackages =
+    with babelstonePackages; [
+      phagspa-book
+      phagspa-seal
+      phagspa-tibetan-a
+      phagspa-tibetan-b
+    ];
+
   buttaiwanPackages = mkVendorPackages "buttaiwan";
 
   chillJinshuPackages = with chilltypePackages; [
@@ -334,6 +342,11 @@ in
   babelstone-han-fonts =
     babelstonePackages.combine' "babelstone-han-fonts"
       (drv: elem drv babelstoneHanPackages);
+
+  babelstone-phagspa-fonts =
+    babelstonePackages.combine'
+      "babelstone-phagspa-fonts"
+      (drv: elem drv babelstonePhagspaPackages);
 
   buttaiwan-fonts = buttaiwanPackages.combine (
     _: true
