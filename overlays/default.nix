@@ -91,6 +91,13 @@ let
 
   alimamaPackages = mkVendorPackages "alimama";
 
+  babelstoneHanPackages = with babelstonePackages; [
+    erjian-1
+    erjian-2
+    han
+    han-pua
+  ];
+
   babelstonePackages = mkVendorPackages "babelstone";
 
   buttaiwanPackages = mkVendorPackages "buttaiwan";
@@ -323,6 +330,10 @@ in
   babelstone-fonts = babelstonePackages.combine (
     _: true
   );
+
+  babelstone-han-fonts =
+    babelstonePackages.combine' "babelstone-han-fonts"
+      (drv: elem drv babelstoneHanPackages);
 
   buttaiwan-fonts = buttaiwanPackages.combine (
     _: true

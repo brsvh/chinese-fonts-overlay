@@ -96,6 +96,7 @@
                 alibaba-fonts
                 alimama-fonts
                 babelstone-fonts
+                babelstone-han-fonts
                 buttaiwan-fonts
                 chill-jinshu-fonts
                 chill-movable-type-fonts
