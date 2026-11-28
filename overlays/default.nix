@@ -98,6 +98,15 @@ let
     han-pua
   ];
 
+  babelstoneJurchenPackages =
+    with babelstonePackages; [
+      jurchen-beijing
+      jurchen-berlin
+      jurchen-small
+      jurchen-tianyige
+      jurchen-toyo-bunko
+    ];
+
   babelstonePackages = mkVendorPackages "babelstone";
 
   babelstonePhagspaPackages =
@@ -342,6 +351,11 @@ in
   babelstone-han-fonts =
     babelstonePackages.combine' "babelstone-han-fonts"
       (drv: elem drv babelstoneHanPackages);
+
+  babelstone-jurchen-fonts =
+    babelstonePackages.combine'
+      "babelstone-jurchen-fonts"
+      (drv: elem drv babelstoneJurchenPackages);
 
   babelstone-phagspa-fonts =
     babelstonePackages.combine'
