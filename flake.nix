@@ -99,6 +99,7 @@
                 babelstone-han-fonts
                 babelstone-jurchen-fonts
                 babelstone-khitan-fonts
+                babelstone-ogham-fonts
                 babelstone-phagspa-fonts
                 babelstone-tangut-fonts
                 buttaiwan-fonts
