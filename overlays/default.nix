@@ -116,6 +116,17 @@ let
       khitan-small-seal
     ];
 
+  babelstoneOghamPackages =
+    with babelstonePackages; [
+      ogham
+      ogham-bound
+      ogham-fixed
+      ogham-lithic
+      ogham-pictish
+      ogham-special
+      ogham-stemless
+    ];
+
   babelstonePackages = mkVendorPackages "babelstone";
 
   babelstonePhagspaPackages =
@@ -386,6 +397,11 @@ in
     babelstonePackages.combine'
       "babelstone-khitan-fonts"
       (drv: elem drv babelstoneKhitanPackages);
+
+  babelstone-ogham-fonts =
+    babelstonePackages.combine'
+      "babelstone-ogham-fonts"
+      (drv: elem drv babelstoneOghamPackages);
 
   babelstone-phagspa-fonts =
     babelstonePackages.combine'
