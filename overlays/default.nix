@@ -137,6 +137,27 @@ let
       phagspa-tibetan-b
     ];
 
+  babelstoneRunicPackages =
+    with babelstonePackages; [
+      moon-runes
+      runic
+      runic-beagnoth
+      runic-beorhtnoth
+      runic-beorhtric
+      runic-beowulf
+      runic-berhtwald
+      runic-byrhtferth
+      runic-dotted
+      runic-elder-futhark
+      runic-long-branch
+      runic-norn
+      runic-norse
+      runic-ruled
+      runic-short-twig
+      runic-staveless
+      runic-staveless-ruled
+    ];
+
   babelstoneTangutPackages =
     with babelstonePackages; [
       tangut-components
@@ -407,6 +428,11 @@ in
     babelstonePackages.combine'
       "babelstone-phagspa-fonts"
       (drv: elem drv babelstonePhagspaPackages);
+
+  babelstone-runic-fonts =
+    babelstonePackages.combine'
+      "babelstone-runic-fonts"
+      (drv: elem drv babelstoneRunicPackages);
 
   babelstone-tangut-fonts =
     babelstonePackages.combine'
