@@ -17,11 +17,15 @@ const visibilityObserver = new IntersectionObserver(
       visibilityCallbacks.get(entry.target)?.(entry.isIntersecting ? 1 : 0);
     }
   },
-  { rootMargin: '500px' },
+  {
+    rootMargin: '500px',
+  },
 );
 
 async function fetchJSON(url, signal) {
-  const response = await fetch(new URL(url, import.meta.url), { signal });
+  const response = await fetch(new URL(url, import.meta.url), {
+    signal,
+  });
 
   if (!response.ok) {
     await response.body?.cancel();
@@ -96,9 +100,11 @@ function catalogImports(view, pushURL) {
       setStyle: (element, name, value) =>
         element.style.setProperty(name, value),
 
+      // Firefox rounds scroll sizes up and client sizes to the nearest
+      // pixel, so fractional content can appear to overflow by one pixel.
       textFits: (element) =>
-        element.scrollWidth <= element.clientWidth &&
-        element.scrollHeight <= element.clientHeight
+        element.scrollWidth <= element.clientWidth + 1 &&
+        element.scrollHeight <= element.clientHeight + 1
           ? 1
           : 0,
 
