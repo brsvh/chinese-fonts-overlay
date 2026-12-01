@@ -29,11 +29,14 @@ effects.mkEffect {
     "/pages-state" = "chinese-fonts-overlay-pages";
   };
 
+  # Nix progress output on the effect terminal has stalled nix-daemon;
+  # give the build a pipe so Nix writes plain log lines instead.
   effectScript = ''
     set -euo pipefail
     umask 077
     flock /pages-state/build.lock \
-      node ${root}/ci/pages.mjs buildPages ${escapeShellArg rev}
+      node ${root}/ci/pages.mjs buildPages ${escapeShellArg rev} 2>&1 \
+      | cat
   '';
 
   inputs = with pkgs; [

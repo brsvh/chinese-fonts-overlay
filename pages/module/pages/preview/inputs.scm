@@ -36,6 +36,7 @@
                 (string-append "FONT_PAGES_SOURCE_FLAKE="
                                (checkout-flake-url root))
                 "nix" "build" "--impure" "--no-link" "--print-out-paths"
+                "--log-format" "raw"
                 "--file" (string-append root "/pages/etc/inputs.nix"))))
              (inputs (read-json path)))
         (atomic-write catalog
