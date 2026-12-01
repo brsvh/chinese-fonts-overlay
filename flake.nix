@@ -18,6 +18,10 @@
         lib
         ;
 
+      inherit (lib)
+        mapAttrsToList
+        ;
+
       inherit (lib.systems)
         flakeExposed
         ;
@@ -72,26 +76,12 @@
             system,
             ...
           }:
-          {
-            _module = {
-              args = {
-                pkgs = import nixpkgs {
-                  inherit
-                    system
-                    ;
+          let
+            inherit (pkgs)
+              linkFarm
+              ;
 
-                  config = {
-                    allowUnfree = true;
-                  };
-
-                  overlays = [
-                    self.overlays.default
-                  ];
-                };
-              };
-            };
-
-            packages = {
+            fonts = {
               inherit (pkgs)
                 alibaba-fonts
                 alimama-fonts
@@ -143,6 +133,37 @@
                 xiaomi-fonts
                 zevacode-fonts
                 zevacode-vf-fonts
+                ;
+            };
+
+            all-fonts = linkFarm "all-fonts" (
+              mapAttrsToList (name: path: {
+                inherit name path;
+              }) fonts
+            );
+          in
+          {
+            _module = {
+              args = {
+                pkgs = import nixpkgs {
+                  inherit
+                    system
+                    ;
+
+                  config = {
+                    allowUnfree = true;
+                  };
+
+                  overlays = [
+                    self.overlays.default
+                  ];
+                };
+              };
+            };
+
+            packages = fonts // {
+              inherit
+                all-fonts
                 ;
             };
           };
