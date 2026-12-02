@@ -82,7 +82,14 @@ export function withBaseWorktree(root, directory, baseSha, callback) {
   }
 }
 
-export function evaluate(root, mode, selection = [], build = false) {
+export function evaluate(
+  root,
+  mode,
+  selection = [],
+  build = false,
+  options = {},
+) {
+  const { includePreview = true } = options;
   const expression =
     'import (builtins.toPath (builtins.getEnv "FONT_CI_EVALUATOR")) ' +
     '(builtins.fromJSON (builtins.getEnv "FONT_CI_ARGUMENTS"))';
@@ -107,6 +114,7 @@ export function evaluate(root, mode, selection = [], build = false) {
           root: path.resolve(root),
           mode,
           selection,
+          ...(includePreview ? {} : { includePreview: false }),
         }),
       }),
     }),
@@ -234,6 +242,16 @@ function intersections(current, restrictions) {
   ].sort();
 }
 
+export function previewKeyFor(name, item, environment) {
+  return digest({
+    schema: environment.schema,
+    package: name,
+    drvPath: item.drvPath,
+    languages: item.languages,
+    environment,
+  });
+}
+
 export function applyPolicy(inventory, graph) {
   ensure(
     inventory.schema === schema && inventory.system === system,
@@ -271,6 +289,10 @@ export function applyPolicy(inventory, graph) {
         redistributable: item.redistributable === true,
         cacheable,
       }),
+      previewKey:
+        item.previewable && inventory.previewEnvironment
+          ? previewKeyFor(name, item, inventory.previewEnvironment)
+          : null,
     };
   }
 
@@ -282,8 +304,8 @@ export function applyPolicy(inventory, graph) {
   };
 }
 
-export function inventory(root) {
-  const raw = evaluate(root, 'inventory');
+export function inventory(root, options = {}) {
+  const raw = evaluate(root, 'inventory', [], false, options);
   return applyPolicy(raw, derivationGraph(raw.packages));
 }
 

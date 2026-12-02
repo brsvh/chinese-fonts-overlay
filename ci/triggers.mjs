@@ -1,17 +1,40 @@
 import { createHash } from 'node:crypto';
 import { ensure, identifier, matches } from './common.mjs';
 
+const vendorPattern = /^[a-z0-9][a-z0-9_-]*$/;
+const packageTrigger =
+  /^ci\/(package|preview)\/([^/]+)\/([a-f0-9]{40})\/[a-f0-9-]{36}$/;
+const vendorTrigger =
+  /^ci\/preview-vendor\/([^/]+)\/([a-f0-9]{40})\/[a-f0-9-]{36}$/;
+const gcTrigger = /^ci\/gc-previews\/([a-f0-9]{40})\/[a-f0-9-]{36}$/;
+
 function triggerInfo(tag) {
-  const font =
-    typeof tag === 'string'
-      ? /^ci\/package\/([^/]+)\/([a-f0-9]{40})\/[a-f0-9-]{36}$/.exec(tag)
-      : null;
-  ensure(font && matches(identifier, font[1]), 'Invalid internal trigger');
-  return { name: font[1], rev: font[2] };
+  if (typeof tag === 'string') {
+    const pkg = packageTrigger.exec(tag);
+
+    if (pkg && matches(identifier, pkg[2])) {
+      return { kind: pkg[1], target: pkg[2], rev: pkg[3] };
+    }
+
+    const vendor = vendorTrigger.exec(tag);
+
+    if (vendor && matches(vendorPattern, vendor[1])) {
+      return { kind: 'preview-vendor', target: vendor[1], rev: vendor[2] };
+    }
+
+    const gc = gcTrigger.exec(tag);
+
+    if (gc) {
+      return { kind: 'gc-previews', target: 'previews', rev: gc[1] };
+    }
+  }
+
+  ensure(false, 'Invalid internal trigger');
 }
 
 export function triggerKey(tag) {
   triggerInfo(tag);
+
   return 'trigger-' + createHash('sha256').update(tag).digest('hex');
 }
 
@@ -23,6 +46,7 @@ async function reference(api, tag, revision) {
     !ref || (ref.object.type === 'commit' && ref.object.sha === revision),
     'Trigger was moved',
   );
+
   return ref;
 }
 
