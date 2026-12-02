@@ -227,6 +227,8 @@ let
     zev-hei-tc-n
   ];
 
+  ctexPackages = mkVendorPackages "ctex";
+
   cwtexPackages = mkVendorPackages "cwtex";
 
   dingtalkPackages = mkVendorPackages "dingtalk";
@@ -382,6 +384,7 @@ in
     buttaiwanPackages
     chilltypePackages
     chironPackages
+    ctexPackages
     cwtexPackages
     dingtalkPackages
     foundertypePackages
@@ -483,6 +486,8 @@ in
   chiron-vf-fonts =
     chironPackages.combine' "chiron-vf-fonts"
       (drv: elem drv chironVfPackages);
+
+  ctex-fonts = ctexPackages.combine (_: true);
 
   cwtex-fonts = cwtexPackages.combine (_: true);
 

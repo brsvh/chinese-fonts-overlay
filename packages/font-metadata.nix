@@ -59,6 +59,7 @@ let
     buttaiwan = "ZiHi（字嗨）";
     chilltype = "ChillType（寒蝉字型）";
     chiron = "Chiron Fonts（昭源字體）";
+    ctex = "CTeX-org（中国 TeX 社区）";
     cwtex = "cwTeX Q";
     dingtalk = "DingTalk（钉钉）";
     foundertype = "FounderType（方正字库）";
