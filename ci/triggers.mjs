@@ -7,13 +7,8 @@ const packageTrigger =
 const vendorTrigger =
   /^ci\/vendorPreview\/([^/]+)\/([a-f0-9]{40})\/[a-f0-9-]{36}$/;
 const gcTrigger = /^ci\/gcPreviews\/([a-f0-9]{40})\/[a-f0-9-]{36}$/;
-const retiredPackageTrigger =
-  /^ci\/preview\/([^/]+)\/([a-f0-9]{40})\/[a-f0-9-]{36}$/;
-const retiredVendorTrigger =
-  /^ci\/preview-vendor\/([^/]+)\/([a-f0-9]{40})\/[a-f0-9-]{36}$/;
-const retiredGcTrigger = /^ci\/gc-previews\/([a-f0-9]{40})\/[a-f0-9-]{36}$/;
 
-function triggerInfo(tag, allowRetired = false) {
+function triggerInfo(tag) {
   if (typeof tag === 'string') {
     const pkg = packageTrigger.exec(tag);
 
@@ -32,34 +27,6 @@ function triggerInfo(tag, allowRetired = false) {
     if (gc) {
       return { kind: 'gcPreviews', target: 'previews', rev: gc[1] };
     }
-
-    if (allowRetired) {
-      const retiredPkg = retiredPackageTrigger.exec(tag);
-
-      if (retiredPkg && matches(identifier, retiredPkg[1])) {
-        return {
-          kind: 'packagePreview',
-          target: retiredPkg[1],
-          rev: retiredPkg[2],
-        };
-      }
-
-      const retiredVendor = retiredVendorTrigger.exec(tag);
-
-      if (retiredVendor && matches(vendorPattern, retiredVendor[1])) {
-        return {
-          kind: 'vendorPreview',
-          target: retiredVendor[1],
-          rev: retiredVendor[2],
-        };
-      }
-
-      const retiredGc = retiredGcTrigger.exec(tag);
-
-      if (retiredGc) {
-        return { kind: 'gcPreviews', target: 'previews', rev: retiredGc[1] };
-      }
-    }
   }
 
   ensure(false, 'Invalid internal trigger');
@@ -71,11 +38,8 @@ export function triggerKey(tag) {
   return 'trigger-' + createHash('sha256').update(tag).digest('hex');
 }
 
-async function reference(api, tag, revision, allowRetired = false) {
-  ensure(
-    triggerInfo(tag, allowRetired).rev === revision,
-    'Trigger revision differs',
-  );
+async function reference(api, tag, revision) {
+  ensure(triggerInfo(tag).rev === revision, 'Trigger revision differs');
 
   const ref = await api.request('/git/ref/tags/' + tag, { missing: true });
   ensure(
@@ -101,11 +65,11 @@ export async function createTrigger(api, tag, revision) {
 }
 
 export async function deleteTrigger(api, tag, revision) {
-  if (!(await reference(api, tag, revision, true))) return;
+  if (!(await reference(api, tag, revision))) return;
 
   try {
     await api.request('/git/refs/tags/' + tag, { method: 'DELETE' });
   } catch (error) {
-    if (await reference(api, tag, revision, true)) throw error;
+    if (await reference(api, tag, revision)) throw error;
   }
 }
