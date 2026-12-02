@@ -1,0 +1,64 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "zh",
+      "family": "QIJI",
+      "name": "QIJI",
+      "samples": {
+        "zh": [
+          "43916ca94413ce4261dd2334a4d3160bf4f7fa14856d2ec70cec8cf2f2630eb3",
+          593,
+          87
+        ],
+        "zh-sg": [
+          "43916ca94413ce4261dd2334a4d3160bf4f7fa14856d2ec70cec8cf2f2630eb3",
+          593,
+          87
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "zh",
+      "family": "QIJIC",
+      "name": "QIJIC",
+      "samples": {
+        "zh": [
+          "cf18099d25a64a7d4eb449b1184538187c395cb331a4bbbb94049a485b9acffa",
+          593,
+          87
+        ],
+        "zh-sg": [
+          "cf18099d25a64a7d4eb449b1184538187c395cb331a4bbbb94049a485b9acffa",
+          593,
+          87
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "zh",
+      "family": "QIJIFALLBACK",
+      "name": "QIJIFALLBACK",
+      "samples": {
+        "zh": [
+          "11af94a9df74da75961b9276e74a8b7aaa4ef3b6cdd6bcdf8b466df53d2d5bdb",
+          580,
+          79
+        ],
+        "zh-sg": [
+          "11af94a9df74da75961b9276e74a8b7aaa4ef3b6cdd6bcdf8b466df53d2d5bdb",
+          580,
+          79
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    }
+  ],
+  "package": "lingdong.qiji",
+  "previewKey": "b7dd6a97f6dbbd4b9622006e09e9d1022a0d74e1761599949a0a6b6ea31dfc43",
+  "schema": 1
+}
