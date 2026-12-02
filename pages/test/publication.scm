@@ -86,6 +86,34 @@
         "Lossless WebP preserves straight RGBA from padded Cairo pixels"
         (car image-pixels) (cadr image-pixels)))
 
+    (let* ((library (string-append temporary "/webfonts-library"))
+           (web-copy (string-append temporary "/webfonts-out"))
+           (inputs (commercial-font-inputs library)))
+      (for-each (lambda (entry)
+                  (mkdir-p (dirname (cdr entry)))
+                  (write-text (cdr entry) (car entry)))
+                inputs)
+      (prepare-interface library web-copy)
+      (let ((css (read-text (string-append web-copy "/fonts.css"))))
+        (test-assert "Commercial webfonts install original bytes and CSS"
+          (and (every (lambda (entry)
+                        (equal?
+                         (file-digest (cdr entry))
+                         (file-digest
+                          (string-append web-copy "/" (car entry)))))
+                      inputs)
+               (string-contains css "woff2")
+               (string-contains css "--site-code-font: Triplicate"))))
+      (prepare-interface #f web-copy)
+      (let ((css (read-text (string-append web-copy "/fonts.css"))))
+        (test-assert "Clearing WEBFONTS_DIR removes commercial fonts and CSS"
+          (and (not (any (lambda (name)
+                           (file-exists? (string-append web-copy "/" name)))
+                         (commercial-font-names)))
+               (not (string-contains css "woff2"))
+               (not (string-contains css "--site-code-font"))
+               (string-contains css "yuyang-regular.ttf")))))
+
     (let* ((output (string-append temporary "/public"))
            (revision "0123456789012345678901234567890123456789")
            (fixture-package
@@ -152,19 +180,20 @@
                                               (jref package "pname"))))))
                  packages)))
       (define* (build-result metadata sources
-                             #:optional (commit revision) (image-base-url ""))
+                             #:optional (commit revision) (image-base-url "")
+                             (preview-state "") (target-dir temporary))
         (let ((catalog-file (string-append temporary "/catalog.json"))
               (inputs-file (string-append temporary "/inputs.json")))
           (write-json catalog-file metadata)
-          (write-json inputs-file sources)
+          (when sources (write-json inputs-file sources))
           (command-result
            (lambda ()
              (catch #t
                (lambda ()
-                 (build-site source-root temporary
+                 (build-site source-root target-dir
                              (string-append temporary "/cache")
-                             catalog-file inputs-file commit manual
-                             image-base-url)
+                             catalog-file (if sources inputs-file "")
+                             commit manual image-base-url preview-state)
                  0)
                (lambda (key . args)
                  (print-exception (current-error-port) #f key args)
@@ -187,28 +216,27 @@
           (unless (zero? (car result))
             (display (cdr result) (current-error-port)))
           (zero? (car result))))
-      (let* ((public (read-json (string-append output "/catalog.json")))
-             (page (read-text (string-append output "/index.html")))
-             (published-package
+      (let* ((page (read-text (string-append output "/index.html")))
+             (preview-record
               (lambda (name)
-                (find (lambda (package) (equal? name (jref package "pname")))
-                      (jarray (jref public "packages")))))
+                (read-json
+                 (string-append temporary "/previews/"
+                                (package-preview-path
+                                 (string-append "test." name))))))
              (published-faces
               (lambda (name)
-                (jarray (jref (jref (published-package name) "preview")
-                              "faces"))))
+                (jarray (jref (preview-record name) "faces"))))
              (published-samples
               (lambda (name)
-                (let ((face (car (published-faces name))))
-                  (read-json
-                   (string-append output "/" (jref face "manifest"))))))
+                (jref (car (published-faces name)) "samples")))
              (snapshot (published-files)))
         (test-assert
           "Readable metadata is preserved and escaped; unsafe links are omitted"
           (and (string-contains page "&lt;script&gt;unsafe&lt;/script&gt;")
                (string-contains page "&lt;unsafe&gt;\n正文说明")
                (string-contains page "详细说明")
-               (not (string-contains page "javascript:"))))
+               (not (string-contains page "javascript:"))
+               (not (string-contains page temporary))))
         (test-assert "Package and site links use the source revision"
           (every (lambda (fragment) (string-contains page fragment))
                  (list (string-append "/tree/" revision)
@@ -230,7 +258,7 @@
                   (string-append output
                                  "/manual/chinese-fonts-overlay.info")))))
         (test-assert
-          "Manual HTML collapses CJK line breaks without altering code or Latin spacing"
+          "Manual HTML collapses CJK breaks while preserving code and Latin"
           (let ((manual-index
                  (read-text (string-append output "/manual/index.html")))
                 (manual-vendor
@@ -291,22 +319,23 @@
                  (map (lambda (face) (jref face "name"))
                       (published-faces name)))
                '("variable" "collection")))
-        (test-equal
-          "Catalog preserves reviewed display names and explicit embedding"
-          '("测试字体 english: @{A}, B" #t #f "open" 300 "normal")
-          (let ((package (published-package "english"))
-                (face (car (published-faces "variable"))))
-            (list (jref package "displayName")
-                  (jref package "embedding")
-                  (jref package "redistributable")
-                  (vector-ref (jref package "licenseCategories") 0)
-                  (jref face "weight")
-                  (jref face "style"))))
+        (test-assert
+          "HTML and face records preserve metadata and compact manifests"
+          (let ((face (car (published-faces "variable"))))
+            (and (string-contains
+                  page "data-name=\"测试字体 english: @{A}, B\"")
+                 (string-contains page "data-embedding=\"true\"")
+                 (string-contains page "data-license=\"open\"")
+                 (string-contains page "再分发受限")
+                 (= 300 (jref face "weight"))
+                 (equal? "normal" (jref face "style"))
+                 (pair? (files-under
+                         (string-append output "/assets/previews"))))))
         (test-assert
           "Static output includes only selected interface fonts and assets"
           (and (every (lambda (name) (assoc name snapshot))
-                      (append (browser-assets)
-                              '("index.html" "catalog.json")))
+                      (append (browser-assets) '("index.html")))
+               (not (assoc "catalog.json" snapshot))
                (not (assoc "previews.json" snapshot))
                (not (assoc "notices-dialog.html" snapshot))
                (not (assoc "startup-head.html" snapshot))
@@ -322,9 +351,6 @@
                                        (file-exists? (web-file name)))
                                      (commercial-font-names))
                              string<?))
-               (not (string-contains
-                     (read-text (string-append output "/catalog.json"))
-                     temporary))
                (let ((images
                       (files-under (string-append output "/assets/images"))))
                  (and (pair? images)
@@ -344,8 +370,7 @@
             (and (zero? (rebuild))
                  (let ((image
                         (car (files-under
-                              (string-append temporary
-                                             "/previews/assets/images")))))
+                              (string-append temporary "/previews/images")))))
                    (delete-file style)
                    (write-text
                     (string-append
@@ -354,8 +379,10 @@
                      ".webp")
                     "damaged published image")
                    (write-text image "damaged prepared preview")
-                   (write-text (in-vicinity temporary "previews/previews.json")
-                               "damaged preview dimensions")
+                   (write-text
+                    (string-append temporary "/previews/"
+                                   (package-preview-path "test.english"))
+                    "damaged preview record")
                    (and (zero? (rebuild))
                         (equal? snapshot (published-files))
                         (validate-image image))))))
@@ -452,7 +479,7 @@
             (and (zero? (car result))
                  (null? (files-under (string-append output "/assets/images")))
                  (pair? (files-under
-                         (string-append temporary "/previews/assets/images")))
+                         (string-append temporary "/previews/images")))
                  (let ((external-page
                         (read-text (string-append output "/index.html"))))
                    (and (string-contains
@@ -463,14 +490,288 @@
                          external-page
                          (string-append "src=\"" external-base
                                         english-digest ".webp\"")))))))
-        (let ((bad-base
-               (build-result catalog inputs revision
-                             "http://assets.brsvh.org/images/")))
-          (test-assert "Reject non-HTTPS image base URLs"
-            (and (= 1 (car bad-base))
-                 (string-contains
-                  (cdr bad-base)
-                  "Expected an HTTPS image base URL ending with '/'"))))
+        (let* ((batch-dir (string-append temporary "/batch-state"))
+               (batch-spec (string-append temporary "/batch-spec.json"))
+               (state-build (string-append temporary "/preview-state-build"))
+               (state-public (string-append state-build "/public"))
+               (external-base
+                "https://assets.brsvh.org/chinese-fonts-overlay/images/")
+               (english-digest
+                (vector-ref (cdar (published-samples "english")) 0))
+               (failed-tool
+                (search-path (string-split (getenv "PATH") #\:) "false"))
+               (render-cli
+                (string-append source-root "/build-aux/render-package.scm"))
+               (run-render
+                (lambda (spec-file dest)
+                  (command-result
+                   (lambda ()
+                     (system* (nonempty-env "GUILE" "guile")
+                              "--no-auto-compile" "-L"
+                              (string-append source-root "/module")
+                              render-cli spec-file dest))))))
+          (write-json
+           batch-spec
+           (list->vector
+            (map (lambda (package)
+                   `(("id" . ,(jref package "id"))
+                     ("languages" . ,(jref package "languages"))
+                     ("renderPath"
+                      . ,(string-append temporary "/" (jref package "pname")))
+                     ("previewKey" . ,(make-string 64 #\c))))
+                 packages)))
+          (run (nonempty-env "GUILE" "guile") "--no-auto-compile"
+               "-L" (string-append source-root "/module")
+               render-cli batch-spec batch-dir)
+          (let* ((english-json
+                  (string-append batch-dir "/"
+                                 (package-preview-path "test.english")))
+                 (english-webp
+                  (string-append batch-dir "/images/" english-digest ".webp"))
+                 (record (read-json english-json)))
+            (test-assert
+              "render-package.scm writes validated WebP images and records"
+              (and (file-exists? english-webp)
+                   (vector? (validate-image english-webp))
+                   (equal? (jref record "schema") 1)
+                   (equal? (jref record "package") "test.english")
+                   (equal? (jref record "previewKey") (make-string 64 #\c)))))
+          (let ((bad-spec (string-append temporary "/bad-spec.json"))
+                (bad-dest (string-append temporary "/bad-batch"))
+                (existing-file (string-append temporary "/existing-file")))
+            (for-each
+             (lambda (case)
+               (write-json bad-spec (car case))
+               (let ((result (run-render bad-spec bad-dest)))
+                 (test-assert (cadr case)
+                   (and (eqv? 1 (status:exit-val (car result)))
+                        (string-contains (cdr result) (cddr case))
+                        (not (file-exists? bad-dest))))))
+             `((()
+                "render-package.scm rejects non-array spec"
+                . "Expected JSON array for preview batch spec")
+               (#()
+                "render-package.scm rejects empty spec"
+                . "Expected non-empty preview batch spec")
+               (#((("id" . "test.english") ("languages" . #("en"))
+                   ("renderPath" . ,(string-append temporary "/english"))
+                   ("previewKey" . null)))
+                "render-package.scm rejects null previewKey"
+                . "Invalid previewKey in preview batch spec")
+               (#((("id" . "test.english") ("languages" . #("en"))
+                   ("renderPath" . ,(string-append temporary "/english")))
+                  (("id" . "test.english") ("languages" . #("en"))
+                   ("renderPath" . ,(string-append temporary "/english"))))
+                "render-package.scm rejects duplicate package ids"
+                . "Duplicate package identifier in preview batch spec")))
+            (write-text existing-file "keep")
+            (let ((result (run-render batch-spec existing-file)))
+              (test-assert
+                "render-package.scm refuses non-directory destination"
+                (and (eqv? 1 (status:exit-val (car result)))
+                     (string-contains
+                      (cdr result)
+                      "Preview batch destination is not a directory")
+                     (equal? (read-text existing-file) "keep")))))
+          (mkdir-p state-build)
+          (with-env
+           "FONT_PAGES_RENDERER" failed-tool
+           (lambda ()
+             (with-env
+              "FONT_PAGES_INSPECTOR" failed-tool
+              (lambda ()
+                (let ((result
+                       (build-result catalog #f revision external-base
+                                     batch-dir state-build)))
+                  (test-assert
+                    "PREVIEW_STATE builds fresh site without native tools"
+                    (and (zero? (car result))
+                         (null?
+                          (files-under
+                           (string-append state-public "/assets/images")))
+                         (string-contains
+                          (read-text (string-append state-public "/index.html"))
+                          (string-append "src=\"" external-base
+                                         english-digest ".webp\"")))))
+                (let* ((english-json
+                        (string-append batch-dir "/"
+                                       (package-preview-path "test.english")))
+                       (original (read-json english-json))
+                       (faces (jarray (jref original "faces")))
+                       (updated
+                        (jset original "faces"
+                              (list->vector
+                               (cons (jset (car faces) "name"
+                                           "Updated Preview Face")
+                                     (cdr faces))))))
+                  (write-json english-json updated)
+                  (let ((rebuilt
+                         (build-result catalog #f revision external-base
+                                       batch-dir state-build)))
+                    (test-assert
+                      "PREVIEW_STATE rebuilds when a package record changes"
+                      (and (zero? (car rebuilt))
+                           (string-contains
+                            (read-text
+                             (string-append state-public "/index.html"))
+                            "Updated Preview Face"))))
+                  (write-json
+                   english-json
+                   (jset original "faces"
+                         (list->vector
+                          (cons (jset (car faces) "weight" "bold")
+                                (cdr faces)))))
+                  (let ((bad-weight
+                         (build-result catalog #f revision external-base
+                                       batch-dir state-build)))
+                    (test-assert
+                      "PREVIEW_STATE rejects invalid face weight"
+                      (and (= 1 (car bad-weight))
+                           (string-contains
+                            (cdr bad-weight) "Invalid preview face fields"))))
+                  (write-json english-json (jset original "faces" #()))
+                  (let ((empty-faces
+                         (build-result catalog #f revision external-base
+                                       batch-dir state-build)))
+                    (test-assert
+                      "PREVIEW_STATE rejects empty faces array"
+                      (and (= 1 (car empty-faces))
+                           (string-contains
+                            (cdr empty-faces)
+                            "Invalid preview record faces"))))
+                  (write-json
+                   english-json
+                   (jset original "previewKey" 'null))
+                  (let ((bad-key
+                         (build-result catalog #f revision external-base
+                                       batch-dir state-build)))
+                    (test-assert
+                      "PREVIEW_STATE rejects null previewKey"
+                      (and (= 1 (car bad-key))
+                           (string-contains
+                            (cdr bad-key) "Invalid previewKey"))))
+                  (let ((outside (string-append temporary "/outside.json")))
+                    (write-json outside original)
+                    (delete-file english-json)
+                    (symlink outside english-json)
+                    (let ((linked
+                           (build-result catalog #f revision external-base
+                                         batch-dir state-build)))
+                      (test-assert
+                        "PREVIEW_STATE rejects symlinked package record"
+                        (and (= 1 (car linked))
+                             (string-contains
+                              (cdr linked)
+                              "Preview record must be a regular file"))))
+                    (delete-file english-json)
+                    (write-json english-json original))
+                  (let ((conflict
+                         (build-result catalog inputs revision external-base
+                                       batch-dir state-build)))
+                    (test-assert
+                      "PREVIEW_STATE rejects conflicting FONT_INPUTS"
+                      (and (= 1 (car conflict))
+                           (string-contains
+                            (cdr conflict)
+                            "FONT_INPUTS cannot be combined")))))
+                (let ((missing-base
+                       (build-result catalog #f revision "" batch-dir
+                                     state-build)))
+                  (test-assert "PREVIEW_STATE requires external IMAGE_BASE_URL"
+                    (and (= 1 (car missing-base))
+                         (string-contains
+                          (cdr missing-base)
+                          "External IMAGE_BASE_URL is required"))))
+                (delete-file
+                 (string-append batch-dir "/"
+                                (package-preview-path "test.english")))
+                (let ((incomplete
+                       (build-result catalog #f revision external-base
+                                     batch-dir state-build)))
+                  (test-assert "PREVIEW_STATE rejects missing package record"
+                    (and (= 1 (car incomplete))
+                         (string-contains
+                          (cdr incomplete) "Missing preview record"))))))))
+          (let ((explicit-port-base
+                 "https://assets.brsvh.org:443/chinese-fonts-overlay/images/"))
+            (let ((port-result
+                   (build-result catalog inputs revision explicit-port-base)))
+              (test-assert "Explicit HTTPS :443 image base URL is accepted"
+                (and (zero? (car port-result))
+                     (string-contains
+                      (read-text (string-append output "/index.html"))
+                      (string-append "data-image-base=\""
+                                     explicit-port-base "\""))))))
+          (let ((dry-run
+                 (lambda args
+                   (apply capture "env"
+                          "-u" "MAKEFLAGS" "-u" "PACKAGES"
+                          "-u" "FONT_INPUTS" "-u" "CATALOG"
+                          "-u" "REFERENCE" "-u" "MANUAL"
+                          "-u" "IMAGE_BASE_URL"
+                          "make" "-n" "-C" source-root "all"
+                          (string-append "BUILD_DIR=" state-build)
+                          (string-append "PREVIEW_STATE=" batch-dir)
+                          (string-append "IMAGE_BASE_URL=" external-base)
+                          args))))
+            (test-assert
+              "Empty CATALOG falls back to reference.json or REFERENCE"
+              (and (string-contains
+                    (dry-run "CATALOG=")
+                    (string-append "\"" state-build "/reference.json\""))
+                   (string-contains
+                    (dry-run (string-append "MANUAL=" manual)
+                             (string-append "REFERENCE=" manual-reference)
+                             "CATALOG=")
+                    (string-append "\"" manual-reference "\"")))))
+          (for-each
+           (lambda (case)
+             (let ((result
+                    (command-result
+                     (lambda ()
+                       (apply system* "env"
+                              "-u" "MAKEFLAGS" "-u" "PACKAGES"
+                              "-u" "FONT_INPUTS" "-u" "CATALOG"
+                              "-u" "REFERENCE" "-u" "MANUAL"
+                              "-u" "IMAGE_BASE_URL"
+                              "make" "-n" "-C" source-root "all"
+                              (string-append "PREVIEW_STATE=" batch-dir)
+                              (car case))))))
+               (test-assert (cdr case)
+                 (and (not (zero? (status:exit-val (car result))))
+                      (string-contains (cdr result) (cdr case))))))
+           `((("PACKAGES=testPackages.english"
+               ,(string-append "IMAGE_BASE_URL=" external-base))
+              . "PACKAGES cannot be combined with PREVIEW_STATE")
+             (("FONT_INPUTS=inputs.json"
+               ,(string-append "IMAGE_BASE_URL=" external-base))
+              . "FONT_INPUTS cannot be combined with PREVIEW_STATE")
+             (("IMAGE_BASE_URL=")
+              . "IMAGE_BASE_URL is required with PREVIEW_STATE")
+             ((,(string-append "IMAGE_BASE_URL=" external-base)
+               ,(string-append "MANUAL=" manual))
+              . "Set REFERENCE or CATALOG with PREVIEW_STATE and MANUAL")
+             ((,(string-append "IMAGE_BASE_URL=" external-base)
+               ,(string-append "MANUAL=" manual) "CATALOG=")
+              . "Set REFERENCE or CATALOG with PREVIEW_STATE and MANUAL"))))
+        (for-each
+         (lambda (url)
+           (let ((bad-base (build-result catalog inputs revision url)))
+             (test-assert (string-append "Reject invalid image base URL: " url)
+               (and (= 1 (car bad-base))
+                    (string-contains
+                     (cdr bad-base)
+                     "Expected an HTTPS image base URL ending with '/'")))))
+         '("http://assets.brsvh.org/images/"
+           "https://assets.brsvh.org/images"
+           "https://assets.brsvh.org/a/../b/"
+           "https://assets.brsvh.org/a//b/"
+           "https://assets.brsvh.org/images/?q=1"
+           "https://.../images/"
+           "https://example.com:/images/"
+           "https://example.999/images/"
+           "https://999.999.999.999/images/"
+           "https://assets.brsvh.org:99999/images/"))
         (let ((missing-image (string-append temporary "/missing.webp")))
           (render-jobs
            (list (list (string-append fixtures "/static.ttf") "0" "-" "en" "AZ"

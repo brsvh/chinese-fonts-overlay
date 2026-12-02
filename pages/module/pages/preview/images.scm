@@ -7,7 +7,7 @@
   #:use-module (ice-9 threads)
   #:use-module (json)
   #:use-module (srfi srfi-1)
-  #:export (render-jobs prepare-previews))
+  #:export (render-jobs prepare-previews render-preview-batch))
 
 (define (render-jobs jobs)
   "Render tab-separated JOBS and record unsupported samples; raise on failure."
@@ -71,10 +71,10 @@
   "Link an intact prior image or copy SOURCE with DIGEST into STAGING."
   (let* ((relative (string-append "images/" digest ".webp"))
          (target (string-append staging "/" relative))
-         (old (string-append previous "/assets/" relative)))
+         (old (and previous (string-append previous "/" relative))))
     (unless (file-exists? target)
       (mkdir-p (dirname target))
-      (if (and (file-exists? old) (string=? digest (file-digest old)))
+      (if (and old (file-exists? old) (string=? digest (file-digest old)))
           (catch 'system-error
                  (lambda () (link old target))
                  (lambda _ (copy-file source target)))
@@ -84,8 +84,7 @@
   "Register one face/language image and enqueue uncached rendering work."
   (let ((index (jref (jref record "samples") tag)))
     (when index
-      (let* ((choice (list-ref (candidates tag) index))
-             (text (car choice))
+      (let* ((text (list-ref (candidates tag) index))
              (key (list (jref record "key") tag index))
              (identity
               (string-append
@@ -103,7 +102,7 @@
                     digest
                     ".webp")))
         (unless (hash-ref images key)
-          (hash-set! images key (list path text (cdr choice)))
+          (hash-set! images key (list path index))
           (unless (or (file-exists? path)
                       (file-exists? (string-append path ".unsupported")))
             (mkdir-p (dirname path))
@@ -126,6 +125,36 @@
                jobs
                (jref record "key")
                (cons job (hash-ref jobs (jref record "key") '()))))))))))
+
+(define (validate-package-languages packages)
+  "Verify that every language tag across PACKAGES has sample definitions."
+  (for-each
+   (lambda (package)
+     (let ((languages (jref package "languages")))
+       (unless (vector? languages)
+         (error "Expected languages array for package" (jref package "id")))
+       (for-each
+        (lambda (tag)
+          (unless (and (string? tag) (assoc tag (force samples)))
+            (error "Missing language samples" tag)))
+        (vector->list languages))))
+   packages))
+
+(define (collect-packages! packages render-path-of cache inspection
+                           image-cache records images jobs)
+  "Inspect fonts for PACKAGES and enqueue missing sample rendering jobs."
+  (for-each
+   (lambda (package)
+     (let* ((id (jref package "id"))
+            (faces (font-records (render-path-of package) cache inspection)))
+       (hash-set! records id faces)
+       (for-each
+        (lambda (record)
+          (for-each
+           (lambda (tag) (collect-image! record tag image-cache images jobs))
+           (package-languages package record)))
+        faces)))
+   packages))
 
 (define (render-batches jobs images)
   "Render JOBS with at most four subprocesses and propagate worker failures."
@@ -159,57 +188,69 @@
                (lambda failure failure)))
       (vector->list batches)))))
 
+(define (records-digest directory)
+  "Return a combined digest over all per-package JSON records under DIRECTORY."
+  (let ((files (files-under (string-append directory "/packages"))))
+    (text-digest
+     (object->string
+      (map (lambda (file)
+             (cons (substring file (+ 1 (string-length directory)))
+                   (file-digest file)))
+           files)))))
+
 (define (verified-images destination stamp)
-  "Index previously published content hashes and their pixel dimensions."
-  (let ((previous (string-append destination "/previews.json"))
-        (verified (make-hash-table)))
-    (when (and (file-exists? previous) (file-exists? stamp)
-               (equal? (read-text stamp) (file-digest previous)))
+  "Index previously published image digests and their pixel dimensions."
+  (let ((verified (make-hash-table)))
+    (when (and destination stamp
+               (file-exists? (string-append destination "/packages"))
+               (file-exists? stamp)
+               (equal? (read-text stamp) (records-digest destination)))
       (for-each
-       (lambda (entry)
-         (for-each
-          (lambda (face)
-            (for-each
-             (lambda (sample)
-               (let ((value (cdr sample)))
-                 (hash-set!
-                  verified
-                  (jref value "url")
-                  (vector (jref value "width") (jref value "height")))))
-             (jref face "samples")))
-          (jarray (jref (cdr entry) "faces"))))
-       (read-json previous)))
+       (lambda (file)
+         (let ((record (read-json file)))
+           (for-each
+            (lambda (face)
+              (for-each
+               (lambda (sample)
+                 (let ((value (cdr sample)))
+                   (hash-set!
+                    verified
+                    (vector-ref value 0)
+                    (vector (vector-ref value 1) (vector-ref value 2)))))
+               (jref face "samples")))
+            (jarray (jref record "faces")))))
+       (files-under (string-append destination "/packages"))))
     verified))
 
 (define (publish-images images verified destination staging)
-  "Validate and stage cached images, returning their public metadata."
+  "Validate and stage cached images, returning compact sample tuples."
   (let ((public (make-hash-table)))
     (hash-for-each
      (lambda (key value)
        (match value
-         ((path text kind)
+         ((path index)
           (when (file-exists? path)
             (let* ((digest (file-digest path))
-                   (url (string-append "assets/images/" digest ".webp"))
-                   (size (if (and (hash-ref verified url)
+                   (size (if (and destination
+                                  (hash-ref verified digest)
                                   (file-exists?
-                                   (string-append destination "/" url)))
-                             (hash-ref verified url)
+                                   (string-append destination "/images/"
+                                                  digest ".webp")))
+                             (hash-ref verified digest)
                              (validate-image path))))
               (stage-image path digest staging destination)
               (hash-set!
                public
                key
-               `(("url" . ,url)
-                 ("width" . ,(vector-ref size 0))
-                 ("height" . ,(vector-ref size 1))
-                 ("text" . ,text)
-                 ("kind" . ,kind))))))))
+               (if (zero? index)
+                   (vector digest (vector-ref size 0) (vector-ref size 1))
+                   (vector digest (vector-ref size 0) (vector-ref size 1)
+                           index))))))))
      images)
     public))
 
 (define (face-preview package record public)
-  "Build the public language image map for one font RECORD."
+  "Build the compact language sample map for one font RECORD."
   (let ((available
          (filter-map
           (lambda (tag)
@@ -228,6 +269,46 @@
       ("samples" . ,available)
       ("defaultLanguage" . ,(default-language available)))))
 
+(define (package-record package faces)
+  "Build the persisted compact preview record for PACKAGE and its FACES."
+  (let ((id (jref package "id"))
+        (preview-key (jref package "previewKey")))
+    `(("schema" . 1)
+      ("package" . ,id)
+      ,@(if (string? preview-key) `(("previewKey" . ,preview-key)) '())
+      ("faces" . ,(list->vector faces)))))
+
+(define (write-preview-records! packages records public staging)
+  "Write per-package compact preview JSON files beneath STAGING."
+  (for-each
+   (lambda (package)
+     (let* ((id (jref package "id"))
+            (faces (map (lambda (record)
+                          (face-preview package record public))
+                        (hash-ref records id)))
+            (file (string-append staging "/" (package-preview-path id))))
+       (mkdir-p (dirname file))
+       (write-json file (package-record package faces))))
+   packages))
+
+(define (resolve-output-path path)
+  "Resolve PATH through its deepest existing ancestor without creating it."
+  (let* ((trimmed (string-trim-right path #\/))
+         (normalized (if (string-null? trimmed) "/" trimmed)))
+    (if (file-exists? normalized)
+        (canonicalize-path normalized)
+        (let ((parent (dirname normalized))
+              (name (basename normalized)))
+          (if (equal? parent normalized)
+              normalized
+              (in-vicinity (resolve-output-path parent) name))))))
+
+(define (validation-stamp-file image-cache inspection output)
+  "Key the per-build validation stamp inside IMAGE-CACHE by target OUTPUT."
+  (in-vicinity image-cache
+               (string-append "validated-" inspection "-"
+                              (text-digest (resolve-output-path output)))))
+
 (define (prepare-previews catalog selected cache staging
                           previous-output inspection)
   "Write previews into owned STAGING, reusing CACHE and PREVIOUS-OUTPUT.
@@ -243,54 +324,90 @@ The caller publishes or discards STAGING as part of the complete site build."
                                      (capture renderer "--encoder-version"))))
          (image-cache (string-append cache "/language-images/" renderer-id))
          (validation-stamp
-          (in-vicinity image-cache (string-append "validated-" inspection))))
+          (validation-stamp-file image-cache inspection previous-output)))
     (unless (equal? (sort (map car selected) string<?)
                     (sort identifiers string<?))
       (error "Preview selection must match the complete catalog"))
-    (for-each
-     (lambda (package)
-       (for-each
-        (lambda (tag)
-          (unless (assoc tag (force samples))
-            (error "Missing language samples" tag)))
-        (jarray (jref package "languages"))))
-     packages)
-    (mkdir-p (string-append staging "/assets"))
-    (for-each
-     (lambda (package)
-       (let* ((id (jref package "id"))
-              (faces (font-records
-                      (jref (jref selected id) "renderPath")
-                      cache inspection)))
-         (hash-set! records id faces)
-         (for-each
-          (lambda (record)
-            (for-each
-             (lambda (tag) (collect-image! record tag image-cache images jobs))
-             (package-languages package record)))
-          faces)))
-     packages)
+    (validate-package-languages packages)
+    (mkdir-p (string-append staging "/images"))
+    (mkdir-p (string-append staging "/packages"))
+    (collect-packages! packages
+                       (lambda (package)
+                         (jref (jref selected (jref package "id"))
+                               "renderPath"))
+                       cache inspection image-cache records images jobs)
     (render-batches jobs images)
-    (let* ((public
-            (publish-images
-             images
-             (verified-images previous-output validation-stamp)
-             previous-output
-             (string-append staging "/assets")))
-           (result
-            (map (lambda (package)
-                   (let ((id (jref package "id")))
-                     (cons id
-                           `(("kind" . "image")
-                             ("faces" .
-                              ,(list->vector
-                                (map (lambda (record)
-                                       (face-preview package record public))
-                                     (hash-ref records id))))))))
-                 packages)))
-      (let ((manifest (in-vicinity staging "previews.json")))
-        (write-json manifest result)
-        (atomic-write validation-stamp
-                      (lambda (file) (write-text file (file-digest manifest)))))
+    (let ((public
+           (publish-images
+            images
+            (verified-images previous-output validation-stamp)
+            previous-output
+            staging)))
+      (write-preview-records! packages records public staging)
+      (atomic-write validation-stamp
+                    (lambda (file) (write-text file (records-digest staging))))
       (format #t "Prepared all ~a packages with ~a language samples.~%"
               (length packages) (hash-count (const #t) public)))))
+
+(define (validate-batch-spec spec)
+  "Validate a standalone render-preview-batch SPEC vector upfront."
+  (unless (vector? spec)
+    (error "Expected JSON array for preview batch spec"))
+  (let ((packages (vector->list spec))
+        (seen (make-hash-table)))
+    (when (null? packages)
+      (error "Expected non-empty preview batch spec"))
+    (for-each
+     (lambda (package)
+       (unless (list? package)
+         (error "Expected JSON object in preview batch spec"))
+       (let ((id (jref package "id"))
+             (render-path (jref package "renderPath"))
+             (key-entry (assoc "previewKey" package)))
+         (package-preview-path id)
+         (when (hash-ref seen id)
+           (error "Duplicate package identifier in preview batch spec" id))
+         (hash-set! seen id #t)
+         (unless (and (string? render-path) (not (string-null? render-path)))
+           (error "Invalid renderPath in preview batch spec" id))
+         (when (and key-entry (not (valid-digest? (cdr key-entry))))
+           (error "Invalid previewKey in preview batch spec" id))))
+     packages)
+    (validate-package-languages packages)
+    packages))
+
+(define (render-preview-batch spec destination)
+  "Render standalone preview images and JSON records for SPEC into DESTINATION."
+  (let ((target (and (string? destination)
+                     (string-trim-right destination #\/))))
+    (when (or (not target)
+              (string-null? target)
+              (member (basename target) '("." ".." "/")))
+      (error "Invalid preview batch destination" destination))
+    (let ((existing (false-if-exception (lstat target))))
+      (when (and existing (not (eq? 'directory (stat:type existing))))
+        (error "Preview batch destination is not a directory" target)))
+    (let* ((packages (validate-batch-spec spec))
+           (records (make-hash-table))
+           (images (make-hash-table))
+           (jobs (make-hash-table))
+           (cache (temporary-directory (nonempty-env "TMPDIR" "/tmp")))
+           (image-cache (string-append cache "/images"))
+           (inspection "batch"))
+      (dynamic-wind
+        (lambda () #t)
+        (lambda ()
+          (collect-packages! packages
+                             (lambda (package) (jref package "renderPath"))
+                             cache inspection image-cache records images jobs)
+          (render-batches jobs images)
+          (replace-directory! target
+            (lambda (staging)
+              (mkdir-p (string-append staging "/images"))
+              (mkdir-p (string-append staging "/packages"))
+              (let ((public
+                     (publish-images images (make-hash-table) #f staging)))
+                (write-preview-records! packages records public staging)
+                (format #t "Rendered ~a packages with ~a language samples.~%"
+                        (length packages) (hash-count (const #t) public))))))
+        (lambda () (delete-tree cache))))))

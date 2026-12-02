@@ -3,21 +3,97 @@
   #:use-module (chinese-fonts-overlay pages preview samples)
   #:use-module ((chinese-fonts-overlay pages presentation layout)
                 #:select (source-repository))
-  #:use-module (ice-9 regex)
   #:use-module (json)
   #:use-module (srfi srfi-1)
   #:use-module (web uri)
-  #:export (sample-image-digest index-preview-manifests! write-public-catalog!))
+  #:export (load-preview-records
+            index-preview-manifests!))
 
-(define sample-image-url-regexp
-  (make-regexp "^assets/images/([0-9a-f]{64})\\.webp$"))
+(define (validate-sample-entry id tag value allowed)
+  "Validate one compact preview sample entry #(digest width height [index])."
+  (unless (and (string? tag) (member tag allowed))
+    (error "Unexpected preview sample language" id tag))
+  (language-label tag)
+  (unless (and (vector? value)
+               (or (= (vector-length value) 3)
+                   (= (vector-length value) 4)))
+    (error "Invalid preview sample entry" id tag value))
+  (let ((digest (vector-ref value 0))
+        (width (vector-ref value 1))
+        (height (vector-ref value 2))
+        (index (if (= (vector-length value) 4) (vector-ref value 3) 0)))
+    (unless (and (valid-digest? digest)
+                 (exact-integer? width) (> width 0)
+                 (exact-integer? height) (> height 0)
+                 (exact-integer? index) (<= 0 index)
+                 (< index (length (candidates tag))))
+      (error "Invalid preview sample values" id tag value))))
 
-(define (sample-image-digest url)
-  "Extract the 64-character hex digest from a prepared sample image URL."
-  (let ((found (and (string? url) (regexp-exec sample-image-url-regexp url))))
-    (unless found
-      (error "Unexpected sample image URL" url))
-    (match:substring found 1)))
+(define (validate-face-record id face allowed)
+  "Validate one FACE entry inside package ID's preview record."
+  (unless (list? face)
+    (error "Invalid preview face record" id))
+  (let ((name (jref face "name"))
+        (weight (jref face "weight"))
+        (style (jref face "style"))
+        (samples (jref face "samples"))
+        (default-lang (jref face "defaultLanguage")))
+    (unless (and (string? name)
+                 (real? weight) (finite? weight)
+                 (member style '("normal" "italic"))
+                 (list? samples))
+      (error "Invalid preview face fields" id))
+    (let ((seen '()))
+      (for-each
+       (lambda (entry)
+         (unless (pair? entry)
+           (error "Invalid preview sample map" id))
+         (let ((tag (car entry)))
+           (when (member tag seen)
+             (error "Duplicate preview sample language" id tag))
+           (set! seen (cons tag seen))
+           (validate-sample-entry id tag (cdr entry) allowed)))
+       samples))
+    (if (null? samples)
+        (unless (eq? default-lang 'null)
+          (error "Expected null defaultLanguage for empty samples" id))
+        (unless (and (string? default-lang) (assoc default-lang samples))
+          (error "Invalid preview defaultLanguage" id default-lang)))))
+
+(define (validate-preview-record package record)
+  "Validate a compact per-package preview RECORD against PACKAGE metadata."
+  (let* ((id (jref package "id"))
+         (allowed
+          (delete-duplicates
+           (append (catalog-languages (jarray (jref package "languages")))
+                   '("unknown")))))
+    (unless (and (list? record)
+                 (equal? (jref record "schema") 1)
+                 (equal? (jref record "package") id))
+      (error "Invalid preview record identity" id))
+    (let ((key-entry (assoc "previewKey" record)))
+      (when (and key-entry (not (valid-digest? (cdr key-entry))))
+        (error "Invalid previewKey in preview record" id)))
+    (let ((faces (jref record "faces")))
+      (unless (and (vector? faces) (> (vector-length faces) 0))
+        (error "Invalid preview record faces" id))
+      (for-each
+       (lambda (face) (validate-face-record id face allowed))
+       (vector->list faces)))
+    record))
+
+(define (load-preview-records catalog directory)
+  "Load and validate per-package preview records for CATALOG from DIRECTORY."
+  (let ((info (and (string? directory)
+                   (not (string-null? directory))
+                   (false-if-exception (stat directory)))))
+    (unless (and info (eq? 'directory (stat:type info)))
+      (error "Missing preview state directory" directory)))
+  (map (lambda (package)
+         (let* ((id (jref package "id"))
+                (file (preview-record-file directory id)))
+           (cons id (validate-preview-record package (read-json file)))))
+       (jarray (jref catalog "packages"))))
 
 (define (merge object fields)
   "Return OBJECT extended with the public FIELDS."
@@ -36,27 +112,9 @@
              (else "unknown"))))
         (if (null? licenses) '(()) licenses))))
 
-(define (compact-sample tag sample)
-  "Encode SAMPLE for TAG as #(digest width height) or with a text index."
-  (let* ((digest (sample-image-digest (jref sample "url")))
-         (width (jref sample "width"))
-         (height (jref sample "height"))
-         (text (jref sample "text"))
-         (index (list-index (lambda (choice) (string=? (car choice) text))
-                            (candidates tag))))
-    (unless index
-      (error "Sample text does not match language candidates" tag text))
-    (if (zero? index)
-        (vector digest width height)
-        (vector digest width height index))))
-
 (define (write-face-manifest! face destination)
   "Write one compact public face manifest and attach its content-addressed URL."
-  (let* ((compact
-          (map (lambda (entry)
-                 (cons (car entry) (compact-sample (car entry) (cdr entry))))
-               (jref face "samples")))
-         (content (scm->json-string compact))
+  (let* ((content (scm->json-string (jref face "samples")))
          (name
           (string-append "assets/previews/" (text-digest content) ".json")))
     (let ((path (string-append destination "/" name)))
@@ -89,9 +147,7 @@
                 (map uri-encode (string-split (jref source "path") #\/))
                 "/")))
     (merge package
-           `(("preview"
-              ("kind" . "image")
-              ("faces" . ,(list->vector faces)))
+           `(("faces" . ,(list->vector faces))
              ("cover" . ,cover)
              ("licenseCategories"
               . ,(list->vector
@@ -114,19 +170,6 @@
                   (map (lambda (style)
                          (jref (jref catalog "styleLabels") style))
                        (jarray (jref package "styles")))))))))
-
-(define (public-package package)
-  "Remove inline image maps while retaining public face metadata."
-  (define (without-samples face)
-    (remove (lambda (entry) (equal? (car entry) "samples")) face))
-  (merge package
-         `(("cover" . ,(without-samples (jref package "cover")))
-           ("preview"
-            ("kind" . "image")
-            ("faces"
-             . ,(list->vector
-                 (map without-samples
-                      (jarray (jref (jref package "preview") "faces")))))))))
 
 (define (index-preview-manifests! catalog rendered-previews
                                   destination revision)
@@ -161,15 +204,6 @@
                           packages))
                         string<?)))))
       (merge catalog
-             `(("schema" . 5)
-               ("sourceRepository" . ,source-repository)
-               ("sourceRevision" . ,revision)
+             `(("sourceRevision" . ,revision)
                ("languageLabels" . ,languages)
                ("packages" . ,(list->vector packages)))))))
-
-(define (write-public-catalog! catalog destination)
-  "Write public metadata with links to the separately stored face manifests."
-  (write-json (string-append destination "/catalog.json")
-              (jset catalog "packages"
-                    (list->vector (map public-package
-                                       (jarray (jref catalog "packages")))))))

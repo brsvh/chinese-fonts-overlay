@@ -1,7 +1,5 @@
 (define-module (chinese-fonts-overlay pages preview page)
   #:use-module (chinese-fonts-overlay pages util)
-  #:use-module ((chinese-fonts-overlay pages preview catalog)
-                #:select (sample-image-digest))
   #:use-module (chinese-fonts-overlay pages preview samples)
   #:use-module (chinese-fonts-overlay pages presentation layout)
   #:use-module (ice-9 format)
@@ -23,6 +21,11 @@
   "Reference a decorative symbol from the page's inline icon sheet."
   `(svg (@ (aria-hidden "true") (viewBox "0 0 24 24"))
         (use (@ (href ,(string-append "#icon-" name))) "")))
+
+(define (sample-text-for tag sample)
+  "Resolve the candidate sample text for TAG and compact SAMPLE vector."
+  (let ((index (if (> (vector-length sample) 3) (vector-ref sample 3) 0)))
+    (list-ref (candidates tag) index)))
 
 (define (preview-html face cover? image-base)
   "Render a face's default sample and hooks for language-specific enhancement."
@@ -49,16 +52,16 @@
                         (img (@ (src
                                  ,(string-append
                                    image-base
-                                   (sample-image-digest (jref sample "url"))
+                                   (vector-ref sample 0)
                                    ".webp"))
                                 (alt ,(string-append
                                        name
                                        "："
                                        (language-label tag)
                                        "，"
-                                       (jref sample "text")))
-                                (width ,(jref sample "width"))
-                                (height ,(jref sample "height"))
+                                       (sample-text-for tag sample)))
+                                (width ,(vector-ref sample 1))
+                                (height ,(vector-ref sample 2))
                                 (loading "lazy")))))
                  '(" ")))
       (button
@@ -117,7 +120,7 @@
 (define (package-html package notice-level-labels image-base)
   "Render a package with localized notices, font disclosures and source links."
   (let* ((p (lambda (key) (jref package key)))
-         (faces (jarray (jref (p "preview") "faces")))
+         (faces (jarray (p "faces")))
          (licenses (jarray (p "licenses")))
          (version (if (string-null? (p "version")) "未知" (p "version")))
          (search
@@ -318,8 +321,15 @@
 (define (sample-texts-map languages)
   "Build candidate sample-text arrays for every language present plus unknown."
   (map (lambda (tag)
-         (cons tag (list->vector (map car (candidates tag)))))
+         (cons tag (list->vector (candidates tag))))
        (delete-duplicates (append (map car languages) '("unknown")))))
+
+(define (escape-attribute value)
+  "Escape HTML attribute special characters in VALUE."
+  (let* ((s (string-replace-substring value "&" "&amp;"))
+         (s (string-replace-substring s "\"" "&quot;"))
+         (s (string-replace-substring s "<" "&lt;")))
+    (string-replace-substring s ">" "&gt;")))
 
 (define* (write-preview-page! catalog destination
                               #:optional (image-base "assets/images/"))
@@ -377,7 +387,7 @@
             ("<!-- sample-texts -->"
              . ,(string-append
                  "<script id=\"sample-texts\" type=\"application/json\""
-                 " data-image-base=\"" image-base "\">"
+                 " data-image-base=\"" (escape-attribute image-base) "\">"
                  (string-replace-substring
                   (scm->json-string (sample-texts-map languages))
                   "<" "\\u003c")

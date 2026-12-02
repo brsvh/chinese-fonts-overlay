@@ -24,7 +24,10 @@
             native-tool
             nonempty-env
             text-digest
+            valid-digest?
             valid-revision?
+            package-preview-path
+            preview-record-file
             run
             capture
             temporary-directory
@@ -143,10 +146,68 @@
   "Return the lowercase SHA256 digest of UTF-8 TEXT."
   (bytevector->base16-string (sha256 (string->utf8 text))))
 
+(define package-id-regexp
+  (make-regexp "^([a-z0-9][a-z0-9_-]*)\\.([a-z0-9][a-z0-9_+-]*)$"))
+
+(define (hex-string? value expected-length)
+  "Check whether VALUE is a lowercase ASCII hex string of EXPECTED-LENGTH."
+  (and (string? value)
+       (= (string-length value) expected-length)
+       (string-every
+        (lambda (ch)
+          (or (and (char>=? ch #\0) (char<=? ch #\9))
+              (and (char>=? ch #\a) (char<=? ch #\f))))
+        value)))
+
+(define (valid-digest? value)
+  "Check whether VALUE is a lowercase 64-character SHA256 hex digest."
+  (hex-string? value 64))
+
 (define (valid-revision? value)
   "Check whether VALUE is a full lowercase 40-character Git commit SHA."
-  (and (string? value)
-       (if (string-match "^[0-9a-f]{40}$" value) #t #f)))
+  (hex-string? value 40))
+
+(define (package-preview-path id)
+  "Return the relative preview-state JSON path for package ID."
+  (let ((found (and (string? id)
+                    (not (string-index id #\nul))
+                    (regexp-exec package-id-regexp id))))
+    (unless found
+      (error "Invalid font package identifier" id))
+    (string-append "packages/"
+                   (match:substring found 1)
+                   "/"
+                   (match:substring found 2)
+                   ".json")))
+
+(define (preview-record-file directory id)
+  "Resolve and verify the regular preview JSON file for ID inside DIRECTORY."
+  (unless (and (string? directory) (not (string-null? directory)))
+    (error "Missing preview state directory" directory))
+  (let* ((trimmed (string-trim-right directory #\/))
+         (base (if (string-null? trimmed) "/" trimmed))
+         (relative (package-preview-path id))
+         (parts (string-split relative #\/))
+         (packages-dir (in-vicinity base (car parts)))
+         (vendor-dir (in-vicinity packages-dir (cadr parts)))
+         (file (in-vicinity vendor-dir (caddr parts)))
+         (root-info (false-if-exception (stat base))))
+    (unless (and root-info (eq? 'directory (stat:type root-info)))
+      (error "Missing preview state directory" directory))
+    (for-each
+     (lambda (dir)
+       (let ((info (false-if-exception (lstat dir))))
+         (unless info
+           (error "Missing preview record" id file))
+         (unless (eq? 'directory (stat:type info))
+           (error "Invalid preview record directory" id dir))))
+     (list packages-dir vendor-dir))
+    (let ((info (false-if-exception (lstat file))))
+      (unless info
+        (error "Missing preview record" id file))
+      (unless (eq? 'regular (stat:type info))
+        (error "Preview record must be a regular file" id file))
+      file)))
 
 (define (run . args)
   "Execute the argument vector ARGS and fail on a nonzero exit status."
@@ -179,26 +240,36 @@
 (define (replace-directory! output populate!)
   "Populate a new directory and install it at OUTPUT, retaining a recoverable
 backup if restoring the previous directory fails."
-  (let* ((temporary (temporary-directory (dirname output)))
-         (staging (string-append temporary "/new"))
-         (backup (string-append temporary "/previous"))
-         (installed? #f))
-    (dynamic-wind
-      (lambda () #t)
-      (lambda ()
-        (mkdir staging)
-        (populate! staging)
-        (when (file-exists? output) (rename-file output backup))
-        (catch 'system-error
-          (lambda () (rename-file staging output) (set! installed? #t))
-          (lambda args
-            (when (file-exists? backup) (rename-file backup output))
-            (apply throw args))))
-      (lambda ()
-        (if (and (not installed?) (file-exists? backup))
-            (format (current-error-port)
-                    "Previous output retained at ~a~%" backup)
-            (delete-tree temporary))))))
+  (let ((target (and (string? output) (string-trim-right output #\/))))
+    (when (or (not target)
+              (string-null? target)
+              (member (basename target) '("." ".." "/")))
+      (error "Invalid output directory" output))
+    (let ((existing (false-if-exception (lstat target))))
+      (when (and existing (not (eq? 'directory (stat:type existing))))
+        (error "Output path is not a directory" target)))
+    (let* ((temporary (temporary-directory (dirname target)))
+           (staging (string-append temporary "/new"))
+           (backup (string-append temporary "/previous"))
+           (installed? #f))
+      (dynamic-wind
+        (lambda () #t)
+        (lambda ()
+          (mkdir staging)
+          (populate! staging)
+          (when (false-if-exception (lstat target))
+            (rename-file target backup))
+          (catch 'system-error
+            (lambda () (rename-file staging target) (set! installed? #t))
+            (lambda args
+              (when (false-if-exception (lstat backup))
+                (rename-file backup target))
+              (apply throw args))))
+        (lambda ()
+          (if (and (not installed?) (false-if-exception (lstat backup)))
+              (format (current-error-port)
+                      "Previous output retained at ~a~%" backup)
+              (delete-tree temporary)))))))
 
 (define (atomic-write file writer)
   "Replace FILE on success, preserving existing permissions or default umask."

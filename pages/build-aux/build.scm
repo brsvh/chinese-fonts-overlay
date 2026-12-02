@@ -2,6 +2,10 @@
              (ice-9 match)
              (chinese-fonts-overlay pages util))
 
+(define usage
+  (string-append "Usage: build.scm ROOT BUILD CACHE CATALOG "
+                 "FONTS REVISION MANUAL [IMAGE-BASE-URL [PREVIEW-STATE]]"))
+
 (catch #t
        (lambda ()
          (match (cdr (command-line))
@@ -11,20 +15,19 @@
                        (string-trim-both
                         (capture "git" "-C" root "rev-parse" "--verify"
                                  "HEAD^{commit}"))
-                       revision))
-                  (image-base-url
-                   (match rest
-                     (() "")
-                     ((url) url)
-                     (_ (error
-                         (string-append
-                          "Usage: build.scm ROOT BUILD CACHE CATALOG "
-                          "FONTS REVISION MANUAL [IMAGE-BASE-URL]"))))))
-              (build-site root directory cache catalog fonts revision manual
-                          image-base-url)))
-           (_ (error
-               (string-append "Usage: build.scm ROOT BUILD CACHE CATALOG "
-                              "FONTS REVISION MANUAL [IMAGE-BASE-URL]")))))
+                       revision)))
+              (match rest
+                (()
+                 (build-site root directory cache catalog fonts revision
+                             manual))
+                ((url)
+                 (build-site root directory cache catalog fonts revision
+                             manual url))
+                ((url state)
+                 (build-site root directory cache catalog fonts revision
+                             manual url state))
+                (_ (error usage)))))
+           (_ (error usage))))
        (lambda (key . args)
          (print-exception (current-error-port) #f key args)
          (exit 1)))

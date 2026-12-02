@@ -27,22 +27,20 @@
       (error "Missing Simplified Chinese language name" tag)))
 
 (define (candidates tag)
-  "Return ordered text/kind pairs for TAG; reject missing mappings."
-  (let* ((entry (or (jref (force samples) tag)
-                    (error "Missing language samples" tag)))
-         (kind (jref entry "kind")))
+  "Return ordered candidate sample texts for TAG; reject missing mappings."
+  (let ((entry (or (jref (force samples) tag)
+                   (error "Missing language samples" tag))))
     (append
-     (list (cons (jref entry "text") kind))
-     (map (lambda (text) (cons text kind))
-          (jarray (jref entry "alternatives" #())))
+     (list (jref entry "text"))
+     (jarray (jref entry "alternatives" #()))
      (if (jref entry "characters")
-         (list (cons (jref entry "characters") "characters"))
+         (list (jref entry "characters"))
          '()))))
 
 (define required
   (delay (map (lambda (entry)
                 (cons (car entry)
-                      (map (lambda (choice)
+                      (map (lambda (text)
                              (delete-duplicates
                               (map char->integer
                                    (filter
@@ -50,7 +48,7 @@
                                       (and (not (char-whitespace? c))
                                            (not (eq? (char-general-category c)
                                                      'Cf))))
-                                    (string->list (car choice))))))
+                                    (string->list text)))))
                            (candidates (car entry)))))
               (force samples))))
 
@@ -77,7 +75,7 @@
             '("zh" "cmn" "hak" "lzh" "nan" "wuu" "yue")))
          languages)
     (delete-duplicates (append languages '("zh"))))
-   (else languages)))
+   (else (delete-duplicates languages))))
 
 (define (default-language samples)
   "Choose a stable default from the available per-face SAMPLES."

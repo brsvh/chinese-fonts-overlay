@@ -12,7 +12,6 @@ TAILWINDCSS ?= tailwindcss
 PKG_CONFIG ?= pkg-config
 CFLAGS ?= -O2 -g
 SOURCE_REVISION ?=
-RELEASE_DIR ?= $(BUILD_DIR)/release
 PACKAGES ?=
 MANUAL ?= $(BUILD_DIR)/manual
 MAKEINFO ?= makeinfo
@@ -21,11 +20,13 @@ export MAKEINFO
 REFERENCE ?=
 WEBFONTS_DIR ?=
 IMAGE_BASE_URL ?=
+PREVIEW_STATE ?=
 export PACKAGES WEBFONTS_DIR
 
 override BUILD_DIR := $(abspath $(BUILD_DIR))
 override CACHE_DIR := $(abspath $(CACHE_DIR))
 override REFERENCE := $(if $(REFERENCE),$(abspath $(REFERENCE)))
+override PREVIEW_STATE := $(if $(PREVIEW_STATE),$(abspath $(PREVIEW_STATE)))
 BIN := $(BUILD_DIR)/bin
 WEB := $(BUILD_DIR)/web
 INPUTS := $(BUILD_DIR)/inputs
@@ -50,13 +51,46 @@ SCHEME_ENV = FONT_PAGES_DATA="$(SOURCE_DIR)/etc" FONT_PAGES_WEB="$(WEB)" \
 	FONT_PAGES_RENDERER="$(BIN)/render-font-samples"
 
 .PHONY: all check check-dirs check-manual clean clean-cache inputs interface
-.PHONY: manual release serve FORCE
+.PHONY: manual serve FORCE
 
+ifeq ($(strip $(PREVIEW_STATE)),)
 all: $(NATIVE) $(ASSETS) inputs manual interface
 	$(SCHEME_ENV) $(SCHEME) "$(SOURCE_DIR)/build-aux/build.scm" \
 	  "$(SOURCE_DIR)" "$(BUILD_DIR)" "$(CACHE_DIR)" \
 	  "$(CATALOG)" "$(FONT_INPUTS)" "$(SOURCE_REVISION)" \
 	  "$(abspath $(MANUAL))" "$(IMAGE_BASE_URL)"
+else
+USER_CATALOG := \
+	$(if $(filter-out file,$(origin CATALOG)),$(strip $(CATALOG)))
+PREVIEW_CATALOG := \
+	$(or $(USER_CATALOG),$(REFERENCE),$(BUILD_DIR)/reference.json)
+ifneq ($(filter all,$(or $(MAKECMDGOALS),all)),)
+ifneq ($(strip $(PACKAGES)),)
+$(error PACKAGES cannot be combined with PREVIEW_STATE)
+endif
+ifneq ($(origin FONT_INPUTS),file)
+ifneq ($(strip $(FONT_INPUTS)),)
+$(error FONT_INPUTS cannot be combined with PREVIEW_STATE)
+endif
+endif
+ifeq ($(strip $(IMAGE_BASE_URL)),)
+$(error IMAGE_BASE_URL is required with PREVIEW_STATE)
+endif
+ifneq ($(origin MANUAL),file)
+ifeq ($(strip $(REFERENCE)),)
+ifeq ($(USER_CATALOG),)
+$(error Set REFERENCE or CATALOG with PREVIEW_STATE and MANUAL)
+endif
+endif
+endif
+endif
+all: $(ASSETS) manual interface
+	FONT_PAGES_DATA="$(SOURCE_DIR)/etc" FONT_PAGES_WEB="$(WEB)" \
+	  $(SCHEME) "$(SOURCE_DIR)/build-aux/build.scm" \
+	  "$(SOURCE_DIR)" "$(BUILD_DIR)" "$(CACHE_DIR)" \
+	  "$(PREVIEW_CATALOG)" "" "$(SOURCE_REVISION)" \
+	  "$(abspath $(MANUAL))" "$(IMAGE_BASE_URL)" "$(PREVIEW_STATE)"
+endif
 
 manual: | $(BUILD_DIR)
 ifeq ($(origin MANUAL),file)
@@ -175,15 +209,6 @@ check: $(NATIVE) $(ASSETS) $(BIN)/image-fixtures interface | $(BUILD_DIR)/test
 	  $(SCHEME) "$(SOURCE_DIR)/test/publication.scm"
 	cd "$(BUILD_DIR)/test" && TMPDIR="$(BUILD_DIR)/test" \
 	  $(SCHEME) "$(SOURCE_DIR)/test/server.scm"
-	cd "$(BUILD_DIR)/test" && TMPDIR="$(BUILD_DIR)/test" \
-	  $(SCHEME) "$(SOURCE_DIR)/test/archive.scm"
-
-release:
-	$(SCHEME) "$(SOURCE_DIR)/build-aux/directories.scm" check \
-	  "$(SOURCE_DIR)" "$(abspath $(RELEASE_DIR))"
-	$(SCHEME) "$(SOURCE_DIR)/build-aux/archive.scm" pack \
-	  "$(abspath $(DIRECTORY))" "$(SOURCE_REVISION)" \
-	  "$(abspath $(RELEASE_DIR))"
 
 serve:
 	$(SCHEME) "$(SOURCE_DIR)/build-aux/serve.scm" "$(DIRECTORY)" "$(PORT)"

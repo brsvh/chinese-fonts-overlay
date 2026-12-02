@@ -154,8 +154,12 @@ Pango 、 Cairo 、 =libwebp= 与 Texinfo ，界面样式依赖 Tailwind CSS
 
 预览输入可由两个 JSON 文件提供： =CATALOG= 指定包目录， =FONT_INPUTS=
 为每个包标识提供本地字体目录 =renderPath= 。同时指定两者即可跳过 Nix
-输入准备，此时请省略 =PACKAGES= 。手册构建则需通过 =REFERENCE= 提供预先
-求值的完整元数据 JSON ，或用 =MANUAL= 指向已编译的手册目录。
+输入准备，此时请省略 =PACKAGES= 。若已准备好预渲染的包索引目录，也可同时
+指定 =PREVIEW_STATE= 与以 =/= 结尾的 HTTPS =IMAGE_BASE_URL= （此时请省略
+=PACKAGES= 与 =FONT_INPUTS= ），跳过字体构建与本地渲染。手册构建则需通过
+=REFERENCE= 提供预先求值的完整元数据 JSON ，或用 =MANUAL= 指向已编译的
+手册目录；若将 =PREVIEW_STATE= 与 =MANUAL= 联用，仍需提供 =CATALOG= 或
+=REFERENCE= 。
 
 源码不在 Git 仓库中时，需通过 =SOURCE_REVISION= 传入完整的 40 位提交号。
 需要替换默认工具链时，可覆盖 =CC= 、 =CFLAGS= 、 =GUILE= 、 =HOOT= 、
@@ -169,16 +173,17 @@ Pango 、 Cairo 、 =libwebp= 与 Texinfo ，界面样式依赖 Tailwind CSS
 
 =etc/language-samples.json= 记录各语言的样文与来源，涵盖
 [[https://docs.gtk.org/Pango/method.Language.get_sample_string.html][Pango
-样文]]、
-[[https://gitlab.freedesktop.org/fontconfig/fontconfig/-/tree/main/fc-lang][
-Fontconfig 语言字表]]，以及项目补充内容。修改样文时需核对语言归属、字符
-覆盖与来源说明，备选样文必须属于同一语言。构建直接读取这些 JSON 文件，
-不依赖 Babel 或在线翻译。
+样文]]、 Fontconfig 的
+[[https://gitlab.freedesktop.org/fontconfig/fontconfig/-/tree/main/fc-lang][语言
+字表]]，以及项目补充内容。修改样文时需核对语言归属、字符覆盖与来源说明，
+备选样文必须属于同一语言。构建直接读取这些 JSON 文件，不依赖 Babel 或
+在线翻译。
 
-公开输出只包含静态 HTML 、 CSS 、 JSON 、 Hoot/Wasm 资源、 SVG 标识和
-WebP 图片；目录字体的原始文件、私有渲染清单与本地缓存不会进入公开输出。
-界面字体属于例外：构建产物会附带仓耳渔阳体 W02 、 W03 原始字体及授权
-声明；设置 =WEBFONTS_DIR= 时，还会附带指定的九个 Concourse 与 Triplicate
-WOFF2 文件。这些界面字体遵循 [[https://mbtype.com/license][MB Type 许可]]
-或上游授权，不适用网站代码的 CC0 。网站代码与手册正文遵循
+公开输出只包含静态 HTML 、 CSS 、 JavaScript 、 JSON 、 Hoot/Wasm 资源、
+SVG 标识、 Info 手册与 WebP 图片（设置 =IMAGE_BASE_URL= 时省略本地 WebP
+图片）；目录字体的原始文件、私有渲染清单与本地缓存不会进入公开输出。界面
+字体属于例外：构建产物会附带仓耳渔阳体 W02 、 W03 原始字体及授权声明；
+设置 =WEBFONTS_DIR= 时，还会附带指定的九个 Concourse 与 Triplicate WOFF2
+文件。这些界面字体遵循 [[https://mbtype.com/license/][MB Type 许可]] 或
+上游授权，不适用网站代码的 CC0 。网站代码与手册正文遵循
 [[file:../COPYING][CC0 1.0]] ，各收录字体遵循各自上游许可。
