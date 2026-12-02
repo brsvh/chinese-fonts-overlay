@@ -1,0 +1,37 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "unknown",
+      "family": "elffont",
+      "name": "elffont rock",
+      "samples": {
+        "unknown": [
+          "8f69af5966ab945911be01393a2a21c309453b1f3f1b2f9afbac6f29769df39c",
+          248,
+          114,
+          10
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "unknown",
+      "family": "elffont",
+      "name": "elffont fern",
+      "samples": {
+        "unknown": [
+          "3bcb4a4d387ee2952cd10b55e7f80b0d60f381bcfe69467d7dbf1a76677bdcee",
+          224,
+          132,
+          10
+        ]
+      },
+      "style": "normal",
+      "weight": 500
+    }
+  ],
+  "package": "justfont.elffont",
+  "previewKey": "2e20c2202bbddb3ae95fe8e6afbf80e3d9e8af28b52203ae0e88be866a386be9",
+  "schema": 1
+}
