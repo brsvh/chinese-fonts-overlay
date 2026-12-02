@@ -101,6 +101,7 @@
                 chilltype-vf-fonts
                 chiron-fonts
                 chiron-vf-fonts
+                ctex-fonts
                 cwtex-fonts
                 dingtalk-fonts
                 foundertype-ctex-fonts
