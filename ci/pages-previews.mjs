@@ -1,49 +1,40 @@
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import {
-  ensure,
-  matches,
-  positiveInteger,
-  readJson,
-  writeJson,
-} from './common.mjs';
+import { ensure, matches, positiveInteger } from './common.mjs';
 import { GarageBucket } from './garage.mjs';
 
 export const previewImageBaseUrl =
   'https://assets.brsvh.org/chinese-fonts-overlay/images/';
-export const previewRetentionDays = 14;
 
 const previewBucket = 'chinese-fonts-overlay-previews';
+const previewRetentionDays = 14;
 const previewKeyPattern = /^[0-9a-f]{64}\.webp$/;
 const deleteBatchSize = 1000;
+const syncThreshold = 32;
 const dayMilliseconds = 24 * 60 * 60 * 1000;
 
-export function parseObjectListing(text) {
+function parseObjectListing(rows) {
   const objects = new Map();
 
-  if (!text || text === 'None') {
+  if (rows === null || rows === undefined) {
     return objects;
   }
 
-  for (const line of text.split('\n')) {
-    if (!line) {
-      continue;
-    }
+  ensure(Array.isArray(rows), 'Invalid preview bucket listing');
 
-    const parts = line.split('\t');
-    ensure(parts.length === 2, 'Invalid preview bucket listing row');
+  for (const row of rows) {
+    ensure(
+      Array.isArray(row) && row.length === 2,
+      'Invalid preview bucket listing row',
+    );
 
-    const [key, rawSize] = parts;
+    const [key, size] = row;
     ensure(
       matches(previewKeyPattern, key),
       'Unexpected object in preview bucket: ' + key,
     );
-
-    const size = Number(rawSize);
-    ensure(
-      positiveInteger(size) && String(size) === rawSize,
-      'Invalid preview object size for ' + key,
-    );
+    ensure(positiveInteger(size), 'Invalid preview object size for ' + key);
     ensure(!objects.has(key), 'Duplicate preview object in listing: ' + key);
 
     objects.set(key, size);
@@ -52,7 +43,7 @@ export function parseObjectListing(text) {
   return objects;
 }
 
-export function readLocalImages(imagesDirectory) {
+function readLocalImages(imagesDirectory) {
   ensure(
     typeof imagesDirectory === 'string' && imagesDirectory.length > 0,
     'Invalid preview images directory',
@@ -82,15 +73,13 @@ export function readLocalImages(imagesDirectory) {
   return images;
 }
 
-export function readOrphanLedger(file) {
-  if (!fs.existsSync(file)) {
-    return {};
+function parseOrphanLedger(record) {
+  if (!record) {
+    return Object.create(null);
   }
 
-  const record = readJson(file);
   ensure(
-    record !== null &&
-      typeof record === 'object' &&
+    typeof record === 'object' &&
       record.schema === 1 &&
       record.orphans !== null &&
       typeof record.orphans === 'object' &&
@@ -98,7 +87,7 @@ export function readOrphanLedger(file) {
     'Invalid preview orphan ledger',
   );
 
-  const orphans = {};
+  const orphans = Object.create(null);
 
   for (const [key, timestamp] of Object.entries(record.orphans)) {
     ensure(
@@ -111,35 +100,19 @@ export function readOrphanLedger(file) {
   return orphans;
 }
 
-export function planPreviewGc(
-  localKeys,
-  remoteKeys,
-  existingOrphans,
-  nowMs,
-  retentionMs = previewRetentionDays * dayMilliseconds,
-) {
-  ensure(localKeys instanceof Set, 'Expected Set for localKeys');
-  ensure(remoteKeys instanceof Set, 'Expected Set for remoteKeys');
-  ensure(positiveInteger(nowMs), 'Invalid GC timestamp');
-  ensure(positiveInteger(retentionMs), 'Invalid GC retention window');
-
-  const nextOrphans = {};
+function planPreviewGc(liveKeys, remoteKeys, existingOrphans, nowMs) {
+  const retentionMs = previewRetentionDays * dayMilliseconds;
+  const nextOrphans = Object.create(null);
   const expired = [];
 
   for (const key of remoteKeys) {
-    ensure(
-      matches(previewKeyPattern, key),
-      'Unexpected object in preview bucket: ' + key,
-    );
-
-    if (localKeys.has(key)) {
+    if (liveKeys.has(key)) {
       continue;
     }
 
     const firstMissing = Object.hasOwn(existingOrphans, key)
       ? existingOrphans[key]
       : nowMs;
-    ensure(positiveInteger(firstMissing), 'Invalid orphan timestamp: ' + key);
 
     if (nowMs - firstMissing >= retentionMs) {
       expired.push(key);
@@ -159,7 +132,7 @@ export class PreviewImageStore extends GarageBucket {
   }
 
   objects() {
-    const listing = this.callText(
+    const listing = this.call(
       'list-objects-v2',
       '--query',
       'Contents[].[Key,Size]',
@@ -168,8 +141,60 @@ export class PreviewImageStore extends GarageBucket {
     return parseObjectListing(listing);
   }
 
-  sync(imagesDirectory) {
+  uploadImages(imagesDirectory) {
     const localImages = readLocalImages(imagesDirectory);
+
+    if (localImages.size === 0) {
+      return 0;
+    }
+
+    if (localImages.size <= syncThreshold) {
+      let uploaded = 0;
+
+      for (const [key, size] of localImages) {
+        const existing = this.head(key);
+
+        if (existing?.ContentLength === size) {
+          continue;
+        }
+
+        const file = path.join(imagesDirectory, key);
+        const md5 = createHash('md5')
+          .update(fs.readFileSync(file))
+          .digest('base64');
+
+        this.call(
+          'put-object',
+          '--key',
+          key,
+          '--body',
+          file,
+          '--content-type',
+          'image/webp',
+          '--content-md5',
+          md5,
+        );
+
+        const verified = this.head(key);
+        ensure(
+          verified?.ContentLength === size,
+          'Preview image missing or size mismatch after upload: ' + key,
+        );
+        uploaded += 1;
+      }
+
+      console.log(
+        'Verified ' +
+          localImages.size +
+          ' preview images in ' +
+          this.bucket +
+          ' (' +
+          uploaded +
+          ' uploaded).',
+      );
+
+      return localImages.size;
+    }
 
     this.s3(
       [
@@ -203,16 +228,24 @@ export class PreviewImageStore extends GarageBucket {
         ' total objects).',
     );
 
-    return {
-      localKeys: new Set(localImages.keys()),
-      remoteKeys: new Set(remoteImages.keys()),
-    };
+    return localImages.size;
   }
 
-  pruneOrphans(localKeys, remoteKeys, ledgerFile, nowMs = Date.now()) {
-    const existing = readOrphanLedger(ledgerFile);
+  async pruneOrphans(
+    liveKeys,
+    existingLedger,
+    saveLedger,
+    guard,
+    nowMs = Date.now(),
+  ) {
+    ensure(liveKeys instanceof Set, 'Expected Set for liveKeys');
+    ensure(typeof saveLedger === 'function', 'Missing ledger writer');
+    ensure(typeof guard === 'function', 'Missing GC freshness guard');
+
+    const existing = parseOrphanLedger(existingLedger);
+    const remoteKeys = new Set(this.objects().keys());
     const { nextOrphans, expired } = planPreviewGc(
-      localKeys,
+      liveKeys,
       remoteKeys,
       existing,
       nowMs,
@@ -225,6 +258,8 @@ export class PreviewImageStore extends GarageBucket {
     }
 
     for (let offset = 0; offset < expired.length; offset += deleteBatchSize) {
+      await guard();
+
       const batch = expired.slice(offset, offset + deleteBatchSize);
       const requestFile = path.join(
         this.directory,
@@ -259,7 +294,7 @@ export class PreviewImageStore extends GarageBucket {
       }
 
       if (errors.length > 0) {
-        writeJson(ledgerFile, { schema: 1, orphans: remaining });
+        await saveLedger({ schema: 1, orphans: remaining });
         ensure(
           false,
           'Failed to delete expired preview images: ' +
@@ -271,7 +306,7 @@ export class PreviewImageStore extends GarageBucket {
       }
     }
 
-    writeJson(ledgerFile, { schema: 1, orphans: remaining });
+    await saveLedger({ schema: 1, orphans: remaining });
     console.log(
       'Preview GC: deleted ' +
         expired.length +
@@ -279,5 +314,10 @@ export class PreviewImageStore extends GarageBucket {
         Object.keys(remaining).length +
         ' orphans.',
     );
+
+    return {
+      deleted: expired.length,
+      tracking: Object.keys(remaining).length,
+    };
   }
 }

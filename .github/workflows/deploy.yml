@@ -1,33 +1,67 @@
 name: deploy
-run-name: Deploy Pages ${{ github.event.client_payload.source || github.sha }}
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - default.nix
+      - flake.lock
+      - flake.nix
+      - lib/**
+      - overlays/**
+      - packages/**
+      - pages/**
+      - tools/default.nix
+      - tools/flake.lock
+      - tools/flake.nix
+      - ci/common.mjs
+      - ci/default.nix
+      - ci/garage.mjs
+      - ci/github.mjs
+      - ci/http.mjs
+      - ci/inventory.mjs
+      - ci/pages.mjs
+      - ci/pages-previews.mjs
+      - ci/preview-state.mjs
+      - ci/records.mjs
+      - .github/workflows/deploy.yml
   repository_dispatch:
-    types: [pages-ready]
+    types: [preview-state-updated]
   workflow_dispatch:
 
 permissions: {}
 
 jobs:
-  prepare:
-    name: Prepare artifact
+  build:
+    name: Build Pages
     if: >-
       github.repository == 'brsvh/chinese-fonts-overlay' &&
-      github.ref == 'refs/heads/main' &&
-      (github.event_name == 'workflow_dispatch' ||
-       (github.event.sender.type == 'Bot' &&
-        format('{0}', github.event.sender.id) == vars.CHINESE_FONTS_OVERLAY_PAGES_DISPATCH_BOT_ID))
+      github.ref == 'refs/heads/main'
+    concurrency:
+      group: pages-build
+      cancel-in-progress: true
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     permissions:
       contents: read
     outputs:
-      ready: ${{ steps.receive.outputs.ready }}
-      source: ${{ steps.receive.outputs.source }}
+      ready: ${{ steps.check.outputs.ready }}
+      source: ${{ steps.check.outputs.source }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
-          ref: ${{ github.workflow_sha }}
+          ref: main
+          persist-credentials: false
+      - name: Check preview state branch
+        id: preview-branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node ci/pages.mjs hasPreviewBranch
+      - uses: actions/checkout@v7.0.1
+        if: steps.preview-branch.outputs.exists == 'true'
+        with:
+          ref: font-preview-state
+          path: .preview-state
           persist-credentials: false
       - uses: cachix/install-nix-action@v32.1.0
         with:
@@ -36,27 +70,42 @@ jobs:
             allow-import-from-derivation = false
             builders =
             experimental-features = nix-command flakes ca-derivations
-      - name: Download and verify artifact
-        id: receive
+            extra-substituters = https://cache.brsvh.org
+            extra-trusted-public-keys = cache.brsvh.org-1:HqcG/vJ7jeSLU48jV4yg8Ot+rUPP2v0vIAAnDEqVSvk=
+      - name: Check preview state completeness
+        id: check
+        run: node ci/pages.mjs checkPreviewState . .preview-state
+      - name: Download commercial interface webfonts
+        if: steps.check.outputs.ready == 'true'
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PAGES_DISPATCH_BOT_ID: ${{ vars.CHINESE_FONTS_OVERLAY_PAGES_DISPATCH_BOT_ID }}
-          PAGES_S3_ACCESS_KEY_ID: ${{ secrets.CHINESE_FONTS_OVERLAY_PAGES_S3_ACCESS_KEY_ID }}
-          PAGES_S3_SECRET_ACCESS_KEY: ${{ secrets.CHINESE_FONTS_OVERLAY_PAGES_S3_SECRET_ACCESS_KEY }}
+          WEBFONTS_S3_ACCESS_KEY_ID: ${{ secrets.CHINESE_FONTS_OVERLAY_WEBFONTS_S3_ACCESS_KEY_ID }}
+          WEBFONTS_S3_SECRET_ACCESS_KEY: ${{ secrets.CHINESE_FONTS_OVERLAY_WEBFONTS_S3_SECRET_ACCESS_KEY }}
         run: >-
-          nix develop --no-update-lock-file --no-write-lock-file .#ci
-          -c node ci/pages.mjs receivePagesArtifact public
+          nix develop --no-update-lock-file --no-write-lock-file .#pages-publish
+          -c node ci/pages.mjs downloadWebfonts "$RUNNER_TEMP/webfonts"
+      - name: Build static website and manual
+        if: steps.check.outputs.ready == 'true'
+        env:
+          IMAGE_BASE_URL: ${{ steps.check.outputs.imageBaseUrl }}
+          SOURCE_REVISION: ${{ steps.check.outputs.source }}
+        run: >-
+          nix develop --no-update-lock-file --no-write-lock-file .#pages-publish
+          -c make -C pages -j2 all
+          PREVIEW_STATE="$PWD/.preview-state"
+          WEBFONTS_DIR="$RUNNER_TEMP/webfonts"
+          IMAGE_BASE_URL="$IMAGE_BASE_URL"
+          SOURCE_REVISION="$SOURCE_REVISION"
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5.0.0
-        if: steps.receive.outputs.ready == 'true'
+        if: steps.check.outputs.ready == 'true'
         with:
-          path: public
+          path: pages/build/public
           retention-days: 1
 
   deploy:
     name: Deploy to GitHub Pages
-    needs: prepare
-    if: needs.prepare.outputs.ready == 'true'
+    needs: build
+    if: needs.build.outputs.ready == 'true'
     concurrency:
       group: github-pages
       cancel-in-progress: false
@@ -72,23 +121,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
         with:
-          ref: ${{ github.workflow_sha }}
+          ref: main
           persist-credentials: false
-      - uses: cachix/install-nix-action@v32.1.0
-        with:
-          extra_nix_config: |
-            accept-flake-config = false
-            allow-import-from-derivation = false
-            builders =
-            experimental-features = nix-command flakes ca-derivations
       - name: Check source revision
         id: current
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PAGES_SOURCE_REVISION: ${{ needs.prepare.outputs.source }}
-        run: >-
-          nix develop --no-update-lock-file --no-write-lock-file .#ci
-          -c node ci/pages.mjs checkDeploymentRevision "$PAGES_SOURCE_REVISION"
+          PAGES_SOURCE_REVISION: ${{ needs.build.outputs.source }}
+        run: node ci/pages.mjs checkDeploymentRevision "$PAGES_SOURCE_REVISION"
       - uses: actions/deploy-pages@v5.0.1
         id: pages
         if: steps.current.outputs.ready == 'true'

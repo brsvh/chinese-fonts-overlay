@@ -23,9 +23,7 @@
 
 # local CI results
 /.ci-work
-
-# previews
-/font-preview-images
+/.preview-state/
 
 # Website and manual outputs
 /pages/build/

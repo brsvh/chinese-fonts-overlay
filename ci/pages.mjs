@@ -1,81 +1,66 @@
-import { spawnSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
   command,
   ensure,
+  fingerprint,
   matches,
-  maxData,
-  positiveInteger,
   readJson,
   repository,
-  sanitizedEnv,
   sha,
 } from './common.mjs';
 import { GitHub, output } from './github.mjs';
 import { GarageBucket } from './garage.mjs';
-import { PagesArtifactStore } from './pages-artifacts.mjs';
-import { PreviewImageStore, previewImageBaseUrl } from './pages-previews.mjs';
+import { evaluate, previewKeyFor } from './inventory.mjs';
+import { previewImageBaseUrl } from './pages-previews.mjs';
 import {
-  deployWorkflow,
-  latestDeployedPages,
-  notifyPages,
-  pagesRepositoryId,
-} from './pages-dispatch.mjs';
+  maxPreviewRecordBytes,
+  parsePreviewRecord,
+  previewRecordPath,
+  previewStateBranch,
+} from './preview-state.mjs';
+import { safePath } from './records.mjs';
 
-const stateDirectory = '/pages-state';
 const root = fileURLToPath(new URL('..', import.meta.url));
-const websiteIgnoredPaths = new Set(['README', 'pages/README']);
-const websiteExactPaths = new Set([
+const deployWorkflow = '.github/workflows/deploy.yml';
+
+// Keep in sync with on.push.paths in .github/workflows/deploy.yml.
+const deployFiles = new Set([
   'default.nix',
   'flake.lock',
   'flake.nix',
   'tools/default.nix',
   'tools/flake.lock',
   'tools/flake.nix',
+  'ci/common.mjs',
+  'ci/default.nix',
+  'ci/garage.mjs',
+  'ci/github.mjs',
+  'ci/http.mjs',
+  'ci/inventory.mjs',
+  'ci/pages.mjs',
+  'ci/pages-previews.mjs',
+  'ci/preview-state.mjs',
+  'ci/records.mjs',
+  deployWorkflow,
 ]);
-const websitePrefixes = ['lib/', 'overlays/', 'packages/', 'pages/'];
 
-export function affectsWebsite(file) {
-  if (typeof file !== 'string' || file.length === 0) {
-    return false;
-  }
+const deployPrefixes = ['lib/', 'overlays/', 'packages/', 'pages/'];
 
-  if (websiteIgnoredPaths.has(file)) {
-    return false;
-  }
-
-  if (websiteExactPaths.has(file)) {
-    return true;
-  }
-
-  return websitePrefixes.some((prefix) => file.startsWith(prefix));
+function affectsPages(filename) {
+  return (
+    typeof filename === 'string' &&
+    (deployFiles.has(filename) ||
+      deployPrefixes.some((prefix) => filename.startsWith(prefix)))
+  );
 }
 
 function environment(name) {
   ensure(process.env[name], 'Missing environment variable: ' + name);
+
   return process.env[name];
-}
-
-function archiveCommand(...args) {
-  return command('guile', [
-    '--no-auto-compile',
-    '-L',
-    path.join(root, 'pages/module'),
-    path.join(root, 'pages/build-aux/archive.scm'),
-    ...args,
-  ]);
-}
-
-function readArtifactManifest(file) {
-  const base = archiveCommand('validate', file);
-  ensure(
-    /^pages-[0-9a-f]{40}-[0-9a-f]{64}$/.test(base),
-    'Invalid archive validator output',
-  );
-  return { manifest: readJson(file), base };
 }
 
 async function mainRevision(api) {
@@ -84,22 +69,8 @@ async function mainRevision(api) {
     ref.object.type === 'commit' && sha.test(ref.object.sha),
     'Invalid main reference',
   );
-  return ref.object.sha;
-}
 
-function remoteMain() {
-  const ref = command('git', [
-    'ls-remote',
-    '--exit-code',
-    'https://github.com/' + repository + '.git',
-    'refs/heads/main',
-  ]);
-  const parts = ref.split(/\s+/);
-  ensure(
-    parts.length === 2 && sha.test(parts[0]) && parts[1] === 'refs/heads/main',
-    'Invalid remote main reference',
-  );
-  return parts[0];
+  return ref.object.sha;
 }
 
 function actionsApi() {
@@ -110,409 +81,276 @@ function actionsApi() {
         repository + '/' + deployWorkflow + '@refs/heads/main',
     'Unexpected publication workflow context',
   );
+
   return new GitHub(environment('GITHUB_TOKEN'));
 }
 
-async function buildPages(source) {
-  ensure(sha.test(source), 'Invalid site source revision');
-  ensure(
-    environment('HERCULES_CI_PROJECT_PATH') === 'github/' + repository,
-    'Unexpected Hercules project',
+async function hasPreviewBranch() {
+  const ref = await actionsApi().request(
+    '/git/ref/heads/' + previewStateBranch,
+    { missing: true },
   );
 
-  // Public Git reads avoid expiring tokens and anonymous API rate limits.
-  if (source !== remoteMain()) return;
+  output({ exists: Boolean(ref) });
+}
 
-  const secrets = readJson(environment('HERCULES_CI_SECRETS_JSON'));
-  const deployed = await latestDeployedPages(secrets.pagesDispatch.data);
-
-  if (deployed === source) {
-    console.log('Pages already deployed for ' + source);
-    return;
-  }
-
-  const store = new PagesArtifactStore(secrets.pagesArtifacts.data);
+function inspectPreviewDirectory(previewDirectory) {
+  ensure(
+    typeof previewDirectory === 'string' && previewDirectory.length > 0,
+    'Invalid preview directory',
+  );
+  const trimmed = previewDirectory.replace(/\/+$/, '') || '/';
 
   try {
-    const limit = secrets.pagesArtifacts.data.maxVersions ?? 2;
-    let existing = store.manifest(source);
+    const info = fs.statSync(trimmed);
+    ensure(info.isDirectory(), 'Preview path is not a directory: ' + trimmed);
 
-    if (!existing) {
-      const checkout = prepareSource('source');
-
-      try {
-        if (
-          command('git', [
-            '-C',
-            checkout,
-            'rev-parse',
-            'refs/remotes/origin/main',
-          ]) !== source
-        ) {
-          return;
-        }
-
-        if (deployed && !hasWebsiteChanges(checkout, deployed, source)) {
-          console.log(
-            'No website-affecting changes since ' +
-              deployed +
-              '; skipping buildPages',
-          );
-          return;
-        }
-
-        if (
-          !(await uploadPagesArchive(source, checkout, store, secrets, limit))
-        ) {
-          return;
-        }
-      } finally {
-        fs.rmSync(checkout, { recursive: true, force: true });
-      }
-
-      existing = store.manifest(source);
+    return trimmed;
+  } catch (error) {
+    if (error?.code !== 'ENOENT') {
+      throw error;
     }
 
-    storedArchive(store, source, existing);
-    ensure(
-      store.objects().filter((item) => item.Key.endsWith('/manifest.json'))
-        .length <= limit,
-      'Site retention limit exceeded',
-    );
-  } finally {
-    store.close();
-  }
+    let linkInfo = null;
 
-  if (source === remoteMain()) {
-    await notifyPages(source, secrets.pagesDispatch.data, remoteMain);
+    try {
+      linkInfo = fs.lstatSync(trimmed);
+    } catch (linkError) {
+      if (linkError?.code !== 'ENOENT') {
+        throw linkError;
+      }
+    }
+
+    ensure(!linkInfo, 'Preview directory is a dangling symlink: ' + trimmed);
+
+    return null;
   }
 }
 
-function storedArchive(store, source, metadata) {
-  ensure(metadata, 'No completed artifact for current main; retry buildPages');
+function regularPreviewFile(previewDirectory, relative) {
+  const parts = relative.split('/');
+  const packagesDir = path.join(previewDirectory, parts[0]);
+  const vendorDir = path.join(packagesDir, parts[1]);
+  const file = path.join(vendorDir, parts[2]);
 
-  const { manifest, base } = readArtifactManifest(metadata.file);
-  ensure(manifest.source === source, 'Stored source differs');
+  for (const dir of [packagesDir, vendorDir]) {
+    let info;
 
-  const key = source + '/' + base + '.tar.gz';
-  const archive = store.call('head-object', '--key', key);
-  ensure(
-    archive.ContentLength === manifest.size &&
-      archive.Metadata?.sha256 === manifest.sha256,
-    'Stored Pages archive differs from its manifest',
-  );
+    try {
+      info = fs.lstatSync(dir);
+    } catch (error) {
+      if (error?.code === 'ENOENT') {
+        return null;
+      }
 
-  return { file: metadata.file, key, size: manifest.size };
-}
+      throw error;
+    }
 
-function prepareSource(directory) {
-  fs.rmSync(directory, { recursive: true, force: true });
-
-  command(
-    'git',
-    [
-      'clone',
-      '--config',
-      'http.version=HTTP/1.1',
-      '--no-checkout',
-      '--filter=blob:none',
-      '--single-branch',
-      '--branch',
-      'main',
-      'https://github.com/' + repository + '.git',
-      directory,
-    ],
-    { stdio: 'inherit' },
-  );
-
-  return directory;
-}
-
-export function hasWebsiteChanges(repositoryDirectory, deployed, source) {
-  ensure(
-    typeof repositoryDirectory === 'string' && repositoryDirectory.length > 0,
-    'Invalid repository directory',
-  );
-  ensure(matches(sha, deployed), 'Invalid deployed revision');
-  ensure(matches(sha, source), 'Invalid source revision');
-
-  command('git', [
-    '--no-lazy-fetch',
-    '-C',
-    repositoryDirectory,
-    'cat-file',
-    '-e',
-    source + '^{commit}',
-  ]);
-
-  const ancestry = spawnSync(
-    'git',
-    [
-      '--no-lazy-fetch',
-      '-C',
-      repositoryDirectory,
-      'merge-base',
-      '--is-ancestor',
-      deployed + '^{commit}',
-      source + '^{commit}',
-    ],
-    { encoding: 'utf8', env: sanitizedEnv() },
-  );
-
-  if (ancestry.error) {
-    throw ancestry.error;
+    if (!info.isDirectory()) {
+      return false;
+    }
   }
 
-  if (ancestry.signal) {
-    throw new Error('git terminated by ' + ancestry.signal);
-  }
+  let info;
 
-  if (ancestry.status !== 0) {
-    return true;
-  }
+  try {
+    info = fs.lstatSync(file);
+  } catch (error) {
+    if (error?.code === 'ENOENT') {
+      return null;
+    }
 
-  const diff = spawnSync(
-    'git',
-    [
-      '--no-lazy-fetch',
-      '-C',
-      repositoryDirectory,
-      'diff-tree',
-      '-r',
-      '--no-commit-id',
-      '--name-only',
-      '--no-renames',
-      '-z',
-      deployed,
-      source,
-      '--',
-    ],
-    { encoding: 'utf8', maxBuffer: maxData, env: sanitizedEnv() },
-  );
-
-  if (diff.error) {
-    throw diff.error;
-  }
-
-  if (diff.signal) {
-    throw new Error('git terminated by ' + diff.signal);
-  }
-
-  if (diff.status !== 0) {
-    const error = new Error('git exited with ' + diff.status);
-    error.details = diff.stderr ?? '';
     throw error;
   }
 
-  const files = (diff.stdout ?? '')
-    .split('\0')
-    .filter((file) => file.length > 0);
-
-  return files.some(affectsWebsite);
+  return info.isFile() && info.size <= maxPreviewRecordBytes ? file : false;
 }
 
-async function uploadPagesArchive(source, checkout, store, secrets, limit) {
-  const inputs = new GarageBucket(
-    'chinese-fonts-overlay-webfonts',
-    secrets.webfonts.data,
-  );
-  try {
-    const library = path.join(inputs.directory, 'library');
-    downloadWebfonts(inputs, library);
-    buildArchive(source, checkout, library);
-  } finally {
-    inputs.close();
-  }
+function checkPreviewState(sourceRoot, previewDirectory) {
+  const resolvedRoot = path.resolve(sourceRoot);
+  const source = command('git', ['-C', resolvedRoot, 'rev-parse', 'HEAD']);
+  ensure(sha.test(source), 'Invalid source revision');
 
-  if (source !== remoteMain()) return false;
+  const resolvedPreview = inspectPreviewDirectory(previewDirectory);
+  const raw = evaluate(resolvedRoot, 'inventory');
+  const previewable = Object.entries(raw.packages)
+    .filter(([, item]) => item.previewable)
+    .sort(([left], [right]) => (left < right ? -1 : left > right ? 1 : 0));
 
-  const directory = path.join(stateDirectory, 'releases', source);
-  const names = fs
-    .readdirSync(directory)
-    .filter((name) => name.endsWith('.json'));
-  ensure(names.length === 1, 'Missing completed site archive');
-
-  const file = path.join(directory, names[0]);
-  const { manifest, base } = readArtifactManifest(file);
-  ensure(manifest.source === source, 'Staged source differs');
-
-  const archive = path.join(directory, base + '.tar.gz');
-  const verified = path.join(directory, '.verified');
-
-  try {
-    archiveCommand('unpack', archive, file, verified);
-  } finally {
-    fs.rmSync(verified, { recursive: true, force: true });
-  }
-
-  const previews = new PreviewImageStore(secrets.previewImages.data);
-  try {
-    const synced = previews.sync(
-      path.join(stateDirectory, 'build', 'previews', 'assets', 'images'),
+  if (resolvedPreview === null) {
+    ensure(
+      previewable.length > 0,
+      'Missing preview state directory: ' + previewDirectory,
     );
-
-    if (source !== remoteMain()) return false;
-
-    store.reserve(source, base, limit);
-    await store.upload(source + '/' + base + '.tar.gz', archive);
-
-    // This atomic marker is written only after the validated archive arrives.
-    await store.upload(source + '/manifest.json', file);
-
-    previews.pruneOrphans(
-      synced.localKeys,
-      synced.remoteKeys,
-      path.join(stateDirectory, 'preview-orphans.json'),
-    );
-  } finally {
-    previews.close();
   }
 
-  return true;
-}
+  const missing = [];
+  const stale = [];
 
-function downloadWebfonts(bucket, library) {
-  const { prefix, faces } = readJson(
-    path.join(root, 'pages/etc/webfonts.json'),
-  );
-  for (const face of faces) {
-    const name = path.basename(face.path);
-    const file = path.join(library, face.path);
-    fs.mkdirSync(path.dirname(file), { recursive: true });
-    bucket.call('get-object', '--key', prefix + '/' + face.path, file);
+  for (const [name, item] of previewable) {
+    if (resolvedPreview === null) {
+      missing.push(name);
+      continue;
+    }
 
-    const actual = createHash('sha256')
-      .update(fs.readFileSync(file))
-      .digest('hex');
-    ensure(actual === face.sha256, 'Webfont digest differs: ' + name);
-  }
-}
+    const expectedKey = previewKeyFor(name, item, raw.previewEnvironment);
+    const file = regularPreviewFile(resolvedPreview, previewRecordPath(name));
 
-function buildArchive(source, checkout, library) {
-  command('git', ['-C', checkout, 'checkout', '--detach', source], {
-    stdio: 'inherit',
-  });
-  ensure(
-    command('git', ['-C', checkout, 'rev-parse', 'HEAD']) === source,
-    'Unexpected source checkout',
-  );
+    if (file === null) {
+      missing.push(name);
+      continue;
+    }
 
-  const sourceRoot = fs.realpathSync(checkout);
-  const build = path.join(stateDirectory, 'build');
-  fs.mkdirSync(build, { recursive: true });
+    if (file === false) {
+      stale.push(name);
+      continue;
+    }
 
-  const args = [
-    'develop',
-    '--no-write-lock-file',
-    '--no-update-lock-file',
-    sourceRoot + '#pages',
-    '-c',
-    'env',
-    'NIX_ENFORCE_PURITY=0',
-    'make',
-    '-C',
-    path.join(sourceRoot, 'pages'),
-    '-j2',
-    'BUILD_DIR=' + build,
-    'CACHE_DIR=' + path.join(stateDirectory, 'cache'),
-    'SOURCE_REVISION=' + source,
-  ];
+    const data = fs.readFileSync(file);
 
-  command('nix', [...args, 'check'], { stdio: 'inherit' });
-  args.push('WEBFONTS_DIR=' + library);
-  args.push('IMAGE_BASE_URL=' + previewImageBaseUrl);
-  command('nix', [...args, 'all'], { stdio: 'inherit' });
+    try {
+      const record = parsePreviewRecord(data, name);
 
-  const releases = path.join(stateDirectory, 'releases');
-  fs.mkdirSync(releases, { recursive: true });
-
-  for (const name of fs.readdirSync(releases)) {
-    if (/^\.staging-[A-Za-z0-9]+$/.test(name)) {
-      fs.rmSync(path.join(releases, name), { recursive: true, force: true });
+      if (record.previewKey !== expectedKey) {
+        stale.push(name);
+      }
+    } catch {
+      stale.push(name);
     }
   }
 
-  const previous = fs
-    .readdirSync(releases)
-    .filter((name) => sha.test(name))
-    .sort(
-      (a, b) =>
-        fs.statSync(path.join(releases, b)).mtimeMs -
-        fs.statSync(path.join(releases, a)).mtimeMs,
-    );
+  const pending = [...missing, ...stale];
 
-  for (const name of previous.slice(1)) {
-    fs.rmSync(path.join(releases, name), { recursive: true, force: true });
+  if (pending.length > 0) {
+    const sample = pending.slice(0, 20).join(', ');
+    const message =
+      'Waiting for Hercules preview updates: ' +
+      missing.length +
+      ' missing, ' +
+      stale.length +
+      ' stale (' +
+      sample +
+      (pending.length > 20 ? ', ...' : '') +
+      ').';
+    console.log(message);
+
+    if (process.env.GITHUB_STEP_SUMMARY) {
+      fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, message + '\n');
+    }
+
+    output({ ready: false, source });
+
+    return;
   }
 
-  const temporary = fs.mkdtempSync(path.join(releases, '.staging-'));
-
-  try {
-    const packed = path.join(temporary, 'release');
-    command('nix', [...args, 'release', 'RELEASE_DIR=' + packed], {
-      stdio: 'inherit',
-    });
-
-    const destination = path.join(releases, source);
-    fs.rmSync(destination, { recursive: true, force: true });
-    fs.renameSync(packed, destination);
-  } finally {
-    fs.rmSync(temporary, { recursive: true, force: true });
-  }
+  console.log(
+    'All ' + previewable.length + ' preview records match ' + source + '.',
+  );
+  output({
+    ready: true,
+    source,
+    imageBaseUrl: previewImageBaseUrl,
+  });
 }
 
-async function receivePagesArtifact(destination) {
-  const api = actionsApi();
-  const event = readJson(environment('GITHUB_EVENT_PATH'));
-  const current = await mainRevision(api);
+function downloadWebfonts(destination) {
+  const resolved = path.resolve(destination);
+  const manifest = readJson(path.join(root, 'pages/etc/webfonts.json'));
+  ensure(
+    manifest !== null &&
+      typeof manifest === 'object' &&
+      !Array.isArray(manifest) &&
+      Array.isArray(manifest.faces) &&
+      manifest.faces.length > 0,
+    'Invalid webfonts manifest',
+  );
+  const prefix = safePath(manifest.prefix);
 
-  let source;
-  if (environment('GITHUB_EVENT_NAME') === 'repository_dispatch') {
-    source = event.client_payload?.source;
-    ensure(
-      event.repository?.id === pagesRepositoryId &&
-        event.action === 'pages-ready' &&
-        event.sender?.type === 'Bot' &&
-        positiveInteger(event.sender.id) &&
-        String(event.sender.id) === environment('PAGES_DISPATCH_BOT_ID') &&
-        typeof source === 'string' &&
-        sha.test(source),
-      'Invalid Pages dispatch',
-    );
-  } else {
-    ensure(
-      process.env.GITHUB_EVENT_NAME === 'workflow_dispatch',
-      'Unexpected deployment event',
-    );
-    source = environment('GITHUB_SHA');
-    ensure(matches(sha, source), 'Invalid workflow dispatch revision');
-  }
-
-  if (source !== current) return output({ ready: false });
-
-  const store = new PagesArtifactStore({
-    accessKeyId: environment('PAGES_S3_ACCESS_KEY_ID'),
-    secretAccessKey: environment('PAGES_S3_SECRET_ACCESS_KEY'),
+  const bucket = new GarageBucket('chinese-fonts-overlay-webfonts', {
+    accessKeyId: environment('WEBFONTS_S3_ACCESS_KEY_ID'),
+    secretAccessKey: environment('WEBFONTS_S3_SECRET_ACCESS_KEY'),
   });
 
   try {
-    const { file, key, size } = storedArchive(
-      store,
-      source,
-      store.manifest(source),
-    );
-    const archive = path.join(store.directory, 'pages.tar.gz');
-    store.download(key, archive, size);
-    archiveCommand('unpack', archive, file, destination);
-    output({ ready: true, source });
+    for (const face of manifest.faces) {
+      ensure(
+        face !== null &&
+          typeof face === 'object' &&
+          !Array.isArray(face) &&
+          matches(fingerprint, face.sha256),
+        'Invalid webfont entry',
+      );
+      const relative = safePath(face.path);
+      const name = path.basename(relative);
+      const file = path.join(resolved, relative);
+      const directory = path.dirname(file);
+      fs.mkdirSync(directory, { recursive: true });
+
+      const temporary = path.join(
+        directory,
+        '.' + name + '.' + randomUUID() + '.tmp',
+      );
+
+      try {
+        bucket.call('get-object', '--key', prefix + '/' + relative, temporary);
+
+        const actual = createHash('sha256')
+          .update(fs.readFileSync(temporary))
+          .digest('hex');
+        ensure(actual === face.sha256, 'Webfont digest differs: ' + name);
+
+        fs.renameSync(temporary, file);
+      } catch (error) {
+        fs.rmSync(temporary, { force: true });
+        throw error;
+      }
+    }
   } finally {
-    store.close();
+    bucket.close();
   }
 }
 
 async function checkDeploymentRevision(source) {
   ensure(sha.test(source), 'Invalid deployment source');
-  output({ ready: source === (await mainRevision(actionsApi())) });
+  const api = actionsApi();
+  const current = await mainRevision(api);
+
+  if (source === current) {
+    output({ ready: true });
+    return;
+  }
+
+  const comparison = await api.request('/compare/' + source + '...' + current);
+
+  if (comparison.status !== 'ahead' || !Array.isArray(comparison.files)) {
+    console.log(
+      'Skipping deployment for ' + source + ': main moved to ' + current + '.',
+    );
+    output({ ready: false });
+    return;
+  }
+
+  const truncated = comparison.files.length >= 300;
+  const superseded =
+    truncated ||
+    comparison.files.some(
+      (file) =>
+        typeof file?.filename !== 'string' ||
+        affectsPages(file.filename) ||
+        affectsPages(file.previous_filename),
+    );
+
+  if (superseded) {
+    console.log(
+      'Skipping deployment for ' +
+        source +
+        ': newer website-affecting changes exist on ' +
+        current +
+        '.',
+    );
+  }
+
+  output({ ready: !superseded });
 }
 
 if (
@@ -521,17 +359,24 @@ if (
 ) {
   try {
     const [action, ...args] = process.argv.slice(2);
-    ensure(args.length === 1, 'Expected one argument');
 
-    if (action === 'buildPages') await buildPages(args[0]);
-    else if (action === 'receivePagesArtifact')
-      await receivePagesArtifact(args[0]);
-    else if (action === 'checkDeploymentRevision')
+    if (action === 'hasPreviewBranch') {
+      ensure(args.length === 0, 'Unexpected arguments for hasPreviewBranch');
+      await hasPreviewBranch();
+    } else if (action === 'checkPreviewState') {
+      ensure(args.length === 2, 'Expected source root and preview directory');
+      checkPreviewState(args[0], args[1]);
+    } else if (action === 'downloadWebfonts') {
+      ensure(args.length === 1, 'Expected destination directory');
+      downloadWebfonts(args[0]);
+    } else if (action === 'checkDeploymentRevision') {
+      ensure(args.length === 1, 'Expected source revision');
       await checkDeploymentRevision(args[0]);
-    else
+    } else {
       throw new Error(
-        'Expected buildPages, receivePagesArtifact or checkDeploymentRevision',
+        'Expected hasPreviewBranch, checkPreviewState, downloadWebfonts or checkDeploymentRevision',
       );
+    }
   } catch (error) {
     console.error(error.message, error.details ?? '');
     process.exitCode = 1;
