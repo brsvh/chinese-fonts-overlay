@@ -267,19 +267,19 @@ in
           if tag == null then
             null
           else
-            match "ci/(package|preview)/([a-z0-9_.+-]+)/([0-9a-f]{40})/([0-9a-f-]{36})" tag;
+            match "ci/(package|packagePreview)/([a-z0-9_.+-]+)/([0-9a-f]{40})/([0-9a-f-]{36})" tag;
 
         vendorRequest =
           if tag == null then
             null
           else
-            match "ci/preview-vendor/([a-z0-9_-]+)/([0-9a-f]{40})/([0-9a-f-]{36})" tag;
+            match "ci/vendorPreview/([a-z0-9_-]+)/([0-9a-f]{40})/([0-9a-f-]{36})" tag;
 
         gcRequest =
           if tag == null then
             null
           else
-            match "ci/gc-previews/([0-9a-f]{40})/([0-9a-f-]{36})" tag;
+            match "ci/gcPreviews/([0-9a-f]{40})/([0-9a-f-]{36})" tag;
 
         requestKind =
           if packageRequest != null then

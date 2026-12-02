@@ -387,18 +387,18 @@ async function plan(api, state, metadata, inventory) {
     const total = vendorTotals.get(vendor) ?? 0;
 
     if (count > vendorBatchThreshold || (count > 1 && count === total)) {
-      const key = 'preview-vendor:' + vendor;
+      const key = 'vendorPreview:' + vendor;
       const old = previousRequests[key];
       requests[key] =
         old?.rev === revision && same(old.packages, packages)
           ? old
           : {
-              kind: 'preview-vendor',
+              kind: 'vendorPreview',
               vendor,
               rev: revision,
               packages,
               tag:
-                'ci/preview-vendor/' +
+                'ci/vendorPreview/' +
                 vendor +
                 '/' +
                 revision +
@@ -445,18 +445,24 @@ async function plan(api, state, metadata, inventory) {
               tag: 'ci/package/' + name + '/' + revision + '/' + randomUUID(),
             };
     } else {
-      const key = 'preview:' + name;
+      const key = 'packagePreview:' + name;
       const old = previousRequests[key];
       requests[key] =
         old?.rev === revision && old.previewKey === item.previewKey
           ? old
           : {
-              kind: 'preview',
+              kind: 'packagePreview',
               name,
               rev: revision,
               previewKey: item.previewKey,
               tasks: ['preview'],
-              tag: 'ci/preview/' + name + '/' + revision + '/' + randomUUID(),
+              tag:
+                'ci/packagePreview/' +
+                name +
+                '/' +
+                revision +
+                '/' +
+                randomUUID(),
             };
     }
   }
@@ -470,14 +476,14 @@ async function plan(api, state, metadata, inventory) {
     const lastGcAt = gcState?.lastGcAt ?? 0;
 
     if (Date.now() - lastGcAt >= gcIntervalMilliseconds) {
-      const old = previousRequests['gc:previews'];
-      requests['gc:previews'] =
+      const old = previousRequests.gcPreviews;
+      requests.gcPreviews =
         old?.rev === revision
           ? old
           : {
-              kind: 'gc-previews',
+              kind: 'gcPreviews',
               rev: revision,
-              tag: 'ci/gc-previews/' + revision + '/' + randomUUID(),
+              tag: 'ci/gcPreviews/' + revision + '/' + randomUUID(),
             };
     }
   }
@@ -597,7 +603,7 @@ async function verifyPreviewRequest(api, state, metadata, inventory) {
   const observed = await state.get(planKey);
 
   if (metadata.vendor) {
-    const selected = observed?.requests?.['preview-vendor:' + metadata.vendor];
+    const selected = observed?.requests?.['vendorPreview:' + metadata.vendor];
 
     if (
       !selected ||
@@ -628,7 +634,7 @@ async function verifyPreviewRequest(api, state, metadata, inventory) {
 
   const selected =
     observed?.requests?.['package:' + metadata.name] ??
-    observed?.requests?.['preview:' + metadata.name];
+    observed?.requests?.['packagePreview:' + metadata.name];
 
   if (
     selected?.tag === metadata.tag &&
@@ -755,7 +761,7 @@ async function publishPreview(api, state, metadata, inventory, secrets) {
 async function verifyGcRequest(api, state, metadata) {
   await current(api, metadata.rev);
   const observed = await state.get(planKey);
-  const selected = observed?.requests?.['gc:previews'];
+  const selected = observed?.requests?.gcPreviews;
 
   if (
     !selected ||
