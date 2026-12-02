@@ -1,0 +1,37 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "unknown",
+      "family": "Segoe Fluent Icons",
+      "name": "Segoe Fluent Icons",
+      "samples": {
+        "unknown": [
+          "541135120cda4c64af72925bcd3b0b1fcbaed667826469ac7557cf7681cb698d",
+          412,
+          96,
+          6
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "unknown",
+      "family": "Segoe MDL2 Assets",
+      "name": "Segoe MDL2 Assets",
+      "samples": {
+        "unknown": [
+          "ba40cc087c0c102aac8edca36625510b92d9cac1c78b8968881247353eaca04f",
+          412,
+          96,
+          6
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    }
+  ],
+  "package": "microsoft.segoe-icons",
+  "previewKey": "036a7d1ee8179c5d5a0f9de3e592c3dfc619cd84265876ef165baa8ca8faca15",
+  "schema": 1
+}
