@@ -1,0 +1,547 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "ar",
+      "family": "HarmonyOS Sans Naskh Arabic UI",
+      "name": "HarmonyOS Sans Naskh Arabic UI Thin",
+      "samples": {
+        "ar": [
+          "31c58873b2e21d83c875553bb54cbbfe53fbb17ef3da80ef55b3e6ee40a0894e",
+          750,
+          116
+        ],
+        "az-ir": [
+          "95697b7aa13ea0e56f17104e61e01fd59453194eaf611043ab15988734ef1f82",
+          1232,
+          107
+        ],
+        "fa": [
+          "a9057deb8498e14ee2522908a83a617b951c03069938edc47a08534593fd6731",
+          1232,
+          85
+        ],
+        "lah": [
+          "0b663f9fbc680bfad16f82f643690c1fcc54970f5180d9b5b2e5527adb357ee4",
+          1232,
+          110
+        ],
+        "ota": [
+          "81a620387a9e699cfa10cb2e9f353ff65a9d4d88a63d788738f0ce92800e3e48",
+          1232,
+          95
+        ],
+        "pa-pk": [
+          "0b663f9fbc680bfad16f82f643690c1fcc54970f5180d9b5b2e5527adb357ee4",
+          1232,
+          110,
+          1
+        ],
+        "ps-af": [
+          "14eeb30168c82ad8fc600e57c3de45ef5cbf7b9b5363fbcb05f22c27fc3f07f0",
+          1232,
+          104
+        ],
+        "ps-pk": [
+          "fc5e1c85a308e1c9a8ef070e93c3b60faa9a9415c6396dc5676bf4c4c1fa3164",
+          1232,
+          102
+        ],
+        "ug": [
+          "cfbe688875ad4c854f411e93c0ed6edf47cce8dc366520fcb7d2b5d7e5fc926b",
+          1232,
+          98
+        ],
+        "ur": [
+          "63144323baeddbe80ddaa5c7540effc8a71246ecebcd0f8f16d1fb267a4e66a3",
+          1205,
+          102
+        ]
+      },
+      "style": "normal",
+      "weight": 100
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "HarmonyOS Sans Naskh Arabic UI",
+      "name": "HarmonyOS Sans Naskh Arabic UI UltraLight",
+      "samples": {
+        "ar": [
+          "4870b99ef2e37a5790198dfb6bbb27c376a6c61e2b11c84139eb229db96cc03d",
+          765,
+          117
+        ],
+        "az-ir": [
+          "cdb3d1e94c14e3a161b39c47db665bca5a1d9d1a15fb5edc4d853b150fcffa68",
+          1232,
+          107
+        ],
+        "fa": [
+          "8ff0a315d8ce565860d1a0e47667a28563116256d688b1c3ed84494051300483",
+          1232,
+          84
+        ],
+        "lah": [
+          "661f66f39b8afb9a22473bc55ddeb2ec436439270ebe016727223e3f030aa468",
+          1232,
+          110
+        ],
+        "ota": [
+          "e7ac7e38170d5fb80da661e40ce127051e9fa7c5ed465fb140e28063555d3507",
+          1232,
+          96
+        ],
+        "pa-pk": [
+          "661f66f39b8afb9a22473bc55ddeb2ec436439270ebe016727223e3f030aa468",
+          1232,
+          110,
+          1
+        ],
+        "ps-af": [
+          "ba67d1d6cc9727623114498070b204881a6ff5368993f9fc6bb8022f80353911",
+          1232,
+          104
+        ],
+        "ps-pk": [
+          "143f15fdc38d7fd9638678bebb96d8dfd02c79e43638a82523708a2f64556fa3",
+          1232,
+          102
+        ],
+        "ug": [
+          "9bcd0d652e3622dd2394d8da28b586b3b4920287d8ea72f841a56b88fd1a90cf",
+          1232,
+          99
+        ],
+        "ur": [
+          "79ebd0e114f64270be67a2dd4f6c30ad3919e85af1962e89f37775d9753787b4",
+          1229,
+          103
+        ]
+      },
+      "style": "normal",
+      "weight": 200
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "HarmonyOS Sans Naskh Arabic UI",
+      "name": "HarmonyOS Sans Naskh Arabic UI Light",
+      "samples": {
+        "ar": [
+          "994cb24c57883c4ab7fa82b0f4df876dfe6da96a41f7b2049c3ec168961025ce",
+          779,
+          118
+        ],
+        "az-ir": [
+          "ac1e33bc95b47f342bfd47cdd7524420710bd9ce9278cd7da58bfad353880799",
+          1232,
+          107
+        ],
+        "fa": [
+          "62785b4977f7541829ba8d7786c1f57f11ee786f50f904089c0e23367008044a",
+          1232,
+          86
+        ],
+        "lah": [
+          "0910fd6e7f14aa640b1a16b8549dfdb956c7feb65f7f0f7d005236c4f4e1dc60",
+          1232,
+          110
+        ],
+        "ota": [
+          "167508dccc219cf20755f8d19c81b19d04a215deee709f2fcfb070a6fe923028",
+          1232,
+          95
+        ],
+        "pa-pk": [
+          "0910fd6e7f14aa640b1a16b8549dfdb956c7feb65f7f0f7d005236c4f4e1dc60",
+          1232,
+          110,
+          1
+        ],
+        "ps-af": [
+          "62a9537e654334512d89cf705ab97cd224a6f3af8b06d78417b74cb13aad3489",
+          1232,
+          105
+        ],
+        "ps-pk": [
+          "95ff274a5a8b338799f7a877f38d19a8b5acd8bc3800bfcb95b9dd6d4d76e78d",
+          1232,
+          104
+        ],
+        "ug": [
+          "2d52675a2bfbdfaa265f916f9544f7a3da0986049d14c6393d451d0d0b10b96b",
+          1232,
+          100
+        ],
+        "ur": [
+          "de560683faacbc7c3e68f041c3a8ab38d36131642861f13dbdfa3d99ce5a61eb",
+          1232,
+          102
+        ]
+      },
+      "style": "normal",
+      "weight": 300
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "HarmonyOS Sans Naskh Arabic UI",
+      "name": "HarmonyOS Sans Naskh Arabic UI",
+      "samples": {
+        "ar": [
+          "2e13dfa14673acb1c729aba30c1f91e2a7c05af7e634db1a80f6bcc0bd2d79a2",
+          811,
+          120
+        ],
+        "az-ir": [
+          "70b14267988ba6005e27dd0e22a24df3afa8987a55ce8752affdb1c26b53f1a1",
+          1232,
+          108
+        ],
+        "fa": [
+          "d34f68db6c688df25b3e3b2294dd60e8ba6845c2bbf874f60e3d7b83b9fafce4",
+          1232,
+          87
+        ],
+        "lah": [
+          "283b61290302eea2533b62b255162a1b7cc0a341ec618b1a1ccd5b6b4975a9c0",
+          1232,
+          110
+        ],
+        "ota": [
+          "857774e39ae8f5c96d6f0d74ebd732b4e4fb94e82b580e24f6a5a8ec31efdfa1",
+          1232,
+          95
+        ],
+        "pa-pk": [
+          "283b61290302eea2533b62b255162a1b7cc0a341ec618b1a1ccd5b6b4975a9c0",
+          1232,
+          110,
+          1
+        ],
+        "ps-af": [
+          "aaf76ec8765aec1be57b6511a288808f2853147b5bad967138f361bd00513f98",
+          1232,
+          107
+        ],
+        "ps-pk": [
+          "38727fa561faaa694accd1d6e75311bbe3e5737eb105daa28b41dcb62db3dfc2",
+          1232,
+          106
+        ],
+        "ug": [
+          "f8c83ca0b1af9a372b9ec73622bc948cf30750e09a5521a8ca67ca3eff8f565b",
+          1232,
+          101
+        ],
+        "ur": [
+          "8f0cec7641faae62649ae2d7356b4f95f7b69e616914576f00a882f043c1f0a1",
+          1232,
+          101
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "HarmonyOS Sans Naskh Arabic UI",
+      "name": "HarmonyOS Sans Naskh Arabic UI Medium",
+      "samples": {
+        "ar": [
+          "f4ed8fb9507b6daa518a9cda8d0b1d435cbd739004ca764a95454cf21ae467fc",
+          831,
+          122
+        ],
+        "az-ir": [
+          "b83f28cd2d1f2a068f33cc68c06b14e2fc8ba806a599f3cd6bede38b911a449e",
+          1232,
+          108
+        ],
+        "fa": [
+          "179430d82683a0c578024c57176217f27750db681670e597e185ae830ae02c3d",
+          1232,
+          88
+        ],
+        "lah": [
+          "96daed6add48eb087b9236dd99fedc78224188ebb4d6a52a4113604cb8c44a7f",
+          1232,
+          110
+        ],
+        "ota": [
+          "80ef164c2d1881fb69c8affe9c79ee611a833904acd0ace33d9c54546ce1e88c",
+          1232,
+          94
+        ],
+        "pa-pk": [
+          "96daed6add48eb087b9236dd99fedc78224188ebb4d6a52a4113604cb8c44a7f",
+          1232,
+          110,
+          1
+        ],
+        "ps-af": [
+          "18875221e41a48d902d4d1211bdf5f3f9c3a3c2c38ed19cae107789cab97c7c9",
+          1232,
+          108
+        ],
+        "ps-pk": [
+          "801ae1d3d93a915a47602c4000457403eec9854f5ded7955efb06474153dc632",
+          1232,
+          106
+        ],
+        "ug": [
+          "3f2c20413a2726ca0d26e34a3824ab8f4bf9ff62f7de8cb9572e30504800948f",
+          1232,
+          103
+        ],
+        "ur": [
+          "9b64d9b0ac7d9a729a048501c816e217585c4b100814ae70313d538b2ed99f60",
+          1232,
+          99
+        ]
+      },
+      "style": "normal",
+      "weight": 500
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "HarmonyOS Sans Naskh Arabic UI",
+      "name": "HarmonyOS Sans Naskh Arabic UI SemiBold",
+      "samples": {
+        "ar": [
+          "4c362c8bc0cfbfc7e4c9841ebf5c099aec1c71451d0f069b8436ef5ea33ad008",
+          854,
+          124
+        ],
+        "az-ir": [
+          "fb3b2b6dffed9b60f0ec6fef69d307e959167465432899bc49feebe0ae3cbd12",
+          1232,
+          108
+        ],
+        "fa": [
+          "c8db7906b3d3c6d5caf5c7bb302682fd13510b2595b38d1cc7f742faf3e22353",
+          1232,
+          89
+        ],
+        "lah": [
+          "787c0ca9361c09d5853699f01c8bc14920c7df91d955016c36a5f3cf212f04d1",
+          1232,
+          110
+        ],
+        "ota": [
+          "495bde7e2d6dc57eedc2d42f93b5a452e93b1e6918f82f83686369edbc728357",
+          1232,
+          95
+        ],
+        "pa-pk": [
+          "787c0ca9361c09d5853699f01c8bc14920c7df91d955016c36a5f3cf212f04d1",
+          1232,
+          110,
+          1
+        ],
+        "ps-af": [
+          "2518190c5835eb485d68452ed103c79c1fa7508455c11efa3761504ed55fef73",
+          1232,
+          110
+        ],
+        "ps-pk": [
+          "bfe8606551921e8cb42185a6486dda8488e9f426e94cd1d907e60c04e9f534ee",
+          1232,
+          109
+        ],
+        "ug": [
+          "d1fd23df792a047ffdf3589016fb243a815aca5d54d1268abae66a2345228fc1",
+          1232,
+          104
+        ],
+        "ur": [
+          "7b1c2852b7690757fba0dee3f83193b43685e45f89ba1b574cec9a2c5399d8e0",
+          1232,
+          97
+        ]
+      },
+      "style": "normal",
+      "weight": 600
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "HarmonyOS Sans Naskh Arabic UI",
+      "name": "HarmonyOS Sans Naskh Arabic UI Bold",
+      "samples": {
+        "ar": [
+          "28a7814c4785d96508324821a85cc4840b9ff13ffbf2ad45a3b196083a37c73a",
+          878,
+          127
+        ],
+        "az-ir": [
+          "e61e8d89969a3c5aca98a76a96ec448cbd61d3f945736aa2d639d4fa3eea8053",
+          1232,
+          109
+        ],
+        "fa": [
+          "8cb39bd4b1d2b6669a7e9f6e9210bed04a06c8dc395e81ccf391f8e4cc58e481",
+          1232,
+          87
+        ],
+        "lah": [
+          "b6d5542f82285b3e78cf797eb14ad2d1c80bf3e16b601d734dcbe0a55d2b4b6f",
+          1232,
+          111
+        ],
+        "ota": [
+          "7852a239a87175e8cdb085875ece1a2d8a80cd787a457bb75465eecd2b80346e",
+          1232,
+          96
+        ],
+        "pa-pk": [
+          "b6d5542f82285b3e78cf797eb14ad2d1c80bf3e16b601d734dcbe0a55d2b4b6f",
+          1232,
+          111,
+          1
+        ],
+        "ps-af": [
+          "9ca678188d856397be8b5b38c8fb19292b6c5930094ad3d01d178de5ae39753c",
+          1232,
+          111
+        ],
+        "ps-pk": [
+          "6f0207550d9914a5e064f4e36c09bf634aa317b50d2c16ab1e89279074754260",
+          1232,
+          110
+        ],
+        "ug": [
+          "27d97a5ebb7d7fbc78ddc5c043c415a38a41d7167240035cf194e1b7ad487106",
+          1232,
+          105
+        ],
+        "ur": [
+          "aa717e8325a2bc94026867e67e3ea602a614a949bd98348605cdcc9125bdd152",
+          1232,
+          96
+        ]
+      },
+      "style": "normal",
+      "weight": 700
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "HarmonyOS Sans Naskh Arabic UI",
+      "name": "HarmonyOS Sans Naskh Arabic UI Heavy",
+      "samples": {
+        "ar": [
+          "5ee628901cc5ed20db51c3d91172a3bdcf161882f61d76874bd432ba5c8679cd",
+          891,
+          127
+        ],
+        "az-ir": [
+          "846db617e0e88e0d8eda79bf0f92f70419f3dc7d6dbda3b48e06891ee7d2a8e7",
+          1232,
+          110
+        ],
+        "fa": [
+          "2bd3575472bd188e5f23f5fb15ae00dd62b0237d72ee715ebed9f700cf5ca61c",
+          1232,
+          88
+        ],
+        "lah": [
+          "230b4447835cb51ef4a5eec724dffdd74b8a28cc174781aea7821d5c836be124",
+          1232,
+          111
+        ],
+        "ota": [
+          "73b4172ce53a4f7e9466a4ec0cc41f5900c53c12348f0c8d634d341bf3a5a5b5",
+          1232,
+          97
+        ],
+        "pa-pk": [
+          "230b4447835cb51ef4a5eec724dffdd74b8a28cc174781aea7821d5c836be124",
+          1232,
+          111,
+          1
+        ],
+        "ps-af": [
+          "d2216b4f79e989ab16ffa0cc07780c3ced79e17f2af721c4e4031e7ac2caa908",
+          1232,
+          111
+        ],
+        "ps-pk": [
+          "49a2410719800a054520b035c323cdedf0fd237f2eb9123b7772df2d280e8f6a",
+          1232,
+          110
+        ],
+        "ug": [
+          "4d15f0459732b9cd803d72c2f36ed05e509e50bf2f82d009e8d830f547df6b5a",
+          1232,
+          106
+        ],
+        "ur": [
+          "1a9c446264154729e03094ce4536c3f82a0f40da24e2391a4811efdde36e1306",
+          1232,
+          95
+        ]
+      },
+      "style": "normal",
+      "weight": 800
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "HarmonyOS Sans Naskh Arabic UI",
+      "name": "HarmonyOS Sans Naskh Arabic UI Black",
+      "samples": {
+        "ar": [
+          "3f14331c9725a9dace20fa409c6d5988a468e46e0ade5211e63acd95f2334672",
+          904,
+          129
+        ],
+        "az-ir": [
+          "542b4dcbf26ee021ae146a5706906138bc8ef75b5104e4609e368b24b8bb8a91",
+          1232,
+          111
+        ],
+        "fa": [
+          "f1912aa6e1e95474045023c41ee4fe5e11e6ac45ce0eb5d709964884f9356f98",
+          1232,
+          88
+        ],
+        "lah": [
+          "97aacc391c54db710e90047c1cefccaea45ece9a78c4a4ac8158f02e0a8475ed",
+          1232,
+          112
+        ],
+        "ota": [
+          "2f158f42cf1b28970aa0c52f6c8604baa03164cb892d6203c7e634ab957698ea",
+          1232,
+          99
+        ],
+        "pa-pk": [
+          "97aacc391c54db710e90047c1cefccaea45ece9a78c4a4ac8158f02e0a8475ed",
+          1232,
+          112,
+          1
+        ],
+        "ps-af": [
+          "6409f3f554c1a1793f7bc08d7bc86a9ccc7f27877a73b7d2d904d6da7281c025",
+          1232,
+          112
+        ],
+        "ps-pk": [
+          "cef0d97865f5bbedcb3692339a980c02efebbb4576239ad2e9efbafad6e30203",
+          1232,
+          111
+        ],
+        "ug": [
+          "12acb9d64e05690770ae2387f2dc65f82e6169e6fd762d28abe5e1e7162b75bf",
+          1232,
+          107
+        ],
+        "ur": [
+          "387f65ba88c175265140301ed993a71514a187a11af0eff0f6e9d9f624b35132",
+          1232,
+          94
+        ]
+      },
+      "style": "normal",
+      "weight": 900
+    }
+  ],
+  "package": "huawei.harmonyos-sans-naskh-arabic-ui",
+  "previewKey": "815f016747aa644d408bb676da45989ffff267c54c259c679d537cb51690f1b2",
+  "schema": 1
+}
