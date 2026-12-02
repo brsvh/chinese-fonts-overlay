@@ -25,14 +25,7 @@ jobs:
         with:
           ref: ${{ github.event.repository.default_branch }}
           persist-credentials: false
-      - uses: cachix/install-nix-action@v32.1.0
-        with:
-          extra_nix_config: |
-            accept-flake-config = false
-            allow-import-from-derivation = false
-            builders =
-            experimental-features = nix-command flakes
       - name: Record validated successful builds
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: nix run --no-update-lock-file --no-write-lock-file .#ci -- record-builds
+        run: node ci/cli.mjs record-builds

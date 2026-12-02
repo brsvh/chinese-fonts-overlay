@@ -12,10 +12,30 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  flake:
-    name: Flake checks
+  lint:
+    name: Format and metadata
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@v32.1.0
+        with:
+          extra_nix_config: |
+            accept-flake-config = false
+            allow-import-from-derivation = false
+            builders =
+            experimental-features = nix-command flakes ca-derivations
+      - name: Check source formatting
+        run: nix fmt --no-update-lock-file --no-write-lock-file -- --fail-on-change
+      - name: Check flake and font metadata
+        run: nix flake check --no-update-lock-file --no-write-lock-file --print-build-logs
+
+  pages:
+    name: Website fixtures
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -29,11 +49,41 @@ jobs:
             experimental-features = nix-command flakes ca-derivations
             extra-substituters = https://cache.brsvh.org
             extra-trusted-public-keys = cache.brsvh.org-1:HqcG/vJ7jeSLU48jV4yg8Ot+rUPP2v0vIAAnDEqVSvk=
-      - name: Check source formatting
-        run: nix fmt --no-update-lock-file --no-write-lock-file -- --fail-on-change
-      - name: Check flake and font metadata
-        run: nix flake check --no-update-lock-file --no-write-lock-file --print-build-logs
       - name: Check website with licensed fixtures
         run: nix develop --no-update-lock-file --no-write-lock-file .#pages -c make -C pages -j2 check
+
+  manual:
+    name: User manual
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@v32.1.0
+        with:
+          extra_nix_config: |
+            accept-flake-config = false
+            allow-import-from-derivation = false
+            builders =
+            experimental-features = nix-command flakes ca-derivations
       - name: Check the complete HTML and Info manual
         run: nix develop --no-update-lock-file --no-write-lock-file .#manual -c make -C pages check-manual
+
+  flake:
+    name: Flake checks
+    needs: [lint, pages, manual]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify flake checks
+        env:
+          LINT_RESULT: ${{ needs.lint.result }}
+          PAGES_RESULT: ${{ needs.pages.result }}
+          MANUAL_RESULT: ${{ needs.manual.result }}
+        run: |
+          if [[ "$LINT_RESULT" != success || "$PAGES_RESULT" != success || "$MANUAL_RESULT" != success ]]; then
+            echo 'One or more flake checks failed, were cancelled, or are missing.' >&2
+            exit 1
+          fi
