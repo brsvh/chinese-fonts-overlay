@@ -32,7 +32,13 @@ async function fetchJSON(url, signal) {
     throw new Error(`HTTP ${response.status}`);
   }
 
-  return response.json();
+  const data = await response.json();
+
+  if (data === null || typeof data !== 'object' || Array.isArray(data)) {
+    throw new Error('Invalid JSON object');
+  }
+
+  return data;
 }
 
 function catalogImports(view, pushURL) {
@@ -130,6 +136,7 @@ function catalogImports(view, pushURL) {
       array: (value, key) =>
         value !== null &&
         typeof value === 'object' &&
+        !Array.isArray(value) &&
         Object.hasOwn(value, key) &&
         Array.isArray(value[key])
           ? value[key]
@@ -140,13 +147,13 @@ function catalogImports(view, pushURL) {
           : '',
       length: (value) => (Array.isArray(value) ? value.length : 0),
       text: (value, key) =>
-        value !== null && typeof value === 'object' && Object.hasOwn(value, key)
-          ? String(value[key] ?? '')
+        value !== null &&
+        typeof value === 'object' &&
+        !Array.isArray(value) &&
+        Object.hasOwn(value, key) &&
+        typeof value[key] === 'string'
+          ? value[key]
           : '',
-      has: (value, key) =>
-        value !== null && typeof value === 'object' && Object.hasOwn(value, key)
-          ? 1
-          : 0,
     },
 
     browser: {

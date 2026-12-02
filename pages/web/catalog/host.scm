@@ -28,7 +28,6 @@
             json-at
             json-length
             json-text
-            json-has
             current-url
             url-parameter
             set-parameter!
@@ -168,10 +167,6 @@
 (define-foreign json-text
   "json" "text"
   (ref extern) (ref string) -> (ref string))
-
-(define-foreign json-has
-  "json" "has"
-  (ref extern) (ref string) -> i32)
 
 (define-foreign current-url
   "browser" "url"

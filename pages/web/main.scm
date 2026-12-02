@@ -94,31 +94,34 @@
 
 (define (sample-text tag entry)
   "Resolve the localized sample text for TAG and compact manifest ENTRY."
-  (let* ((raw (if (> (json-length entry) 3) (json-at entry 3) ""))
+  (let* ((texts (json-array sample-texts tag))
+         (raw (if (> (json-length entry) 3) (json-at entry 3) ""))
          (parsed (and (not (string-null? raw)) (string->number raw)))
-         (index (if (and (exact-integer? parsed) (>= parsed 0)) parsed 0)))
-    (json-at (json-array sample-texts tag) index)))
+         (index (if (and (exact-integer? parsed)
+                         (>= parsed 0)
+                         (< parsed (json-length texts)))
+                    parsed
+                    0)))
+    (json-at texts index)))
 
 (define (sample-groups data languages cover?)
   "Group LANGUAGES sharing an image; a cover shows only the first match."
   (let loop ((tags languages) (groups '()))
     (if (or (null? tags) (and cover? (pair? groups)))
         groups
-        (let ((tag (car tags)))
-          (if (= 0 (json-has data tag))
+        (let* ((tag (car tags))
+               (entry (json-array data tag)))
+          (if (or (< (json-length entry) 3)
+                  (string-null? (json-at entry 0)))
               (loop (cdr tags) groups)
-              (let ((entry (json-array data tag)))
-                (if (or (< (json-length entry) 3)
-                        (string-null? (json-at entry 0)))
-                    (loop (cdr tags) groups)
-                    (let* ((url (sample-image-url entry))
-                           (found (assoc url groups)))
-                      (if found
-                          (begin
-                            (set-cdr! found (append (cdr found) (list tag)))
-                            (loop (cdr tags) groups))
-                          (loop (cdr tags)
-                                (append groups (list (list url tag)))))))))))))
+              (let* ((url (sample-image-url entry))
+                     (found (assoc url groups)))
+                (if found
+                    (begin
+                      (set-cdr! found (append (cdr found) (list tag)))
+                      (loop (cdr tags) groups))
+                    (loop (cdr tags)
+                          (append groups (list (list url tag)))))))))))
 
 (define (show-images! state data groups generation retry?)
   "Load selected images, keeping successes and reporting partial failures."
