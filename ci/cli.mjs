@@ -15,6 +15,7 @@ try {
       directory: { type: 'string', default: '.ci-work' },
       output: { type: 'string' },
       plan: { type: 'string' },
+      audit: { type: 'string' },
       shard: { type: 'string' },
     },
   });
@@ -49,6 +50,7 @@ try {
       shard,
       values.directory,
       readJson(process.env.GITHUB_EVENT_PATH),
+      values.audit ? readJson(values.audit) : null,
     );
 
     process.exitCode = ok ? 0 : 1;

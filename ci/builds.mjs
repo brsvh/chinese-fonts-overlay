@@ -7,6 +7,7 @@ import {
   ensure,
   policy,
   repository,
+  storePattern,
   writeJson,
 } from './common.mjs';
 import {
@@ -19,6 +20,7 @@ import {
 import { output } from './github.mjs';
 import { readState } from './build-state.mjs';
 import {
+  fields,
   recordSchema,
   same,
   validateContext,
@@ -33,6 +35,7 @@ export const controllerFiles = [
   'lib/default.nix',
   'lib/flake.nix',
   'pages/default.nix',
+  'pages/src/package.nix',
   'tools/default.nix',
   'tools/flake.nix',
   'tools/flake.lock',
@@ -95,9 +98,17 @@ export function runContext(root, event, env = process.env) {
   const merge = git(root, 'rev-parse', 'HEAD');
   ensure(merge === env.GITHUB_SHA, 'Checkout differs from the workflow');
 
-  const parents = git(root, 'show', '--no-patch', '--format=%P', merge).split(
-    ' ',
-  );
+  const rawCommit = git(root, 'cat-file', 'commit', merge);
+  const parents = [];
+
+  for (const line of rawCommit.split('\n')) {
+    if (line === '') break;
+
+    if (line.startsWith('parent ')) {
+      parents.push(line.slice('parent '.length));
+    }
+  }
+
   ensure(
     same(parents, [pull.base.sha, pull.head.sha]),
     'Merge commit parents differ from the PR event',
@@ -116,7 +127,7 @@ function baselineInventory(root, directory, event) {
     root,
     directory,
     event.pull_request.base.sha,
-    (base) => inventory(base),
+    (base) => inventory(base, { includePreview: false }),
   );
 }
 
@@ -220,6 +231,22 @@ export async function preparePlan(root, directory, event, api) {
 
   writeJson(path.join(directory, 'plan.json'), value);
 
+  const outputs = {};
+
+  for (const name of tasks) {
+    outputs[name] = [
+      ...new Set(Object.values(current.packages[name].outputs)),
+    ].sort();
+  }
+
+  writeJson(path.join(directory, 'audit.json'), {
+    schema: recordSchema,
+    context,
+    controller,
+    forbiddenPaths: cacheRestrictions(current, base),
+    outputs,
+  });
+
   output({
     matrix: JSON.stringify(
       value.shards.map((shard) => ({
@@ -241,7 +268,48 @@ export async function preparePlan(root, directory, event, api) {
   return value;
 }
 
-export function buildShard(root, plan, shardId, directory, event) {
+function validateAudit(audit, plan, shard) {
+  fields(audit, [
+    'schema',
+    'context',
+    'controller',
+    'forbiddenPaths',
+    'outputs',
+  ]);
+  ensure(
+    audit.schema === recordSchema &&
+      same(audit.context, plan.context) &&
+      audit.controller === plan.controller &&
+      Array.isArray(audit.forbiddenPaths) &&
+      audit.forbiddenPaths.every(
+        (entry) => typeof entry === 'string' && storePattern.test(entry),
+      ) &&
+      audit.outputs !== null &&
+      typeof audit.outputs === 'object' &&
+      !Array.isArray(audit.outputs),
+    'Build audit data differs from plan',
+  );
+
+  for (const name of shard.tasks) {
+    ensure(
+      Object.hasOwn(audit.outputs, name),
+      'Missing expected outputs in build audit: ' + name,
+    );
+    const expected = audit.outputs[name];
+    ensure(
+      Array.isArray(expected) &&
+        expected.length > 0 &&
+        expected.every(
+          (entry) => typeof entry === 'string' && storePattern.test(entry),
+        ),
+      'Missing expected outputs in build audit: ' + name,
+    );
+  }
+
+  return audit;
+}
+
+export function buildShard(root, plan, shardId, directory, event, audit) {
   const context = runContext(root, event);
   ensure(
     same(context, plan.context) && controllerDigest(root) === plan.controller,
@@ -251,13 +319,37 @@ export function buildShard(root, plan, shardId, directory, event) {
   const shard = plan.shards[shardId];
   ensure(shard, 'Invalid shard selection');
 
-  const current = inventory(root);
   directory = path.resolve(directory);
   fs.mkdirSync(directory, { recursive: true });
 
-  if (shard.cacheable) {
-    const base = baselineInventory(root, directory, event);
-    current.forbiddenPaths = cacheRestrictions(current, base);
+  let expectedOutputs;
+  let forbiddenPaths;
+
+  if (audit) {
+    validateAudit(audit, plan, shard);
+    expectedOutputs = audit.outputs;
+    forbiddenPaths = audit.forbiddenPaths;
+  } else {
+    const current = inventory(root);
+
+    if (shard.cacheable) {
+      const base = baselineInventory(root, directory, event);
+      forbiddenPaths = cacheRestrictions(current, base);
+    }
+
+    expectedOutputs = {};
+
+    for (const name of shard.tasks) {
+      const item = current.packages[name];
+      const expected = plan.packages[name];
+      ensure(
+        !item.windows &&
+          item.cacheable === shard.cacheable &&
+          item.buildKey === expected.buildKey,
+        'Re-evaluated build policy differs: ' + name,
+      );
+      expectedOutputs[name] = [...new Set(Object.values(item.outputs))].sort();
+    }
   }
 
   const artifacts = path.join(directory, 'artifacts');
@@ -274,17 +366,9 @@ export function buildShard(root, plan, shardId, directory, event) {
   let failed = false;
 
   for (const name of shard.tasks) {
-    const item = current.packages[name];
     const expected = plan.packages[name];
-    ensure(
-      !item.windows &&
-        item.cacheable === shard.cacheable &&
-        item.buildKey === expected.buildKey,
-      'Re-evaluated build policy differs: ' + name,
-    );
-
     const receipt = {
-      buildKey: item.buildKey,
+      buildKey: expected.buildKey,
       buildSucceeded: false,
     };
     receipts.packages[name] = receipt;
@@ -295,12 +379,12 @@ export function buildShard(root, plan, shardId, directory, event) {
         ...new Set(built.flatMap((result) => Object.values(result.outputs))),
       ].sort();
       ensure(
-        same(realized, [...new Set(Object.values(item.outputs))].sort()),
+        same(realized, expectedOutputs[name]),
         'Realized outputs differ from the plan',
       );
 
       if (shard.cacheable) {
-        auditClosure(realized, current.forbiddenPaths);
+        auditClosure(realized, forbiddenPaths);
       }
 
       receipt.buildSucceeded = true;
