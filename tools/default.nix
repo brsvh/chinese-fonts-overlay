@@ -35,6 +35,9 @@ in
 
       baseFontPkgs = import packageNixpkgs {
         inherit system;
+
+        config = { };
+        overlays = [ ];
       };
 
       fontPkgs = import packageNixpkgs {
@@ -91,6 +94,10 @@ in
           import path checkArguments
         );
 
+      ci = import (projectRoot + /ci) {
+        inherit pkgs;
+      };
+
       updateFontLanguages =
         pkgs.callPackage
           ./update-font-languages/package.nix
@@ -112,6 +119,8 @@ in
             config = {
               allowUnfree = true;
             };
+
+            overlays = [ ];
           };
         };
       };
@@ -122,9 +131,7 @@ in
             description = "Font build planning and publication records";
           };
 
-          program = "${
-            import (projectRoot + /ci) { inherit pkgs; }
-          }/bin/chinese-fonts-overlay-ci";
+          program = getExe ci;
           type = "app";
         };
 
@@ -144,20 +151,6 @@ in
       ];
 
       devShells = {
-        ci = pkgs.mkShell {
-          packages = with pkgs; [
-            awscli2
-            git
-            gnutar
-            guile
-            guile-gcrypt
-            guile-json
-            gzip
-            nix
-            nodejs
-          ];
-        };
-
         default =
           import
             (projectRoot + /tools/dev-shells/default.nix)
