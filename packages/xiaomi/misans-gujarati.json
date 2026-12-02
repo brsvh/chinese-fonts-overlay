@@ -1,0 +1,147 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "gu",
+      "family": "MiSans Gujarati",
+      "name": "MiSans Gujarati Thin",
+      "samples": {
+        "gu": [
+          "4832083bbdf5258d9f134a5b26846f28e609a89db7f9c2043ac23a673672cb52",
+          996,
+          116
+        ]
+      },
+      "style": "normal",
+      "weight": 150
+    },
+    {
+      "defaultLanguage": "gu",
+      "family": "MiSans Gujarati",
+      "name": "MiSans Gujarati ExtraLight",
+      "samples": {
+        "gu": [
+          "d7bb1790708b71331ca52b3d08683b7f3d9cb1295df92e3a5dc8e2e2ae9537de",
+          1009,
+          118
+        ]
+      },
+      "style": "normal",
+      "weight": 200
+    },
+    {
+      "defaultLanguage": "gu",
+      "family": "MiSans Gujarati",
+      "name": "MiSans Gujarati Light",
+      "samples": {
+        "gu": [
+          "abd46088ce542fc7c5f54554de185f3fb43c8e26eceb70b988cafa0ebd86abf2",
+          1024,
+          119
+        ]
+      },
+      "style": "normal",
+      "weight": 250
+    },
+    {
+      "defaultLanguage": "gu",
+      "family": "MiSans Gujarati",
+      "name": "MiSans Gujarati Normal",
+      "samples": {
+        "gu": [
+          "2f3b880d5869281eef7e441c4c81d67e342fa7441028c369b0a82e8d7975ca94",
+          1043,
+          121
+        ]
+      },
+      "style": "normal",
+      "weight": 305
+    },
+    {
+      "defaultLanguage": "gu",
+      "family": "MiSans Gujarati",
+      "name": "MiSans Gujarati",
+      "samples": {
+        "gu": [
+          "56e531671f0137649cb3ed98c46f878c7c64226cad9cdfc4135b4c23a9530221",
+          1047,
+          122
+        ]
+      },
+      "style": "normal",
+      "weight": 330
+    },
+    {
+      "defaultLanguage": "gu",
+      "family": "MiSans Gujarati",
+      "name": "MiSans Gujarati Medium",
+      "samples": {
+        "gu": [
+          "eae674a62bacf26728a90ce6c2150984f91000aa32cd31b02872213aed76b42e",
+          1058,
+          122
+        ]
+      },
+      "style": "normal",
+      "weight": 380
+    },
+    {
+      "defaultLanguage": "gu",
+      "family": "MiSans Gujarati",
+      "name": "MiSans Gujarati Demibold",
+      "samples": {
+        "gu": [
+          "19983a84cba4dd04916d279415aa097ff37243ef1f4c8fe4eba02eb4483cf70c",
+          1070,
+          123
+        ]
+      },
+      "style": "normal",
+      "weight": 450
+    },
+    {
+      "defaultLanguage": "gu",
+      "family": "MiSans Gujarati",
+      "name": "MiSans Gujarati Semibold",
+      "samples": {
+        "gu": [
+          "3b8e663a5055783be48835eda766aa0f3008f1c576ec939801fe8bb1a5201875",
+          1082,
+          124
+        ]
+      },
+      "style": "normal",
+      "weight": 520
+    },
+    {
+      "defaultLanguage": "gu",
+      "family": "MiSans Gujarati",
+      "name": "MiSans Gujarati Bold",
+      "samples": {
+        "gu": [
+          "cc0a7f19719e1d92a992e03c764ec872929e7fa761c17e819b72d0e9cc2b7853",
+          1102,
+          125
+        ]
+      },
+      "style": "normal",
+      "weight": 630
+    },
+    {
+      "defaultLanguage": "gu",
+      "family": "MiSans Gujarati",
+      "name": "MiSans Gujarati Heavy",
+      "samples": {
+        "gu": [
+          "14e180fcf5ee68a97efe7e22084579c73982a4733e865dae394d0817dc1bd09a",
+          1118,
+          126
+        ]
+      },
+      "style": "normal",
+      "weight": 700
+    }
+  ],
+  "package": "xiaomi.misans-gujarati",
+  "previewKey": "f272a7fd53c80466989dd98ce0179ed15f8167d3b2503692d393f4a5702d6b78",
+  "schema": 1
+}

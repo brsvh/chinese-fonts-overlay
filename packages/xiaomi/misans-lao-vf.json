@@ -1,0 +1,147 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "lo",
+      "family": "MiSans Lao VF",
+      "name": "MiSans Lao VF Thin",
+      "samples": {
+        "lo": [
+          "eec147f7b292cda16697f2832b25dd1ff3805acb36035d5706331c6407a1cafc",
+          852,
+          97
+        ]
+      },
+      "style": "normal",
+      "weight": 150
+    },
+    {
+      "defaultLanguage": "lo",
+      "family": "MiSans Lao VF",
+      "name": "MiSans Lao VF ExtraLight",
+      "samples": {
+        "lo": [
+          "6ce2fc4553235ff232a8e0ff48fc6ff1e70c4d5e4a5fedd41c848362e8cba44c",
+          867,
+          97
+        ]
+      },
+      "style": "normal",
+      "weight": 200
+    },
+    {
+      "defaultLanguage": "lo",
+      "family": "MiSans Lao VF",
+      "name": "MiSans Lao VF Light",
+      "samples": {
+        "lo": [
+          "24585e42f525c44f5fd03309d80994a1ae9a9bba1c5931cd50e314e5291336b4",
+          878,
+          97
+        ]
+      },
+      "style": "normal",
+      "weight": 250
+    },
+    {
+      "defaultLanguage": "lo",
+      "family": "MiSans Lao VF",
+      "name": "MiSans Lao VF Normal",
+      "samples": {
+        "lo": [
+          "f753e46b97a3982e2854747815bd52159b3ceb739f5f476a9ea5eaaa90c922f1",
+          892,
+          98
+        ]
+      },
+      "style": "normal",
+      "weight": 305
+    },
+    {
+      "defaultLanguage": "lo",
+      "family": "MiSans Lao VF",
+      "name": "MiSans Lao VF Regular",
+      "samples": {
+        "lo": [
+          "4afb9a41a8de2ac209657e277ee064072fd776c934cd3df035254e9c0f14bb7d",
+          903,
+          100
+        ]
+      },
+      "style": "normal",
+      "weight": 330
+    },
+    {
+      "defaultLanguage": "lo",
+      "family": "MiSans Lao VF",
+      "name": "MiSans Lao VF Medium",
+      "samples": {
+        "lo": [
+          "d66c4d420baf244dc6588185a818ccf2800922b0bb837d073a722fd990f6221f",
+          909,
+          100
+        ]
+      },
+      "style": "normal",
+      "weight": 380
+    },
+    {
+      "defaultLanguage": "lo",
+      "family": "MiSans Lao VF",
+      "name": "MiSans Lao VF Demibold",
+      "samples": {
+        "lo": [
+          "addf43b7210d007da7abb9ab536926515367d20756ba2629abd27c637e13a944",
+          920,
+          100
+        ]
+      },
+      "style": "normal",
+      "weight": 450
+    },
+    {
+      "defaultLanguage": "lo",
+      "family": "MiSans Lao VF",
+      "name": "MiSans Lao VF Semibold",
+      "samples": {
+        "lo": [
+          "ad902426cd9f95fc5bb78ffeb5b83a6a93dcccb10ce09f6937161f77c66d9d52",
+          932,
+          100
+        ]
+      },
+      "style": "normal",
+      "weight": 520
+    },
+    {
+      "defaultLanguage": "lo",
+      "family": "MiSans Lao VF",
+      "name": "MiSans Lao VF Bold",
+      "samples": {
+        "lo": [
+          "168123c2f51568eedf752be9d2b837bee3f9685e1abf75a629d9f6cca68f0194",
+          956,
+          100
+        ]
+      },
+      "style": "normal",
+      "weight": 630
+    },
+    {
+      "defaultLanguage": "lo",
+      "family": "MiSans Lao VF",
+      "name": "MiSans Lao VF Heavy",
+      "samples": {
+        "lo": [
+          "dbdb67c8fb680fe003c331d21361e2b875ab2851c6b35aa5155045216b324f1b",
+          969,
+          101
+        ]
+      },
+      "style": "normal",
+      "weight": 700
+    }
+  ],
+  "package": "xiaomi.misans-lao-vf",
+  "previewKey": "45efd9f384e7dca47bfbd366a15ff1ce747f9d4f68159cb48b02773c9f428ba6",
+  "schema": 1
+}

@@ -1,0 +1,147 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "pa",
+      "family": "MiSans Gurmukhi",
+      "name": "MiSans Gurmukhi Thin",
+      "samples": {
+        "pa": [
+          "8c949a7a66087865c22224de5a2ad1c45951f38f1799a132b35b28ef47f98255",
+          1232,
+          113
+        ]
+      },
+      "style": "normal",
+      "weight": 150
+    },
+    {
+      "defaultLanguage": "pa",
+      "family": "MiSans Gurmukhi",
+      "name": "MiSans Gurmukhi ExtraLight",
+      "samples": {
+        "pa": [
+          "9dd2f9d26eebec7d5546a1bc3b5464e03fdd17f6036a3681dfb8553d89cf2462",
+          1232,
+          115
+        ]
+      },
+      "style": "normal",
+      "weight": 200
+    },
+    {
+      "defaultLanguage": "pa",
+      "family": "MiSans Gurmukhi",
+      "name": "MiSans Gurmukhi Light",
+      "samples": {
+        "pa": [
+          "8aa443ebe744533a0b1775bfeb83f47ad9f3d432d3827bbe007721191753ee9a",
+          1232,
+          114
+        ]
+      },
+      "style": "normal",
+      "weight": 250
+    },
+    {
+      "defaultLanguage": "pa",
+      "family": "MiSans Gurmukhi",
+      "name": "MiSans Gurmukhi Normal",
+      "samples": {
+        "pa": [
+          "60ef2157e2e361f8ca8f7bd6d2b52def92f119478f115850e7f88ea92714b818",
+          1232,
+          115
+        ]
+      },
+      "style": "normal",
+      "weight": 305
+    },
+    {
+      "defaultLanguage": "pa",
+      "family": "MiSans Gurmukhi",
+      "name": "MiSans Gurmukhi",
+      "samples": {
+        "pa": [
+          "b360848ae55b54c63350bd43e37978156c6c4fc9769e5153df24f2e032b08dc0",
+          1232,
+          115
+        ]
+      },
+      "style": "normal",
+      "weight": 330
+    },
+    {
+      "defaultLanguage": "pa",
+      "family": "MiSans Gurmukhi",
+      "name": "MiSans Gurmukhi Medium",
+      "samples": {
+        "pa": [
+          "0f63214c6bdc7f2d7a5e8e44c66d8815a41118ae4a7bfa1ca3d44114cef5d559",
+          1232,
+          115
+        ]
+      },
+      "style": "normal",
+      "weight": 380
+    },
+    {
+      "defaultLanguage": "pa",
+      "family": "MiSans Gurmukhi",
+      "name": "MiSans Gurmukhi Demibold",
+      "samples": {
+        "pa": [
+          "d82e536317929315b60dd8157fcc347aa6a1c3a6c3fbe4db7fef6fd304cf7da5",
+          1232,
+          116
+        ]
+      },
+      "style": "normal",
+      "weight": 450
+    },
+    {
+      "defaultLanguage": "pa",
+      "family": "MiSans Gurmukhi",
+      "name": "MiSans Gurmukhi Semibold",
+      "samples": {
+        "pa": [
+          "72725ec612ca6c2526f2df112fb8c3a43793077bfa86963ef4804bb982bf9c13",
+          1232,
+          116
+        ]
+      },
+      "style": "normal",
+      "weight": 520
+    },
+    {
+      "defaultLanguage": "pa",
+      "family": "MiSans Gurmukhi",
+      "name": "MiSans Gurmukhi Bold",
+      "samples": {
+        "pa": [
+          "b18395c2d453843164bc737a9694cede1135ba287af3eabc98627dbd80daedb0",
+          1232,
+          117
+        ]
+      },
+      "style": "normal",
+      "weight": 630
+    },
+    {
+      "defaultLanguage": "pa",
+      "family": "MiSans Gurmukhi",
+      "name": "MiSans Gurmukhi Heavy",
+      "samples": {
+        "pa": [
+          "db8386c47517731f25d9e127386866b9b3b94279830f6925c45643eb7d6af885",
+          1232,
+          117
+        ]
+      },
+      "style": "normal",
+      "weight": 700
+    }
+  ],
+  "package": "xiaomi.misans-gurmukhi",
+  "previewKey": "f8ef65e726a3f83be420aa0714385625bd29fa1411b261489e2927893679e592",
+  "schema": 1
+}

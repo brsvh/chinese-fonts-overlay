@@ -1,0 +1,947 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "hi",
+      "family": "MiSans Devanagari",
+      "name": "MiSans Devanagari Thin",
+      "samples": {
+        "anp": [
+          "1bfb8a2ae90122e2101725752cbed97381ecddcc84c698cfd00a7bd2526bb712",
+          1232,
+          91
+        ],
+        "bh": [
+          "1bfb8a2ae90122e2101725752cbed97381ecddcc84c698cfd00a7bd2526bb712",
+          1232,
+          91
+        ],
+        "bhb": [
+          "1bfb8a2ae90122e2101725752cbed97381ecddcc84c698cfd00a7bd2526bb712",
+          1232,
+          91
+        ],
+        "bho": [
+          "1bfb8a2ae90122e2101725752cbed97381ecddcc84c698cfd00a7bd2526bb712",
+          1232,
+          91
+        ],
+        "brx": [
+          "6b0c7831884a827937dea7095ad0dc2b6d10898e9e4844c0b984c3015a2a4ee5",
+          1232,
+          101
+        ],
+        "doi": [
+          "0f8edba44b176d8146bb57faa537ed2b2ded4a3359113c409918e415723dda49",
+          996,
+          107
+        ],
+        "hi": [
+          "ac93721b80baa256bb0ee4843695afe9e931fc28f454ea00d9bbfb30f00d53a8",
+          1223,
+          115
+        ],
+        "hif": [
+          "1bfb8a2ae90122e2101725752cbed97381ecddcc84c698cfd00a7bd2526bb712",
+          1232,
+          91
+        ],
+        "hne": [
+          "1bfb8a2ae90122e2101725752cbed97381ecddcc84c698cfd00a7bd2526bb712",
+          1232,
+          91
+        ],
+        "kok": [
+          "1bfb8a2ae90122e2101725752cbed97381ecddcc84c698cfd00a7bd2526bb712",
+          1232,
+          91
+        ],
+        "mag": [
+          "1bfb8a2ae90122e2101725752cbed97381ecddcc84c698cfd00a7bd2526bb712",
+          1232,
+          91
+        ],
+        "mai": [
+          "f35a4028f380cacb82c08c681f980053a7041f0732b956b877c455182673e90d",
+          753,
+          113
+        ],
+        "mr": [
+          "8e8cdbb61b80a1363ffb7db1e8fd6c913643064c14a546a411b83182c0fc09e8",
+          1054,
+          112
+        ],
+        "ne": [
+          "577e8cf8dabd47b99ed29748f4e15f76eef56fa3c0a7b6e4a5c4ff1d87f8bcb4",
+          848,
+          113
+        ],
+        "raj": [
+          "1bfb8a2ae90122e2101725752cbed97381ecddcc84c698cfd00a7bd2526bb712",
+          1232,
+          91
+        ],
+        "sa": [
+          "04e0f37e845546a1f7714572ca7c3c2062d9006100c5e33327a17a782a7634a1",
+          1007,
+          112
+        ],
+        "the": [
+          "1bfb8a2ae90122e2101725752cbed97381ecddcc84c698cfd00a7bd2526bb712",
+          1232,
+          91
+        ]
+      },
+      "style": "normal",
+      "weight": 150
+    },
+    {
+      "defaultLanguage": "hi",
+      "family": "MiSans Devanagari",
+      "name": "MiSans Devanagari ExtraLight",
+      "samples": {
+        "anp": [
+          "744797643f7b9a2ad9a40f6f138915f37942f69a7518a3a31b9d276efe71ded5",
+          1232,
+          91
+        ],
+        "bh": [
+          "744797643f7b9a2ad9a40f6f138915f37942f69a7518a3a31b9d276efe71ded5",
+          1232,
+          91
+        ],
+        "bhb": [
+          "744797643f7b9a2ad9a40f6f138915f37942f69a7518a3a31b9d276efe71ded5",
+          1232,
+          91
+        ],
+        "bho": [
+          "744797643f7b9a2ad9a40f6f138915f37942f69a7518a3a31b9d276efe71ded5",
+          1232,
+          91
+        ],
+        "brx": [
+          "799981c62109419b0c6d5427ba35c60fbc39a7b4fd1d5fd53ea54076373ebc49",
+          1232,
+          100
+        ],
+        "doi": [
+          "15d7fb7a41ea4caa5075a4d3d3f74a18f6b71ea44be378b92ecc0f309cbdc7ba",
+          1009,
+          108
+        ],
+        "hi": [
+          "60311b379f8a8a5ee2e32203212535d7966100341ae2a1eb8b34602e3ac90793",
+          1232,
+          117
+        ],
+        "hif": [
+          "744797643f7b9a2ad9a40f6f138915f37942f69a7518a3a31b9d276efe71ded5",
+          1232,
+          91
+        ],
+        "hne": [
+          "744797643f7b9a2ad9a40f6f138915f37942f69a7518a3a31b9d276efe71ded5",
+          1232,
+          91
+        ],
+        "kok": [
+          "744797643f7b9a2ad9a40f6f138915f37942f69a7518a3a31b9d276efe71ded5",
+          1232,
+          91
+        ],
+        "mag": [
+          "744797643f7b9a2ad9a40f6f138915f37942f69a7518a3a31b9d276efe71ded5",
+          1232,
+          91
+        ],
+        "mai": [
+          "2cee6575020f55bfe5a36d4df5a02a3eacb88c5a33c332ecfbdc4a6e380bafd3",
+          758,
+          114
+        ],
+        "mr": [
+          "ddb771f9b2b27be511ec148c5edddf26f9f39a88b8825a4db66b51c35e0c7f44",
+          1063,
+          114
+        ],
+        "ne": [
+          "35441813563fd355a466d7c72b6d7e14e05d3f2085a49a779bcc6e51b071c3f3",
+          856,
+          114
+        ],
+        "raj": [
+          "744797643f7b9a2ad9a40f6f138915f37942f69a7518a3a31b9d276efe71ded5",
+          1232,
+          91
+        ],
+        "sa": [
+          "7682fe6f6cf184ca01ac6169876e60730d5e9f31b2bcd4b41fb5721c3c927ada",
+          1017,
+          112
+        ],
+        "the": [
+          "744797643f7b9a2ad9a40f6f138915f37942f69a7518a3a31b9d276efe71ded5",
+          1232,
+          91
+        ]
+      },
+      "style": "normal",
+      "weight": 200
+    },
+    {
+      "defaultLanguage": "hi",
+      "family": "MiSans Devanagari",
+      "name": "MiSans Devanagari Light",
+      "samples": {
+        "anp": [
+          "5597d6817b6cf34b78bc9bf81ed2aa75c581ac44e445ec9c7685d8e6bed3a236",
+          1232,
+          91
+        ],
+        "bh": [
+          "5597d6817b6cf34b78bc9bf81ed2aa75c581ac44e445ec9c7685d8e6bed3a236",
+          1232,
+          91
+        ],
+        "bhb": [
+          "5597d6817b6cf34b78bc9bf81ed2aa75c581ac44e445ec9c7685d8e6bed3a236",
+          1232,
+          91
+        ],
+        "bho": [
+          "5597d6817b6cf34b78bc9bf81ed2aa75c581ac44e445ec9c7685d8e6bed3a236",
+          1232,
+          91
+        ],
+        "brx": [
+          "c570ce66485588508b0a4032668e8165fe060f8680154c428a86bbc42672fe03",
+          1232,
+          100
+        ],
+        "doi": [
+          "22b34ee93915454b9b8100b2ccf10ba10d619dda6438f89303c30e0519e7112e",
+          1020,
+          109
+        ],
+        "hi": [
+          "84f954ef220732e2b4d032e420ee5a574377d4fdcbd2549cb2788a51d41c4988",
+          1232,
+          116
+        ],
+        "hif": [
+          "5597d6817b6cf34b78bc9bf81ed2aa75c581ac44e445ec9c7685d8e6bed3a236",
+          1232,
+          91
+        ],
+        "hne": [
+          "5597d6817b6cf34b78bc9bf81ed2aa75c581ac44e445ec9c7685d8e6bed3a236",
+          1232,
+          91
+        ],
+        "kok": [
+          "5597d6817b6cf34b78bc9bf81ed2aa75c581ac44e445ec9c7685d8e6bed3a236",
+          1232,
+          91
+        ],
+        "mag": [
+          "5597d6817b6cf34b78bc9bf81ed2aa75c581ac44e445ec9c7685d8e6bed3a236",
+          1232,
+          91
+        ],
+        "mai": [
+          "abc4a985c82764c3bae55c07bd02c887341ce969f9e2fb9e9d27d5d7ad91f26f",
+          768,
+          115
+        ],
+        "mr": [
+          "fff155e824bc1bd5adede57b39cfe94fab4805b9230c117fcbaefbeab0479046",
+          1080,
+          115
+        ],
+        "ne": [
+          "758e3378b299ff09e6b50bb7a2de05f8dbd778db0719d8d3322031070c57645b",
+          868,
+          115
+        ],
+        "raj": [
+          "5597d6817b6cf34b78bc9bf81ed2aa75c581ac44e445ec9c7685d8e6bed3a236",
+          1232,
+          91
+        ],
+        "sa": [
+          "493f8df227394a4d4f1f458c785e8d07e5d27d3739978c5cd20aa6bf84aba7ef",
+          1029,
+          113
+        ],
+        "the": [
+          "5597d6817b6cf34b78bc9bf81ed2aa75c581ac44e445ec9c7685d8e6bed3a236",
+          1232,
+          91
+        ]
+      },
+      "style": "normal",
+      "weight": 250
+    },
+    {
+      "defaultLanguage": "hi",
+      "family": "MiSans Devanagari",
+      "name": "MiSans Devanagari Normal",
+      "samples": {
+        "anp": [
+          "7a338824ad5fd7bc5ac5282524fe5531ec08c22a62fcf38d384d8f25ff5fe7d6",
+          1232,
+          91
+        ],
+        "bh": [
+          "7a338824ad5fd7bc5ac5282524fe5531ec08c22a62fcf38d384d8f25ff5fe7d6",
+          1232,
+          91
+        ],
+        "bhb": [
+          "7a338824ad5fd7bc5ac5282524fe5531ec08c22a62fcf38d384d8f25ff5fe7d6",
+          1232,
+          91
+        ],
+        "bho": [
+          "7a338824ad5fd7bc5ac5282524fe5531ec08c22a62fcf38d384d8f25ff5fe7d6",
+          1232,
+          91
+        ],
+        "brx": [
+          "ee9c47ddc45212822300e747e5e2f6387ff7fdab530539b50fdadb52ceed30c3",
+          1232,
+          99
+        ],
+        "doi": [
+          "ab21426d9887fae38c1398ddbd81e1ba509a7a789c1f332d64d16e2a5294ee8c",
+          1031,
+          110
+        ],
+        "hi": [
+          "2c05105a5497bb5ad6cfb12c2a6b870a7b9f03142e0d1ff96743ab815386c801",
+          1232,
+          116
+        ],
+        "hif": [
+          "7a338824ad5fd7bc5ac5282524fe5531ec08c22a62fcf38d384d8f25ff5fe7d6",
+          1232,
+          91
+        ],
+        "hne": [
+          "7a338824ad5fd7bc5ac5282524fe5531ec08c22a62fcf38d384d8f25ff5fe7d6",
+          1232,
+          91
+        ],
+        "kok": [
+          "7a338824ad5fd7bc5ac5282524fe5531ec08c22a62fcf38d384d8f25ff5fe7d6",
+          1232,
+          91
+        ],
+        "mag": [
+          "7a338824ad5fd7bc5ac5282524fe5531ec08c22a62fcf38d384d8f25ff5fe7d6",
+          1232,
+          91
+        ],
+        "mai": [
+          "2f727134bccf4fb26aa940ca38760614047abd7e1d377f29f4c965ecaef0c717",
+          772,
+          116
+        ],
+        "mr": [
+          "818da97de9b301a0ac76e6dd360c0c6205f481525a82d37ce153aa4b0a28ea5e",
+          1089,
+          116
+        ],
+        "ne": [
+          "24a38153e8912ce606786b9f20704f95a397fe3328f5a62de82dbe8a421582ce",
+          876,
+          116
+        ],
+        "raj": [
+          "7a338824ad5fd7bc5ac5282524fe5531ec08c22a62fcf38d384d8f25ff5fe7d6",
+          1232,
+          91
+        ],
+        "sa": [
+          "11ccb490539ad09bd9be79bb84986d98abefd2f7000063a6a03caa0c20a482e9",
+          1041,
+          113
+        ],
+        "the": [
+          "7a338824ad5fd7bc5ac5282524fe5531ec08c22a62fcf38d384d8f25ff5fe7d6",
+          1232,
+          91
+        ]
+      },
+      "style": "normal",
+      "weight": 305
+    },
+    {
+      "defaultLanguage": "hi",
+      "family": "MiSans Devanagari",
+      "name": "MiSans Devanagari",
+      "samples": {
+        "anp": [
+          "ae3ccadf3710ff61fc1c83f2d8a829c28be950c4abc9ec1183f5313e218f9560",
+          1232,
+          90
+        ],
+        "bh": [
+          "ae3ccadf3710ff61fc1c83f2d8a829c28be950c4abc9ec1183f5313e218f9560",
+          1232,
+          90
+        ],
+        "bhb": [
+          "ae3ccadf3710ff61fc1c83f2d8a829c28be950c4abc9ec1183f5313e218f9560",
+          1232,
+          90
+        ],
+        "bho": [
+          "ae3ccadf3710ff61fc1c83f2d8a829c28be950c4abc9ec1183f5313e218f9560",
+          1232,
+          90
+        ],
+        "brx": [
+          "b407ac03f38abbaffd0a23d73f495031b9c7e6c34ad6a83e892083f4d9a30b94",
+          1232,
+          99
+        ],
+        "doi": [
+          "c9513af145d52a8746959a5a5e602301083265ae860e82706bd707f615ddc017",
+          1037,
+          110
+        ],
+        "hi": [
+          "17e58c76b97b919b5fb813c51e556b3231223ae3ff5ded56ad31f7722fc28013",
+          1232,
+          117
+        ],
+        "hif": [
+          "ae3ccadf3710ff61fc1c83f2d8a829c28be950c4abc9ec1183f5313e218f9560",
+          1232,
+          90
+        ],
+        "hne": [
+          "ae3ccadf3710ff61fc1c83f2d8a829c28be950c4abc9ec1183f5313e218f9560",
+          1232,
+          90
+        ],
+        "kok": [
+          "ae3ccadf3710ff61fc1c83f2d8a829c28be950c4abc9ec1183f5313e218f9560",
+          1232,
+          90
+        ],
+        "mag": [
+          "ae3ccadf3710ff61fc1c83f2d8a829c28be950c4abc9ec1183f5313e218f9560",
+          1232,
+          90
+        ],
+        "mai": [
+          "7f965c596031fe002e9d39bbf3bbdcbd6141ae93cea196bc50882261bf01854d",
+          778,
+          117
+        ],
+        "mr": [
+          "71a6d0d16dbed5d2c0ccd51ea8bc3c2d9d22ffb99e3d2a953044de24292d59f3",
+          1093,
+          117
+        ],
+        "ne": [
+          "ce31256e447680a3a0fdba9b467bbbf9ff07776df7be1edd239f243654b86ef0",
+          879,
+          117
+        ],
+        "raj": [
+          "ae3ccadf3710ff61fc1c83f2d8a829c28be950c4abc9ec1183f5313e218f9560",
+          1232,
+          90
+        ],
+        "sa": [
+          "955ca641444882dbb50e1b3680271bf541cb1d2ecb75ab4225774c9f834519f8",
+          1044,
+          114
+        ],
+        "the": [
+          "ae3ccadf3710ff61fc1c83f2d8a829c28be950c4abc9ec1183f5313e218f9560",
+          1232,
+          90
+        ]
+      },
+      "style": "normal",
+      "weight": 330
+    },
+    {
+      "defaultLanguage": "hi",
+      "family": "MiSans Devanagari",
+      "name": "MiSans Devanagari Medium",
+      "samples": {
+        "anp": [
+          "ba2fcb59a31fad72671062492ec1c2036f91424b0b29de6f2a1405ae4f63d15b",
+          1232,
+          92
+        ],
+        "bh": [
+          "ba2fcb59a31fad72671062492ec1c2036f91424b0b29de6f2a1405ae4f63d15b",
+          1232,
+          92
+        ],
+        "bhb": [
+          "ba2fcb59a31fad72671062492ec1c2036f91424b0b29de6f2a1405ae4f63d15b",
+          1232,
+          92
+        ],
+        "bho": [
+          "ba2fcb59a31fad72671062492ec1c2036f91424b0b29de6f2a1405ae4f63d15b",
+          1232,
+          92
+        ],
+        "brx": [
+          "1deb2cfd678dc44167d5ca19ab057642c9ae8cf6c0729e979ee15d1a6a0e3db0",
+          1232,
+          99
+        ],
+        "doi": [
+          "30051c2347247f839689111f4d4505ee24008b878d370f31e024842059132d87",
+          1052,
+          112
+        ],
+        "hi": [
+          "203e652e0e88ffc398afde48376c950ead58268e886c514a8e8eacb437afe546",
+          1232,
+          116
+        ],
+        "hif": [
+          "ba2fcb59a31fad72671062492ec1c2036f91424b0b29de6f2a1405ae4f63d15b",
+          1232,
+          92
+        ],
+        "hne": [
+          "ba2fcb59a31fad72671062492ec1c2036f91424b0b29de6f2a1405ae4f63d15b",
+          1232,
+          92
+        ],
+        "kok": [
+          "ba2fcb59a31fad72671062492ec1c2036f91424b0b29de6f2a1405ae4f63d15b",
+          1232,
+          92
+        ],
+        "mag": [
+          "ba2fcb59a31fad72671062492ec1c2036f91424b0b29de6f2a1405ae4f63d15b",
+          1232,
+          92
+        ],
+        "mai": [
+          "b76ea8b823da9004e5ada2d4aeb3b3aa8d3c80f5d947acf944669274292de797",
+          787,
+          117
+        ],
+        "mr": [
+          "8935ef647ce554c8b2e56982102c83dcd0f26ddfd125808836dbc258625edfe4",
+          1112,
+          118
+        ],
+        "ne": [
+          "3d1cea3dfcfbeacfe5fef8121f5d410eab0a0ab1c34ceb1ae44cdaf6a5c810a9",
+          893,
+          118
+        ],
+        "raj": [
+          "ba2fcb59a31fad72671062492ec1c2036f91424b0b29de6f2a1405ae4f63d15b",
+          1232,
+          92
+        ],
+        "sa": [
+          "c88e4ca3b1be4bdf8ce6258f6bf6065702c7607d9f67223057a0e2a64696768e",
+          1060,
+          115
+        ],
+        "the": [
+          "ba2fcb59a31fad72671062492ec1c2036f91424b0b29de6f2a1405ae4f63d15b",
+          1232,
+          92
+        ]
+      },
+      "style": "normal",
+      "weight": 380
+    },
+    {
+      "defaultLanguage": "hi",
+      "family": "MiSans Devanagari",
+      "name": "MiSans Devanagari Demibold",
+      "samples": {
+        "anp": [
+          "90366c15693a6545246e5b2c7e18f77f17a46283aa84c07cd901ddbceb3e241a",
+          1232,
+          91
+        ],
+        "bh": [
+          "90366c15693a6545246e5b2c7e18f77f17a46283aa84c07cd901ddbceb3e241a",
+          1232,
+          91
+        ],
+        "bhb": [
+          "90366c15693a6545246e5b2c7e18f77f17a46283aa84c07cd901ddbceb3e241a",
+          1232,
+          91
+        ],
+        "bho": [
+          "90366c15693a6545246e5b2c7e18f77f17a46283aa84c07cd901ddbceb3e241a",
+          1232,
+          91
+        ],
+        "brx": [
+          "ba90dae308793a1f33e22613e7a38a00cfa2ba8aaad0ed844f5968b883b49721",
+          1232,
+          99
+        ],
+        "doi": [
+          "22c76fcfc5af92b6aa9da029f11635eeba8aab259f70af47f51d42f31b234dbd",
+          1062,
+          112
+        ],
+        "hi": [
+          "2b61351120f4e436955da709c611390e7f874e945b676637f1fcf45d277c8764",
+          1232,
+          117
+        ],
+        "hif": [
+          "90366c15693a6545246e5b2c7e18f77f17a46283aa84c07cd901ddbceb3e241a",
+          1232,
+          91
+        ],
+        "hne": [
+          "90366c15693a6545246e5b2c7e18f77f17a46283aa84c07cd901ddbceb3e241a",
+          1232,
+          91
+        ],
+        "kok": [
+          "90366c15693a6545246e5b2c7e18f77f17a46283aa84c07cd901ddbceb3e241a",
+          1232,
+          91
+        ],
+        "mag": [
+          "90366c15693a6545246e5b2c7e18f77f17a46283aa84c07cd901ddbceb3e241a",
+          1232,
+          91
+        ],
+        "mai": [
+          "e976e761069a5856fb723f96525592251ecfb8455f143715e5b1561fbea3d21d",
+          790,
+          119
+        ],
+        "mr": [
+          "aed332aab04f534d810e62977e05d44486bd1c94396919efa20e2fb125c22fd2",
+          1116,
+          119
+        ],
+        "ne": [
+          "be9690c01534d7dd032a36efe073ef6bb64754c077b7ff3e8922a843d6999e57",
+          896,
+          119
+        ],
+        "raj": [
+          "90366c15693a6545246e5b2c7e18f77f17a46283aa84c07cd901ddbceb3e241a",
+          1232,
+          91
+        ],
+        "sa": [
+          "7894fac5ad57e74462652c7794f21d79e86b2a9b559ae93e9280c4406c5bf1b3",
+          1066,
+          116
+        ],
+        "the": [
+          "90366c15693a6545246e5b2c7e18f77f17a46283aa84c07cd901ddbceb3e241a",
+          1232,
+          91
+        ]
+      },
+      "style": "normal",
+      "weight": 450
+    },
+    {
+      "defaultLanguage": "hi",
+      "family": "MiSans Devanagari",
+      "name": "MiSans Devanagari Semibold",
+      "samples": {
+        "anp": [
+          "c6ff8946d1e95ce5de29f73e7fa02c4d4e7d37102eb7d35df76975beea2c9914",
+          1232,
+          92
+        ],
+        "bh": [
+          "c6ff8946d1e95ce5de29f73e7fa02c4d4e7d37102eb7d35df76975beea2c9914",
+          1232,
+          92
+        ],
+        "bhb": [
+          "c6ff8946d1e95ce5de29f73e7fa02c4d4e7d37102eb7d35df76975beea2c9914",
+          1232,
+          92
+        ],
+        "bho": [
+          "c6ff8946d1e95ce5de29f73e7fa02c4d4e7d37102eb7d35df76975beea2c9914",
+          1232,
+          92
+        ],
+        "brx": [
+          "62662999226f04ad5302dcd25b09b038fa7ff52c8f831a39d6f0c5911743c0cf",
+          1232,
+          98
+        ],
+        "doi": [
+          "f81be12f464132bf26a7d7f0b3fddd746285e44fb4483f7f40cadff7476b9e44",
+          1070,
+          114
+        ],
+        "hi": [
+          "df0ea6d2e55925bf0b6103d54775be02a9a8ecea27944416b65a68cf3a6a8e46",
+          1232,
+          116
+        ],
+        "hif": [
+          "c6ff8946d1e95ce5de29f73e7fa02c4d4e7d37102eb7d35df76975beea2c9914",
+          1232,
+          92
+        ],
+        "hne": [
+          "c6ff8946d1e95ce5de29f73e7fa02c4d4e7d37102eb7d35df76975beea2c9914",
+          1232,
+          92
+        ],
+        "kok": [
+          "c6ff8946d1e95ce5de29f73e7fa02c4d4e7d37102eb7d35df76975beea2c9914",
+          1232,
+          92
+        ],
+        "mag": [
+          "c6ff8946d1e95ce5de29f73e7fa02c4d4e7d37102eb7d35df76975beea2c9914",
+          1232,
+          92
+        ],
+        "mai": [
+          "8a47c9c895dd7180fce5a5a2b4b951e73c9200127bea80244d5dcbf7f0c46f8b",
+          797,
+          119
+        ],
+        "mr": [
+          "54cdf75b37797d47233d1b76a77187afade5c1376aa5cfcc2f93e04fea9ef5ca",
+          1130,
+          120
+        ],
+        "ne": [
+          "5ede54f0481c3589b999a3bd6708a9e74006bf4f7e41665126b2b668a9358884",
+          906,
+          120
+        ],
+        "raj": [
+          "c6ff8946d1e95ce5de29f73e7fa02c4d4e7d37102eb7d35df76975beea2c9914",
+          1232,
+          92
+        ],
+        "sa": [
+          "b51a3172937c43ca4f870201b59772069bf2d655961d596cbe4fec3e61eb8619",
+          1076,
+          116
+        ],
+        "the": [
+          "c6ff8946d1e95ce5de29f73e7fa02c4d4e7d37102eb7d35df76975beea2c9914",
+          1232,
+          92
+        ]
+      },
+      "style": "normal",
+      "weight": 520
+    },
+    {
+      "defaultLanguage": "hi",
+      "family": "MiSans Devanagari",
+      "name": "MiSans Devanagari Bold",
+      "samples": {
+        "anp": [
+          "e766d0c7aaf4f0872523b3fe35bdbaa222188e9600b34646ae8e139883d9802b",
+          1232,
+          93
+        ],
+        "bh": [
+          "e766d0c7aaf4f0872523b3fe35bdbaa222188e9600b34646ae8e139883d9802b",
+          1232,
+          93
+        ],
+        "bhb": [
+          "e766d0c7aaf4f0872523b3fe35bdbaa222188e9600b34646ae8e139883d9802b",
+          1232,
+          93
+        ],
+        "bho": [
+          "e766d0c7aaf4f0872523b3fe35bdbaa222188e9600b34646ae8e139883d9802b",
+          1232,
+          93
+        ],
+        "brx": [
+          "3b215445d4dc045dd21f96f0d496defd7aef13c6cc54f54b46de36415c6b0d51",
+          1232,
+          98
+        ],
+        "doi": [
+          "1d946e76f079c2d646c12e3f6c39125bd55f14ab54aa86c5bcb14231dbf1ebb7",
+          1094,
+          116
+        ],
+        "hi": [
+          "deb51d03178411c3222f23318ff0e4d38493024f99d40caae30eb3b27cd4774b",
+          1232,
+          118
+        ],
+        "hif": [
+          "e766d0c7aaf4f0872523b3fe35bdbaa222188e9600b34646ae8e139883d9802b",
+          1232,
+          93
+        ],
+        "hne": [
+          "e766d0c7aaf4f0872523b3fe35bdbaa222188e9600b34646ae8e139883d9802b",
+          1232,
+          93
+        ],
+        "kok": [
+          "e766d0c7aaf4f0872523b3fe35bdbaa222188e9600b34646ae8e139883d9802b",
+          1232,
+          93
+        ],
+        "mag": [
+          "e766d0c7aaf4f0872523b3fe35bdbaa222188e9600b34646ae8e139883d9802b",
+          1232,
+          93
+        ],
+        "mai": [
+          "c2d918bd7b22ef2a5e340e8c995162d9d7758790604911df40eb99be0eebcfb0",
+          808,
+          122
+        ],
+        "mr": [
+          "48dd55408c66229865e066cd44387e57e562d08c4225b5ab91ac2234b75920dc",
+          1145,
+          122
+        ],
+        "ne": [
+          "791667871589ae753fe126103864290e60691c002c82c1c782385df5654f7449",
+          918,
+          122
+        ],
+        "raj": [
+          "e766d0c7aaf4f0872523b3fe35bdbaa222188e9600b34646ae8e139883d9802b",
+          1232,
+          93
+        ],
+        "sa": [
+          "4ffbbc83febca36bf8296e92a945f62924c2598fad5ced7ac69d0c421a315447",
+          1094,
+          119
+        ],
+        "the": [
+          "e766d0c7aaf4f0872523b3fe35bdbaa222188e9600b34646ae8e139883d9802b",
+          1232,
+          93
+        ]
+      },
+      "style": "normal",
+      "weight": 630
+    },
+    {
+      "defaultLanguage": "hi",
+      "family": "MiSans Devanagari",
+      "name": "MiSans Devanagari Heavy",
+      "samples": {
+        "anp": [
+          "bb364efbf1062eb181922618057f601fb82057e5e701aed3cce575192c723bef",
+          1232,
+          93
+        ],
+        "bh": [
+          "bb364efbf1062eb181922618057f601fb82057e5e701aed3cce575192c723bef",
+          1232,
+          93
+        ],
+        "bhb": [
+          "bb364efbf1062eb181922618057f601fb82057e5e701aed3cce575192c723bef",
+          1232,
+          93
+        ],
+        "bho": [
+          "bb364efbf1062eb181922618057f601fb82057e5e701aed3cce575192c723bef",
+          1232,
+          93
+        ],
+        "brx": [
+          "90a69c703d1971fd9d3a4a1ff39521650b78f451df62945f77f1ccb7fa371abc",
+          1232,
+          98
+        ],
+        "doi": [
+          "4d1bf1f7120258b7a0dee5286a5d9c87bfc8b5d8cbf382c5aebaba8a55f617cd",
+          1102,
+          117
+        ],
+        "hi": [
+          "b7e9d2b87975c1c6284a1779149015f97999880ff5adda54b16187c37044b0f7",
+          1232,
+          117
+        ],
+        "hif": [
+          "bb364efbf1062eb181922618057f601fb82057e5e701aed3cce575192c723bef",
+          1232,
+          93
+        ],
+        "hne": [
+          "bb364efbf1062eb181922618057f601fb82057e5e701aed3cce575192c723bef",
+          1232,
+          93
+        ],
+        "kok": [
+          "bb364efbf1062eb181922618057f601fb82057e5e701aed3cce575192c723bef",
+          1232,
+          93
+        ],
+        "mag": [
+          "bb364efbf1062eb181922618057f601fb82057e5e701aed3cce575192c723bef",
+          1232,
+          93
+        ],
+        "mai": [
+          "4fcd764b328d5505cbbe55fddb529903ae4e5c685cae87996100f819e4eb2517",
+          813,
+          121
+        ],
+        "mr": [
+          "38a129365dc8bcc5cb66fa1a0bdcc628eb0ccb34aa6f1bbb79bb159227beefec",
+          1159,
+          122
+        ],
+        "ne": [
+          "8dcf49091885fe881c16ad220317b83ca23553d154e083f8a74a6e77a4eadc68",
+          926,
+          123
+        ],
+        "raj": [
+          "bb364efbf1062eb181922618057f601fb82057e5e701aed3cce575192c723bef",
+          1232,
+          93
+        ],
+        "sa": [
+          "77306f633283c096095367e21424a25932eec2a8663542eac94cec89faec1672",
+          1103,
+          119
+        ],
+        "the": [
+          "bb364efbf1062eb181922618057f601fb82057e5e701aed3cce575192c723bef",
+          1232,
+          93
+        ]
+      },
+      "style": "normal",
+      "weight": 700
+    }
+  ],
+  "package": "xiaomi.misans-devanagari",
+  "previewKey": "1f19c584aa3778e546e165210a24b4e4c610e4d32a3107ce46dfee854b75421a",
+  "schema": 1
+}

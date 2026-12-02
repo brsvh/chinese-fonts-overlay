@@ -1,0 +1,147 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "th",
+      "family": "MiSans Thai",
+      "name": "MiSans Thai Thin",
+      "samples": {
+        "th": [
+          "7ec46e07c5d6c8ed7efff0fd1349cda318c279d873da014dac978af8ad367c94",
+          897,
+          87
+        ]
+      },
+      "style": "normal",
+      "weight": 150
+    },
+    {
+      "defaultLanguage": "th",
+      "family": "MiSans Thai",
+      "name": "MiSans Thai ExtraLight",
+      "samples": {
+        "th": [
+          "f677ffe8348f1ad332a5c88dad8bb5fd3ff199104be9908c1e9ed59d92836d86",
+          905,
+          87
+        ]
+      },
+      "style": "normal",
+      "weight": 200
+    },
+    {
+      "defaultLanguage": "th",
+      "family": "MiSans Thai",
+      "name": "MiSans Thai Light",
+      "samples": {
+        "th": [
+          "7206aad92e4670e41937174fa75952708fe005c3b94ddad6a59dbaf6e5d68800",
+          911,
+          87
+        ]
+      },
+      "style": "normal",
+      "weight": 250
+    },
+    {
+      "defaultLanguage": "th",
+      "family": "MiSans Thai",
+      "name": "MiSans Thai Normal",
+      "samples": {
+        "th": [
+          "0c5220cce14781e4ed0f3fd65012c4d7459240ff98a94c87b260277def90dfc3",
+          921,
+          88
+        ]
+      },
+      "style": "normal",
+      "weight": 305
+    },
+    {
+      "defaultLanguage": "th",
+      "family": "MiSans Thai",
+      "name": "MiSans Thai",
+      "samples": {
+        "th": [
+          "5fe0ca57998b78b30d0d9f2d194fe0702094b16da1f2147d106cadc639eaaf65",
+          928,
+          88
+        ]
+      },
+      "style": "normal",
+      "weight": 330
+    },
+    {
+      "defaultLanguage": "th",
+      "family": "MiSans Thai",
+      "name": "MiSans Thai Medium",
+      "samples": {
+        "th": [
+          "d0f55618e6e1dec17bdc6a0bd0698206df4600d1064f240fd354dd54b144824f",
+          930,
+          88
+        ]
+      },
+      "style": "normal",
+      "weight": 380
+    },
+    {
+      "defaultLanguage": "th",
+      "family": "MiSans Thai",
+      "name": "MiSans Thai Demibold",
+      "samples": {
+        "th": [
+          "2c361e2f96b58ef56becbc53df0c56f00b9100852a213040a77717bbe6a3a6be",
+          941,
+          88
+        ]
+      },
+      "style": "normal",
+      "weight": 450
+    },
+    {
+      "defaultLanguage": "th",
+      "family": "MiSans Thai",
+      "name": "MiSans Thai Semibold",
+      "samples": {
+        "th": [
+          "f5c6d174b91348793245d33777e990c6265ef73d0c656612d06ada9a4d2efca7",
+          948,
+          88
+        ]
+      },
+      "style": "normal",
+      "weight": 520
+    },
+    {
+      "defaultLanguage": "th",
+      "family": "MiSans Thai",
+      "name": "MiSans Thai Bold",
+      "samples": {
+        "th": [
+          "658a5481b7d41fccece6e1e2533f1925ac803ca6ab092b797fb1508eb522a1fb",
+          956,
+          89
+        ]
+      },
+      "style": "normal",
+      "weight": 630
+    },
+    {
+      "defaultLanguage": "th",
+      "family": "MiSans Thai",
+      "name": "MiSans Thai Heavy",
+      "samples": {
+        "th": [
+          "b79704370eb11553fb864afef1c159fce5cbf27fa877f813a40ebe662db1711a",
+          961,
+          89
+        ]
+      },
+      "style": "normal",
+      "weight": 700
+    }
+  ],
+  "package": "xiaomi.misans-thai",
+  "previewKey": "811f76c2cd3b12a1fa83626a94ea0fadeca3b222bbef6a8793efda031b095096",
+  "schema": 1
+}

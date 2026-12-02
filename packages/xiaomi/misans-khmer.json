@@ -1,0 +1,147 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "km",
+      "family": "MiSans Khmer",
+      "name": "MiSans Khmer Thin",
+      "samples": {
+        "km": [
+          "be58ad9122e3d32fe2bf556aebd8bd04a877e488f31a24e3cb5c182ecaf6c30c",
+          886,
+          123
+        ]
+      },
+      "style": "normal",
+      "weight": 150
+    },
+    {
+      "defaultLanguage": "km",
+      "family": "MiSans Khmer",
+      "name": "MiSans Khmer ExtraLight",
+      "samples": {
+        "km": [
+          "7a86bed0c3a84beaad00b19359a8e94b03378e43a921a3a104dad21885e6ff26",
+          894,
+          123
+        ]
+      },
+      "style": "normal",
+      "weight": 200
+    },
+    {
+      "defaultLanguage": "km",
+      "family": "MiSans Khmer",
+      "name": "MiSans Khmer Light",
+      "samples": {
+        "km": [
+          "0959edd9d8db93dccd04259d4986911e6d4364a94aba4f0173286d647782ba3e",
+          897,
+          124
+        ]
+      },
+      "style": "normal",
+      "weight": 250
+    },
+    {
+      "defaultLanguage": "km",
+      "family": "MiSans Khmer",
+      "name": "MiSans Khmer Normal",
+      "samples": {
+        "km": [
+          "e59d9e17874cbec166a1d15c92b7e3919cecd70a2174a995566a3bf03f7eb2d0",
+          902,
+          124
+        ]
+      },
+      "style": "normal",
+      "weight": 305
+    },
+    {
+      "defaultLanguage": "km",
+      "family": "MiSans Khmer",
+      "name": "MiSans Khmer Regular",
+      "samples": {
+        "km": [
+          "abf63e1f538cd038c7979abfef75d866a4b37844561e9966ecaabf8aa742324a",
+          907,
+          125
+        ]
+      },
+      "style": "normal",
+      "weight": 330
+    },
+    {
+      "defaultLanguage": "km",
+      "family": "MiSans Khmer",
+      "name": "MiSans Khmer Medium",
+      "samples": {
+        "km": [
+          "a100953796c12f6b12ffe78ab3c456598cd7d8a7477ea82fa298f8fcec6ac11d",
+          910,
+          125
+        ]
+      },
+      "style": "normal",
+      "weight": 380
+    },
+    {
+      "defaultLanguage": "km",
+      "family": "MiSans Khmer",
+      "name": "MiSans Khmer Demibold",
+      "samples": {
+        "km": [
+          "e8def60c8e4ebc405ddce3ac078d35bc92f09ea954acd84897200f4448f57a45",
+          917,
+          125
+        ]
+      },
+      "style": "normal",
+      "weight": 450
+    },
+    {
+      "defaultLanguage": "km",
+      "family": "MiSans Khmer",
+      "name": "MiSans Khmer Semibold",
+      "samples": {
+        "km": [
+          "5e2f233d1800aebd2a51074791fdbfcdfe117c1ae9b13ba61d6009a61b192ab6",
+          918,
+          125
+        ]
+      },
+      "style": "normal",
+      "weight": 520
+    },
+    {
+      "defaultLanguage": "km",
+      "family": "MiSans Khmer",
+      "name": "MiSans Khmer Bold",
+      "samples": {
+        "km": [
+          "31000ad0937e67d942a1b0f6771e6a581b7e64178cfbc1f083ecfb5e8b896a8d",
+          925,
+          125
+        ]
+      },
+      "style": "normal",
+      "weight": 630
+    },
+    {
+      "defaultLanguage": "km",
+      "family": "MiSans Khmer",
+      "name": "MiSans Khmer Heavy",
+      "samples": {
+        "km": [
+          "49a0dda2280fc089579706bb5b4f79399ca61c6cab8e7e90e0679ee631a5c18a",
+          930,
+          125
+        ]
+      },
+      "style": "normal",
+      "weight": 700
+    }
+  ],
+  "package": "xiaomi.misans-khmer",
+  "previewKey": "f8a811293d6cd301c736b8508ba1808cd9a0b98612e05bfd6a24b0d44b0d8c7f",
+  "schema": 1
+}
