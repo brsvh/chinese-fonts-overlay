@@ -1,5 +1,6 @@
 import { parseArgs } from 'node:util';
 import { ensure, readJson, writeJson } from './common.mjs';
+import { publishBadges, writeBadges } from './badges.mjs';
 import { inventory } from './inventory.mjs';
 import { GitHub } from './github.mjs';
 import { validatePlan } from './records.mjs';
@@ -14,6 +15,8 @@ try {
       root: { type: 'string', default: '.' },
       directory: { type: 'string', default: '.ci-work' },
       output: { type: 'string' },
+      publish: { type: 'boolean', default: false },
+      'cache-url': { type: 'string' },
       plan: { type: 'string' },
       audit: { type: 'string' },
       shard: { type: 'string' },
@@ -26,6 +29,17 @@ try {
   if (command === 'inventory') {
     ensure(values.output, 'Missing --output path');
     writeJson(values.output, inventory(values.root));
+  } else if (command === 'badges') {
+    ensure(
+      Boolean(values.output) !== values.publish,
+      'Specify either --output or --publish',
+    );
+
+    const result = values.publish
+      ? await publishBadges(values.root, values['cache-url'])
+      : await writeBadges(values.root, values.output, values['cache-url']);
+
+    console.log(JSON.stringify(result, null, 2));
   } else if (command === 'pr-plan') {
     ensure(process.env.GITHUB_EVENT_PATH, 'Missing GITHUB_EVENT_PATH');
     await preparePlan(
