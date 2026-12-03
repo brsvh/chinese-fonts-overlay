@@ -2,6 +2,35 @@
 #+language: zh-CN
 #+options: toc:nil num:nil
 
+#+begin_html
+<p align="center">
+  <a
+    href="https://github.com/brsvh/chinese-fonts-overlay/actions/workflows/check.yml?query=branch%3Amain"><img
+      src="https://img.shields.io/github/actions/workflow/status/brsvh/chinese-fonts-overlay/check.yml?branch=main&amp;style=flat-square&amp;label=checks&amp;labelColor=595959&amp;logo=githubactions&amp;logoColor=ffffff"
+      alt="Flake checks"></a>
+  <a
+    href="https://brsvh.org/chinese-fonts-overlay/"><img
+      src="https://img.shields.io/github/actions/workflow/status/brsvh/chinese-fonts-overlay/deploy.yml?branch=main&amp;style=flat-square&amp;label=pages&amp;labelColor=595959&amp;logo=githubpages&amp;logoColor=ffffff"
+      alt="Pages deployment"></a>
+  <a
+    href="https://brsvh.org/chinese-fonts-overlay/"><img
+      src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbrsvh%2Fchinese-fonts-overlay%2Fbadges%2Ffonts.json"
+      alt="Font packages"></a>
+  <a
+    href="https://brsvh.org/chinese-fonts-overlay/manual/"><img
+      src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbrsvh%2Fchinese-fonts-overlay%2Fbadges%2Fvendors.json"
+      alt="Font vendors"></a>
+  <a
+    href="https://github.com/brsvh/chinese-fonts-overlay#%E4%BA%8C%E8%BF%9B%E5%88%B6%E7%BC%93%E5%AD%98"><img
+      src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbrsvh%2Fchinese-fonts-overlay%2Fbadges%2Fcache.json"
+      alt="Binary cache"></a>
+  <a
+    href="https://github.com/brsvh/chinese-fonts-overlay/blob/main/COPYING"><img
+      src="https://img.shields.io/static/v1?label=license&amp;message=CC0-1.0&amp;color=595959&amp;style=flat-square&amp;labelColor=303030&amp;logo=creativecommons&amp;logoColor=ffffff"
+      alt="CC0 1.0"></a>
+</p>
+#+end_html
+
 * Chinese Fonts Overlay
 
 Chinese Fonts Overlay 将多家发行方的中文字体打包为 Nix 包，同时也收录
