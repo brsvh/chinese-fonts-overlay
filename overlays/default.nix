@@ -233,6 +233,8 @@ let
 
   dingtalkPackages = mkVendorPackages "dingtalk";
 
+  fontdasuPackages = mkVendorPackages "fontdasu";
+
   foundertypePackages = mkVendorPackages "foundertype";
 
   foundertypeCtexPackages =
@@ -387,6 +389,7 @@ in
     ctexPackages
     cwtexPackages
     dingtalkPackages
+    fontdasuPackages
     foundertypePackages
     hanwangPackages
     huaweiPackages
@@ -492,6 +495,10 @@ in
   cwtex-fonts = cwtexPackages.combine (_: true);
 
   dingtalk-fonts = dingtalkPackages.combine (
+    _: true
+  );
+
+  fontdasu-fonts = fontdasuPackages.combine (
     _: true
   );
 

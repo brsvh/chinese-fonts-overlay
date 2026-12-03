@@ -62,6 +62,7 @@ let
     ctex = "CTeX-org（中国 TeX 社区）";
     cwtex = "cwTeX Q";
     dingtalk = "DingTalk（钉钉）";
+    fontdasu = "FONTDASU（只野凡字）";
     foundertype = "FounderType（方正字库）";
     hanwang = "H.T.Wang Free Fonts（王漢宗自由字型）";
     huawei = "Huawei（华为）";
