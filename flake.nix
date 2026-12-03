@@ -104,6 +104,7 @@
                 ctex-fonts
                 cwtex-fonts
                 dingtalk-fonts
+                fontdasu-fonts
                 foundertype-ctex-fonts
                 foundertype-fonts
                 foundertype-gcu-fonts
