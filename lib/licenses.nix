@@ -90,6 +90,22 @@
     url = "https://github.com/Warren2060/ChillShouZhuo/blob/763e4380fce1443ae5e5bc3ccfd124863c2dc39f/README.md";
   };
 
+  fontdasu-naisho-moji-license = {
+    free = false;
+    fullName = "FONTDASU ナイショ文字 利用条件";
+    redistributable = false;
+    shortName = "fontdasu-naisho-moji-license";
+    url = "https://fontdasu.com/658";
+  };
+
+  fontdasu-yokosuka-block-license = {
+    free = false;
+    fullName = "FONTDASU ヨコスカブロック 利用条件";
+    redistributable = false;
+    shortName = "fontdasu-yokosuka-block-license";
+    url = "https://fontdasu.com/179";
+  };
+
   foundertype-commercial-license = {
     free = false;
     fullName = "方正字库“商业发布”授权说明";
