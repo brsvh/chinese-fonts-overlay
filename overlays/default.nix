@@ -250,6 +250,21 @@ let
       fzzhunyuan
     ];
 
+  fusionPixelPackages = with takwolfPackages; [
+    fusion-pixel-10px-monospaced
+    fusion-pixel-10px-proportional
+    fusion-pixel-12px-monospaced
+    fusion-pixel-12px-proportional
+    fusion-pixel-8px-monospaced
+    fusion-pixel-8px-proportional
+  ];
+
+  fusionPokePixelPackages = with takwolfPackages; [
+    fusion-poke-pixel-narrow
+    fusion-poke-pixel-normal
+    fusion-poke-pixel-small
+  ];
+
   isPaidFont =
     drv:
     (drv.chinese-fonts-overlay-pages.licenseCost
@@ -344,6 +359,15 @@ let
   naverPackages = mkVendorPackages "naver";
 
   oppoPackages = mkVendorPackages "oppo";
+
+  retroPixelPackages = with takwolfPackages; [
+    retro-pixel-arcade
+    retro-pixel-cute-mono
+    retro-pixel-cute-prop
+    retro-pixel-petty-5h
+    retro-pixel-petty-5x5
+    retro-pixel-thick
+  ];
 
   takwolfPackages = mkVendorPackages "takwolf";
 
@@ -548,6 +572,14 @@ in
 
   foundertype-paid-fonts = foundertypePackages.combine' "foundertype-paid-fonts" isPaidFont;
 
+  fusion-pixel-fonts =
+    takwolfPackages.combine' "fusion-pixel-fonts"
+      (drv: elem drv fusionPixelPackages);
+
+  fusion-poke-pixel-fonts =
+    takwolfPackages.combine' "fusion-poke-pixel-fonts"
+      (drv: elem drv fusionPokePixelPackages);
+
   hanwang-fonts = hanwangPackages.combine (_: true);
 
   harmonyos-sans-fonts =
@@ -591,6 +623,10 @@ in
   naver-fonts = naverPackages.combine (_: true);
 
   oppo-fonts = oppoPackages.combine (_: true);
+
+  retro-pixel-fonts =
+    takwolfPackages.combine' "retro-pixel-fonts"
+      (drv: elem drv retroPixelPackages);
 
   takwolf-fonts = takwolfPackages.combine (_: true);
 

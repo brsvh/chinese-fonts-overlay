@@ -110,6 +110,8 @@
                 foundertype-gcu-fonts
                 foundertype-gpu-fonts
                 foundertype-paid-fonts
+                fusion-pixel-fonts
+                fusion-poke-pixel-fonts
                 hanwang-fonts
                 harmonyos-sans-fonts
                 harmonyos-sans-vf-fonts
@@ -125,6 +127,7 @@
                 lxgw-fonts
                 naver-fonts
                 oppo-fonts
+                retro-pixel-fonts
                 takwolf-fonts
                 tanuki-fonts
                 taobao-fonts
