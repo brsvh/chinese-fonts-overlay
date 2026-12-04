@@ -125,6 +125,7 @@
                 lxgw-fonts
                 naver-fonts
                 oppo-fonts
+                takwolf-fonts
                 tanuki-fonts
                 taobao-fonts
                 tianheng-fonts

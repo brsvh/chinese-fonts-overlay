@@ -345,6 +345,8 @@ let
 
   oppoPackages = mkVendorPackages "oppo";
 
+  takwolfPackages = mkVendorPackages "takwolf";
+
   tanukiPackages = mkVendorPackages "tanuki";
 
   taobaoPackages = mkVendorPackages "taobao";
@@ -407,6 +409,7 @@ in
     microsoftPackages
     naverPackages
     oppoPackages
+    takwolfPackages
     tanukiPackages
     taobaoPackages
     tianhengPackages
@@ -588,6 +591,8 @@ in
   naver-fonts = naverPackages.combine (_: true);
 
   oppo-fonts = oppoPackages.combine (_: true);
+
+  takwolf-fonts = takwolfPackages.combine (_: true);
 
   tanuki-fonts = tanukiPackages.combine (_: true);
 

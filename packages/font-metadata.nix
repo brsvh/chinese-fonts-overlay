@@ -77,6 +77,7 @@ let
     microsoft = "Microsoft（微软）";
     naver = "NAVER";
     oppo = "OPPO";
+    takwolf = "TakWolf（像素字体工房）";
     tanuki = "たぬきフォント";
     taobao = "Taobao（淘宝）";
     tianheng = "TianHeng（天珩字库）";
