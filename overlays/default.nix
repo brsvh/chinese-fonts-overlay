@@ -295,6 +295,8 @@ let
     kinghwa-oldsong-mn
   ];
 
+  kopusPackages = mkVendorPackages "kopus";
+
   lingdongPackages = mkVendorPackages "lingdong";
 
   lxgwPackages = mkVendorPackages "lxgw";
@@ -398,6 +400,7 @@ in
     itoPackages
     jikaseiPackages
     justfontPackages
+    kopusPackages
     lib
     lingdongPackages
     lxgwPackages
@@ -573,6 +576,8 @@ in
   kinghwa-oldsong-fonts =
     huozicoolPackages.combine' "kinghwa-oldsong-fonts"
       (drv: elem drv kinghwaOldsongPackages);
+
+  kopus-fonts = kopusPackages.combine (_: true);
 
   lingdong-fonts = lingdongPackages.combine (
     _: true
