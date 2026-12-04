@@ -120,6 +120,7 @@
                 jikasei-fonts
                 justfont-fonts
                 kinghwa-oldsong-fonts
+                kopus-fonts
                 lingdong-fonts
                 lxgw-fonts
                 naver-fonts
