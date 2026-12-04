@@ -178,6 +178,14 @@
     url = "https://github.com/justfont/Snailfont/blob/7c184e8045cbde5b39818717cc5042695ae01e17/LICENSE.txt";
   };
 
+  kopus-kopub-font-license = {
+    free = false;
+    fullName = "‘KoPub서체’ 및 ‘KoPubWorld서체’ 라이선스 약관";
+    redistributable = false;
+    shortName = "kopus-kopub-font-license";
+    url = "https://www.kopus.org/wp-content/uploads/2021/04/%EC%84%9C%EC%B2%B4_%EB%9D%BC%EC%9D%B4%EC%84%A0%EC%8A%A4.pdf";
+  };
+
   mi-sans-font-license = {
     free = false;
     fullName = "MiSans字体知识产权许可协议";
