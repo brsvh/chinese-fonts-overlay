@@ -3,7 +3,7 @@
   #:use-module (ice-9 regex)
   #:use-module (srfi srfi-1)
   #:use-module (srfi srfi-11)
-  #:export (manual-navigation internal-links))
+  #:export (manual-navigation internal-links manual-package-links))
 
 (define (internal-links file)
   "Read Texinfo's tab-separated internal link report from FILE."
@@ -52,3 +52,25 @@
       (unless (null? remaining)
         (error "Incomplete manual navigation" remaining))
       (list->vector tree))))
+
+(define (manual-package-links directory)
+  "Map each package attribute in DIRECTORY to its relative manual/<href> URL."
+  (let* ((links (internal-links (string-append directory "/links.tsv")))
+         (reference (read-json (string-append directory "/reference.json")))
+         (node-hrefs (make-hash-table))
+         (result (make-hash-table)))
+    (for-each
+     (lambda (row)
+       (when (equal? (cadr row) "node")
+         (hash-set! node-hrefs (caddr row) (car row))))
+     links)
+    (for-each
+     (lambda (package)
+       (let* ((attribute (jref package "attribute"))
+              (node (jref package "node"))
+              (href (hash-ref node-hrefs node)))
+         (unless href
+           (error "Missing manual node link for package" attribute node))
+         (hash-set! result attribute (string-append "manual/" href))))
+     (jarray (jref reference "packages")))
+    result))
