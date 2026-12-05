@@ -75,6 +75,7 @@ let
     lingdong = "LingDong Huang（令東）";
     lxgw = "LXGW（落霞孤鹜）";
     microsoft = "Microsoft（微软）";
+    miiiller = "Miiiller（香萃字库）";
     naver = "NAVER";
     oppo = "OPPO";
     takwolf = "TakWolf（像素字体工房）";
