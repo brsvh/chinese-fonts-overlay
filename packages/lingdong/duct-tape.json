@@ -1,0 +1,37 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "unknown",
+      "family": "Duct Tape",
+      "name": "Duct Tape Irregular",
+      "samples": {
+        "unknown": [
+          "f075071c9cf23306ce11db361f7a9631bd8fb44287ee4f64d3b62665f3e6bb35",
+          730,
+          98,
+          8
+        ]
+      },
+      "style": "normal",
+      "weight": 500
+    },
+    {
+      "defaultLanguage": "unknown",
+      "family": "Duct Tape",
+      "name": "Duct Tape Regular",
+      "samples": {
+        "unknown": [
+          "b9dd83f985de8b0414bce15bd3f314580503052c3abea76a18a0205fdf4971be",
+          728,
+          95,
+          8
+        ]
+      },
+      "style": "normal",
+      "weight": 500
+    }
+  ],
+  "package": "lingdong.duct-tape",
+  "previewKey": "6e023fb451bc66fc819e25999c9fb60e6f744a33cf163c0159e720492db0d9a1",
+  "schema": 1
+}
