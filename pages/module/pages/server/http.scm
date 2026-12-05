@@ -53,6 +53,12 @@
              (let ((part (decode-segment (car segments))))
                (and part (loop (cdr segments) (cons part decoded))))))))
 
+(define (cache-control path)
+  "Return immutable caching for content-addressed /assets/ paths and no-cache otherwise."
+  (if (string-prefix? "/assets/" path)
+      '(public (max-age . 31536000) immutable)
+      '(no-cache)))
+
 (define (file-response root request)
   "Serve GET or HEAD beneath ROOT, enforcing canonical path containment."
   (define (failure code message)
@@ -92,6 +98,8 @@
                                                #:binary
                                                #t)))
                                    (if (eof-object? data) #vu8() data))))
+                           (canonical-path
+                            (substring path (string-length base)))
                            (length (if head?
                                        (stat:size info)
                                        (bytevector-length bytes))))
@@ -100,7 +108,7 @@
                         #:headers
                         `((content-type . ,(content-type path))
                           (content-length . ,length)
-                          (cache-control no-cache)))
+                          (cache-control . ,(cache-control canonical-path))))
                        bytes))
                     (failure 404 "Not found\n"))))
             (lambda args

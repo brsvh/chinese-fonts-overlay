@@ -24,10 +24,12 @@
          (build-request
           (string->uri (string-append "http://localhost" path))
           #:method method)))
-      (mkdir-p root)
+      (mkdir-p (string-append root "/assets"))
       (write-text (string-append root "/index.html") "中文预览")
       (write-text (string-append root "/empty.txt") "")
       (write-text (string-append root "/a+b.json") "{}")
+      (write-text (string-append root "/assets/style.0123456789abcdef.css")
+                  "body{}")
       (call-with-output-file (string-append root "/sample.webp")
         (lambda (port) (put-bytevector port image-bytes))
         #:binary #t)
@@ -36,7 +38,7 @@
                (string-append root "/outside"))
       (for-each
        (match-lambda
-         ((path media-type expected)
+         ((path media-type expected expected-cache)
           (for-each
            (lambda (method)
              (let-values (((response body) (request-path path method)))
@@ -45,15 +47,26 @@
                          method path)
                  (and (= 200 (response-code response))
                       (eq? media-type (car (response-content-type response)))
+                      (equal? expected-cache
+                              (response-cache-control response))
                       (= (bytevector-length expected)
                          (response-content-length response))
                       (if (eq? method 'HEAD)
                           (not body)
                           (equal? body expected))))))
            '(GET HEAD))))
-       `(("/" text/html ,(string->utf8 "中文预览"))
-         ("/empty.txt" application/octet-stream #vu8())
-         ("/sample.webp" image/webp ,image-bytes)))
+       `(("/" text/html ,(string->utf8 "中文预览") (no-cache))
+         ("/empty.txt" application/octet-stream #vu8() (no-cache))
+         ("/sample.webp" image/webp ,image-bytes (no-cache))
+         ("/assets/style.0123456789abcdef.css" text/css
+          ,(string->utf8 "body{}")
+          (public (max-age . 31536000) immutable))
+         ("//assets/style.0123456789abcdef.css" text/css
+          ,(string->utf8 "body{}")
+          (public (max-age . 31536000) immutable))
+         ("/./assets/style.0123456789abcdef.css" text/css
+          ,(string->utf8 "body{}")
+          (public (max-age . 31536000) immutable))))
       (for-each
        (lambda (entry)
          (let-values (((response _body) (request-path (car entry))))
