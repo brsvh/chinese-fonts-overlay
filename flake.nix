@@ -126,6 +126,7 @@
                 lingdong-fonts
                 lxgw-fonts
                 naver-fonts
+                naver-handwriting-fonts
                 oppo-fonts
                 retro-pixel-fonts
                 takwolf-fonts

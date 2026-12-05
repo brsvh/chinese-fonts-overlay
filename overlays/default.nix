@@ -356,6 +356,118 @@ let
       combine' = mkFontCollection fontPackages;
     };
 
+  naverHandwritingPackages = with naverPackages; [
+    nanum-abbaeuiyeonaepyeonji
+    nanum-abbageurssi
+    nanum-agisarangce
+    nanum-ainmamsongeurssi
+    nanum-ajummajayu
+    nanum-amseutereudam
+    nanum-anssangce
+    nanum-areumdeuriggocnamu
+    nanum-baeeunhyece
+    nanum-baegeuieuiceonsa
+    nanum-banjjagbanjjagbyeor
+    nanum-bareunhipi
+    nanum-bareunjeongsin
+    nanum-bbanggunimamsongeurssi
+    nanum-beodeunamu
+    nanum-beomsomce
+    nanum-bisangce
+    nanum-buggeugseong
+    nanum-bujangnimnuncice
+    nanum-ceorpirgeurssi
+    nanum-codingheuimang
+    nanum-dacaesarang
+    nanum-daegwangyuri
+    nanum-daehanmingugyeorsace
+    nanum-dahaengce
+    nanum-dajince
+    nanum-dareuigwedo
+    nanum-dasisijaghae
+    nanum-ddaagdandan
+    nanum-ddaddeushanjagbyeor
+    nanum-ddaregeeommaga
+    nanum-ddobagddobag
+    nanum-donghwaddobag
+    nanum-dunggeuninyeon
+    nanum-eommasarang
+    nanum-eonggeongkwice
+    nanum-euimiissneunhangeur
+    nanum-gangbujangnimce
+    nanum-ganginhanwiro
+    nanum-garamyeonggoc
+    nanum-garmaesgeur
+    nanum-geumeunbohwa
+    nanum-ggeuteumeorice
+    nanum-ggocnaeeum
+    nanum-gibbeumbarkeum
+    nanum-gimyuice
+    nanum-godiganigogoding
+    nanum-gomsince
+    nanum-goryeogeurggor
+    nanum-gyurieuiirgi
+    nanum-haengboghandobi
+    nanum-hanadoeeosongeurssi
+    nanum-hanasongeurssi
+    nanum-hanyunce
+    nanum-harabeojieuinanum
+    nanum-haramce
+    nanum-heuimangnuri
+    nanum-heuinggorisuri
+    nanum-himnaeraneunmarbodan
+    nanum-hyejunce
+    nanum-hyeogice
+    nanum-hyonamneurhwaiting
+    nanum-jabusimjiu
+    nanum-jangmice
+    nanum-jarhagoisseo
+    nanum-jeomggorce
+    nanum-jeongeunce
+    nanum-jinjubaggyeongace
+    nanum-junghagsaeng
+    nanum-kargugsu
+    nanum-kokoce
+    nanum-magoce
+    nanum-masissneunce
+    nanum-minisongeurssi
+    nanum-miraenamu
+    nanum-mongdor
+    nanum-mugunghwa
+    nanum-mujinjangce
+    nanum-naeuianaesongeurssi
+    nanum-namujeongweon
+    nanum-naneunigyeonaenda
+    nanum-neurisneurisce
+    nanum-noryeoghaneundongheui
+    nanum-oeharmeonigeurssi
+    nanum-oensonjabidoyebbeo
+    nanum-ogbice
+    nanum-sanghaecanmice
+    nanum-saranghaeadeur
+    nanum-seace
+    nanum-segyejeoginhangeur
+    nanum-sehwace
+    nanum-seongsirce
+    nanum-sinhonbubu
+    nanum-siugwiyeoweo
+    nanum-sobanggwaneuigido
+    nanum-somice
+    nanum-sonpyeonjice
+    nanum-sujubeundaehagsaeng
+    nanum-uriddarsongeurssi
+    nanum-wairdeu
+    nanum-yacaejangsubaeggeumrye
+    nanum-yageunhaneungimjuim
+    nanum-yebbeunmingyeongce
+    nanum-yedangce
+    nanum-yeonjice
+    nanum-yeorahobeuibanjjagim
+    nanum-yeoreumgeurssi
+    nanum-yeorirce
+    nanum-yuniddingddangddingddang
+  ];
+
   naverPackages = mkVendorPackages "naver";
 
   oppoPackages = mkVendorPackages "oppo";
@@ -621,6 +733,10 @@ in
   lxgw-fonts = lxgwPackages.combine (_: true);
 
   naver-fonts = naverPackages.combine (_: true);
+
+  naver-handwriting-fonts =
+    naverPackages.combine' "naver-handwriting-fonts"
+      (drv: elem drv naverHandwritingPackages);
 
   oppo-fonts = oppoPackages.combine (_: true);
 
