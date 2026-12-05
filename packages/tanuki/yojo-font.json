@@ -1,0 +1,46 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "ja",
+      "family": "YojoFont",
+      "name": "YojoFont",
+      "samples": {
+        "ca": [
+          "007fbf092cb6ada93a38aada4f1964cc10c452c585d6fb56aac332ed015d2593",
+          92,
+          76
+        ],
+        "es": [
+          "007fbf092cb6ada93a38aada4f1964cc10c452c585d6fb56aac332ed015d2593",
+          92,
+          76
+        ],
+        "ja": [
+          "8e0e8f26bf6897cf48fea878a92844c09b7d4c2bdcbf9ec3c9435adaab909954",
+          1232,
+          77
+        ],
+        "pt": [
+          "852cd29a797e6bf5a361f3d07e293cbd5f931a983202b1523b7aa213638bd6f7",
+          44,
+          36
+        ],
+        "ru": [
+          "0b56c710d71b836e78d74e9aa9d0d20c0dcab0b7f9ab189501beeb4e1b172e3b",
+          1232,
+          70
+        ],
+        "uk": [
+          "2bbdfb506eff25453647eee1f7d53359b60a71407fb2781fbe063783329d116e",
+          1232,
+          63
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    }
+  ],
+  "package": "tanuki.yojo-font",
+  "previewKey": "3c1b59ac5ab3f2695e7e893e547de85ff6086a2a9601f6c8d905b5d3ddd96f1f",
+  "schema": 1
+}
