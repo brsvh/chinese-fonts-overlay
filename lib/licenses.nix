@@ -162,6 +162,14 @@
     url = "https://huozi.cool/article/1780107609923.html";
   };
 
+  ito-nagomi-gokuboso-gothic-license = {
+    free = false;
+    fullName = "なごみ極細ゴシック ライセンス（糸 FONT）";
+    redistributable = false;
+    shortName = "ito-nagomi-gokuboso-gothic-license";
+    url = "https://font.websozai.jp/line-font2-mihon.html";
+  };
+
   justfont-elffont-license = {
     free = false;
     fullName = "做作的Daphne 與 justfont《精靈文》字型授權規範";
@@ -210,12 +218,36 @@
     url = "https://www.coloros.com/article/A00000074/";
   };
 
+  tanuki-ingress-glyphabet-license = {
+    free = false;
+    fullName = "Ingress Glyphabet 使用条件（たぬき侍）";
+    redistributable = false;
+    shortName = "tanuki-ingress-glyphabet-license";
+    url = "https://tanukifont.com/ingress-glyphabet/";
+  };
+
   tanuki-permanent-marker-license = {
     free = false;
     fullName = "たぬき油性マジック 使用条件（たぬき侍）";
     redistributable = false;
     shortName = "tanuki-permanent-marker-license";
     url = "https://tanukifont.com/tanuki-permanent-marker";
+  };
+
+  tanuki-tanuei-kaku-pop-license = {
+    free = false;
+    fullName = "たぬえいカクポップタイ 利用条件（たぬき侍）";
+    redistributable = false;
+    shortName = "tanuki-tanuei-kaku-pop-license";
+    url = "https://tanukifont.com/tanuei-kaku-pop/";
+  };
+
+  tanuki-yojo-font-license = {
+    free = false;
+    fullName = "ようじょふぉんと 使用条件（たぬき侍）";
+    redistributable = false;
+    shortName = "tanuki-yojo-font-license";
+    url = "https://tanukifont.com/yojo-font/";
   };
 
   taobao-maicaiti-license = {
