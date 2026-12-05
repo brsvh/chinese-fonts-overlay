@@ -14,6 +14,7 @@ import {
 import { GitHub, output } from './github.mjs';
 import { GarageBucket } from './garage.mjs';
 import { evaluate, previewKeyFor } from './inventory.mjs';
+import { assetsBaseUrl, SiteAssetsStore } from './pages-assets.mjs';
 import { previewImageBaseUrl } from './pages-previews.mjs';
 import {
   maxPreviewRecordBytes,
@@ -41,6 +42,7 @@ const deployFiles = new Set([
   'ci/http.mjs',
   'ci/inventory.mjs',
   'ci/pages.mjs',
+  'ci/pages-assets.mjs',
   'ci/pages-previews.mjs',
   'ci/preview-state.mjs',
   'ci/records.mjs',
@@ -250,6 +252,7 @@ function checkPreviewState(sourceRoot, previewDirectory) {
     ready: true,
     source,
     imageBaseUrl: previewImageBaseUrl,
+    assetsBaseUrl,
   });
 }
 
@@ -307,6 +310,19 @@ function downloadWebfonts(destination) {
     }
   } finally {
     bucket.close();
+  }
+}
+
+function publishAssets(assetsDirectory) {
+  const store = new SiteAssetsStore({
+    accessKeyId: environment('ASSETS_S3_ACCESS_KEY_ID'),
+    secretAccessKey: environment('ASSETS_S3_SECRET_ACCESS_KEY'),
+  });
+
+  try {
+    store.publishAssets(path.resolve(assetsDirectory));
+  } finally {
+    store.close();
   }
 }
 
@@ -369,12 +385,15 @@ if (
     } else if (action === 'downloadWebfonts') {
       ensure(args.length === 1, 'Expected destination directory');
       downloadWebfonts(args[0]);
+    } else if (action === 'publishAssets') {
+      ensure(args.length === 1, 'Expected site assets directory');
+      publishAssets(args[0]);
     } else if (action === 'checkDeploymentRevision') {
       ensure(args.length === 1, 'Expected source revision');
       await checkDeploymentRevision(args[0]);
     } else {
       throw new Error(
-        'Expected hasPreviewBranch, checkPreviewState, downloadWebfonts or checkDeploymentRevision',
+        'Expected hasPreviewBranch, checkPreviewState, downloadWebfonts, publishAssets or checkDeploymentRevision',
       );
     }
   } catch (error) {
