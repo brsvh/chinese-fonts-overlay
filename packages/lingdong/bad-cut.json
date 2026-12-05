@@ -1,0 +1,37 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "unknown",
+      "family": "Bad Cut",
+      "name": "Bad Cut Negative",
+      "samples": {
+        "unknown": [
+          "29a43f51585c8afa03bf8f7009066eedc3736d7a9d9945366f62d970c25e21ea",
+          726,
+          88,
+          8
+        ]
+      },
+      "style": "normal",
+      "weight": 500
+    },
+    {
+      "defaultLanguage": "unknown",
+      "family": "Bad Cut",
+      "name": "Bad Cut Positive",
+      "samples": {
+        "unknown": [
+          "99ecbea2d88cb1744218c6273736327e73bd476ccb36847d2bf26bf6166c2741",
+          730,
+          94,
+          8
+        ]
+      },
+      "style": "normal",
+      "weight": 500
+    }
+  ],
+  "package": "lingdong.bad-cut",
+  "previewKey": "2792c7f57b5bb891622c1586798d2dd98ad4cfb5e49dc09b4ab52bb14c0ea6f6",
+  "schema": 1
+}
