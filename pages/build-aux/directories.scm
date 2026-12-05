@@ -49,7 +49,7 @@
    (for-each (lambda (directory) (check-output source directory)) directories))
   (("clean-build" source directory)
    (clean source directory
-          '("bin" "web" "inputs" "test" "previews" "public" "manual"
+          '("bin" "web" "inputs" "test" "previews" "public" "assets" "manual"
             "manual.sha256" "reference.json" "reference.sha256"
             "native.settings" "web.settings" "previews.sha256"
             "public.sha256")))

@@ -2,9 +2,10 @@
   #:use-module (chinese-fonts-overlay pages util)
   #:use-module (sxml simple)
   #:use-module (srfi srfi-1)
+  #:use-module (web uri)
   #:export (web-file substitute-template source-repository site-header
                      site-footer site-markup site-presentation-head
-                     site-loader))
+                     site-loader asset-url))
 
 (define (web-file name)
   "Resolve NAME relative to the matching compiled browser assets."
@@ -36,29 +37,68 @@
 
 (define source-repository "https://github.com/brsvh/chinese-fonts-overlay")
 
-(define (site-presentation-head prefix)
-  "Share the early font gate and resources relative to the trusted PREFIX."
-  (string-append
-   (read-text (web-file "startup-head.html"))
-   (site-markup
-    `((link (@ (rel "preload") (as "font") (type "font/ttf")
-               (crossorigin "anonymous")
-               (href ,(string-append prefix "yuyang-regular.ttf"))))
-      (link (@ (rel "preload") (as "font") (type "font/ttf")
-               (crossorigin "anonymous")
-               (href ,(string-append prefix "yuyang-medium.ttf"))))
-      ,@(if (file-exists? (web-file "concourse_ot_3_book.woff2"))
-            (map (lambda (name)
-                   `(link (@ (rel "preload") (as "font") (type "font/woff2")
-                             (crossorigin "anonymous")
-                             (href ,(string-append prefix name)))))
-                 '("concourse_ot_3_book.woff2"
-                   "triplicate_a_code_regular.woff2"))
-            '())
-      (link (@ (rel "stylesheet") (href ,(string-append prefix "fonts.css"))))
-      (link (@ (rel "stylesheet") (href ,(string-append prefix "style.css"))))))
-   "<script defer src=\"" prefix "presentation.js\"></script>"
-   "<script type=\"module\" src=\"" prefix "navigation.js\"></script>"))
+(define (asset-url assets-prefix assets name)
+  "Resolve logical asset NAME against ASSETS-PREFIX using the hashed ASSETS map."
+  (let ((entry (assoc name assets)))
+    (unless entry
+      (error "Missing hashed site asset" name))
+    (string-append assets-prefix (cdr entry))))
+
+(define (https-origin url)
+  "Extract the scheme://host[:port] origin from an HTTPS URL, or #f."
+  (and (string-prefix? "https://" url)
+       (let* ((uri (string->uri url))
+              (host (and uri (uri-host uri)))
+              (port (and uri (uri-port uri))))
+         (and host
+              (string-append "https://"
+                             host
+                             (if port
+                                 (string-append ":" (number->string port))
+                                 ""))))))
+
+(define (site-presentation-head assets-prefix assets view)
+  "Share the early font gate and hashed resources for VIEW under ASSETS-PREFIX."
+  (let ((origin (https-origin assets-prefix))
+        (href (lambda (name) (asset-url assets-prefix assets name))))
+    (string-append
+     (read-text (web-file "startup-head.html"))
+     (site-markup
+      `(,@(if origin
+              `((link (@ (rel "preconnect") (href ,origin)
+                         (crossorigin "anonymous"))))
+              '())
+        (link (@ (rel "preload") (as "font") (type "font/ttf")
+                 (crossorigin "anonymous")
+                 (href ,(href "yuyang-regular.ttf"))))
+        (link (@ (rel "preload") (as "font") (type "font/ttf")
+                 (crossorigin "anonymous")
+                 (href ,(href "yuyang-medium.ttf"))))
+        ,@(if (assoc "concourse_ot_3_book.woff2" assets)
+              (map (lambda (name)
+                     `(link (@ (rel "preload") (as "font") (type "font/woff2")
+                               (crossorigin "anonymous")
+                               (href ,(href name)))))
+                   '("concourse_ot_3_book.woff2"
+                     "triplicate_a_code_regular.woff2"))
+              '())
+        ,@(if (eq? view 'preview)
+              `((link (@ (rel "modulepreload")
+                         (href ,(href "navigation.js"))))
+                (link (@ (rel "modulepreload")
+                         (href ,(href "bridge.js"))))
+                (link (@ (rel "preload") (as "fetch")
+                         (crossorigin "anonymous")
+                         (href ,(string-append (href "hoot-dir")
+                                               "main.wasm")))))
+              '())
+        (link (@ (rel "stylesheet") (crossorigin "anonymous")
+                 (href ,(href "fonts.css"))))
+        (link (@ (rel "stylesheet") (crossorigin "anonymous")
+                 (href ,(href "style.css"))))
+        (script (@ (defer "defer") (crossorigin "anonymous")
+                   (src ,(href "presentation.js"))) "")
+        (script (@ (type "module") (src ,(href "navigation.js"))) ""))))))
 
 (define (site-loader)
   "Render the initial loading indicator, hidden when JavaScript is disabled."
@@ -104,17 +144,17 @@
                       (aria-expanded "false") (data-interactive "")
                       (disabled "disabled")) "筛选")))))
 
-(define (site-notices prefix)
-  "Render the shared notice with license links relative to PREFIX."
+(define (site-notices assets-prefix assets)
+  "Render the shared notice with hashed license links under ASSETS-PREFIX."
   (substitute-template
    (read-text (web-file "notices-dialog.html"))
    `(("<!-- tsanger-license -->"
       . ,(site-markup
-          `(a (@ (href ,(string-append prefix "tsanger-license.pdf")))
+          `(a (@ (href ,(asset-url assets-prefix assets "tsanger-license.pdf")))
               "《仓耳字库免费开源字体授权声明》"))))))
 
-(define (site-footer prefix revision)
-  "Render the common footer using PREFIX and the full source REVISION."
+(define (site-footer assets-prefix assets revision)
+  "Render the common footer using hashed ASSETS under ASSETS-PREFIX and REVISION."
   (unless (valid-revision? revision)
     (error "Expected a source revision for the site footer" revision))
   (let ((base (string-append source-repository "/blob/" revision))
@@ -133,10 +173,10 @@
         ,separator
         (a (@ (class "site-license") (href ,(string-append base "/COPYING")))
            "网站许可 "
-           (img (@ (src ,(string-append prefix "cc0.svg"))
+           (img (@ (src ,(asset-url assets-prefix assets "cc0.svg"))
                    (width "80") (height "15") (alt "CC0 1.0"))))
         ,separator
         (button (@ (type "button") (aria-haspopup "dialog")
                    (commandfor "site-notices") (command "show-modal"))
                 "第三方声明")))
-     (site-notices prefix))))
+     (site-notices assets-prefix assets))))

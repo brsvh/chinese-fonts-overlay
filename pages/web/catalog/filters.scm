@@ -3,7 +3,7 @@
   #:use-module (srfi srfi-9)
   #:use-module (srfi srfi-13)
   #:export (initialize-filters! restore-filters! save-filters!
-            sync-filters! apply-filters!))
+            sync-filters! apply-filters! visible-package-indices))
 
 (define (contains-text? text query)
   "Match QUERY at Scheme character boundaries; Hoot lacks string-contains."
@@ -23,12 +23,31 @@
   (all facet-all)
   (defaults facet-defaults))
 
+(define-record-type <package-record>
+  (make-package-record index row name search embedding? facets hidden?)
+  package-record?
+  (index package-index)
+  (row package-row)
+  (name package-name)
+  (search package-search)
+  (embedding? package-embedding?)
+  (facets package-facets)
+  (hidden? package-hidden? set-package-hidden!))
+
 (define facets '())
 
 (define packages '())
 
+(define ordered-packages '())
+
+(define visible-indices '())
+
 (define language-facet #f)
 (define displayed-order "default")
+
+(define (visible-package-indices)
+  "Return the currently visible package indices in display order."
+  visible-indices)
 
 (define (facet-selection facet)
   "Return checked values in FACET's stable option order."
@@ -124,21 +143,21 @@
                    (if (string=? size "66") "" size)))))
     (push-url! url)))
 
-(define (package-matches? row selections text embedding?)
+(define (split-tokens text)
+  "Split space-separated attribute tokens, returning the empty list for empty text."
+  (if (string-null? text)
+      '()
+      (string-split text #\space)))
+
+(define (package-matches? package selections text embedding?)
   "Match any selected value within each group and require every group to match."
-  (and (contains-text?
-        (string-downcase (element-attribute row "data-search"))
-        text)
-       (or (not embedding?)
-           (string=? (element-attribute row "data-embedding") "true"))
+  (and (or (string-null? text)
+           (contains-text? (package-search package) text))
+       (or (not embedding?) (package-embedding? package))
        (let loop ((rest selections))
          (or (null? rest)
-             (and (let ((actual
-                         (string-split
-                          (element-attribute
-                           row
-                           (string-append "data-" (caar rest)))
-                          #\space)))
+             (and (let ((actual (cdr (assoc (caar rest)
+                                            (package-facets package)))))
                     (let any ((values (cdar rest)))
                       (and (pair? values)
                            (or (member (car values) actual)
@@ -153,10 +172,10 @@
                     (stable-sort
                      packages
                      (lambda (a b)
-                       (string<? (element-attribute a "data-name")
-                                 (element-attribute b "data-name"))))
+                       (string<? (package-name a) (package-name b))))
                     packages)))
-      (for-each (lambda (row) (append-child! container row)) rows)
+      (for-each (lambda (pkg) (append-child! container (package-row pkg))) rows)
+      (set! ordered-packages rows)
       (set! displayed-order order))))
 
 (define (sync-filters! save?)
@@ -164,7 +183,7 @@
   (for-each sync-select-all! facets)
   (when save? (save-filters!)))
 
-(define (apply-filters! language-labels)
+(define (apply-filters! language-labels on-visibility-change!)
   "Update results and the language badge; return selected language tags."
   (let* ((selections
           (map (lambda (facet) (cons (facet-key facet) (facet-selection facet)))
@@ -173,14 +192,24 @@
                 (string-trim-both (element-value (element-by-id "query")))))
          (embedding? (= 1 (checked? (element-by-id "embedding"))))
          (languages (facet-selection language-facet))
-         (visible 0))
+         (visible 0)
+         (shown '()))
     (order-packages! (element-value (element-by-id "sort")))
     (for-each
-     (lambda (row)
-       (let ((show? (package-matches? row selections text embedding?)))
-         (set-hidden! row (if show? 0 1))
-         (when show? (set! visible (+ visible 1)))))
-     packages)
+     (lambda (pkg)
+       (let* ((show? (package-matches? pkg selections text embedding?))
+              (hide? (not show?))
+              (previous (package-hidden? pkg)))
+         (when (or (eq? previous 'unset) (not (eq? hide? previous)))
+           (set-package-hidden! pkg hide?)
+           (when (or (not (eq? previous 'unset)) hide?)
+             (set-hidden! (package-row pkg) (if hide? 1 0)))
+           (on-visibility-change! (package-index pkg) show?))
+         (when show?
+           (set! visible (+ visible 1))
+           (set! shown (cons (package-index pkg) shown)))))
+     ordered-packages)
+    (set! visible-indices (reverse shown))
     (set-text!
      (element-by-id "result-count")
      (string-append
@@ -200,9 +229,63 @@
                   "、"))))
     languages))
 
-(define (initialize-filters! on-change)
-  "Bind the rendered facets and notify ON-CHANGE when a selection changes."
-  (set! packages (nodes "#packages > article"))
+(define (collect-style-labels)
+  "Build an alist mapping style keys to their rendered Chinese labels."
+  (map (lambda (label)
+         (let ((input (element-query label "input"))
+               (caption (element-query label "span")))
+           (cons (element-value input) (element-text caption))))
+       (nodes "#style .facet-chip")))
+
+(define (build-package-record index row language-labels style-labels)
+  "Extract immutable filter metadata and a pre-lowercased search index for ROW."
+  (let* ((name (element-attribute row "data-name"))
+         (extra-search (element-attribute row "data-search"))
+         (vendor (element-text (element-query row ".vendor")))
+         (attribute (element-attribute (element-query row "[data-copy]")
+                                       "data-copy"))
+         (face-names (if (= 1 (element-has? row "[data-face-names]"))
+                         (element-text (element-query row "[data-face-names]"))
+                         ""))
+         (languages (split-tokens (element-attribute row "data-language")))
+         (styles (split-tokens (element-attribute row "data-style")))
+         (lang-names
+          (map (lambda (tag) (json-text language-labels tag)) languages))
+         (style-names
+          (map (lambda (key)
+                 (let ((found (assoc key style-labels)))
+                   (if found (cdr found) key)))
+               styles))
+         (search-text
+          (string-downcase
+           (string-join
+            (append (list name attribute vendor extra-search face-names)
+                    lang-names
+                    style-names)
+            " ")))
+         (facet-values
+          (map (lambda (facet)
+                 (let ((key (facet-key facet)))
+                   (cons key
+                         (cond
+                          ((string=? key "language") languages)
+                          ((string=? key "style") styles)
+                          (else
+                           (split-tokens
+                            (element-attribute
+                             row (string-append "data-" key))))))))
+               facets)))
+    (make-package-record
+     index
+     row
+     name
+     search-text
+     (string=? (element-attribute row "data-embedding") "true")
+     facet-values
+     'unset)))
+
+(define (initialize-filters! language-labels on-change)
+  "Bind the rendered facets, index all packages and notify ON-CHANGE."
   (set! facets
         (map (lambda (group)
                (let* ((key (element-attribute group "data-facet"))
@@ -232,4 +315,15 @@
                   (facet-options facet))
                  facet))
              (nodes "[data-facet]")))
+  (let ((style-labels (collect-style-labels)))
+    (let loop ((rows (nodes "#packages > article")) (index 0) (result '()))
+      (if (null? rows)
+          (let ((built (reverse result)))
+            (set! packages built)
+            (set! ordered-packages built))
+          (loop (cdr rows)
+                (+ index 1)
+                (cons (build-package-record
+                       index (car rows) language-labels style-labels)
+                      result)))))
   (restore-filters! #f))

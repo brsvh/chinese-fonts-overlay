@@ -181,7 +181,8 @@
                  packages)))
       (define* (build-result metadata sources
                              #:optional (commit revision) (image-base-url "")
-                             (preview-state "") (target-dir temporary))
+                             (preview-state "") (target-dir temporary)
+                             (assets-base-url ""))
         (let ((catalog-file (string-append temporary "/catalog.json"))
               (inputs-file (string-append temporary "/inputs.json")))
           (write-json catalog-file metadata)
@@ -193,7 +194,8 @@
                  (build-site source-root target-dir
                              (string-append temporary "/cache")
                              catalog-file (if sources inputs-file "")
-                             commit manual image-base-url preview-state)
+                             commit manual image-base-url preview-state
+                             assets-base-url)
                  0)
                (lambda (key . args)
                  (print-exception (current-error-port) #f key args)
@@ -234,7 +236,10 @@
           "Readable metadata is preserved and escaped; unsafe links are omitted"
           (and (string-contains page "&lt;script&gt;unsafe&lt;/script&gt;")
                (string-contains page "&lt;unsafe&gt;\n正文说明")
-               (string-contains page "详细说明")
+               (string-contains page "class=\"face-names\"")
+               (string-contains page "manual/Vendor_002dtest.html#")
+               (not (string-contains page "class=\"face-item\""))
+               (not (string-contains page "class=\"package-metadata\""))
                (not (string-contains page "javascript:"))
                (not (string-contains page temporary))))
         (test-assert "Package and site links use the source revision"
@@ -294,8 +299,8 @@
                           html
                           "https://protesilaos.com/emacs/modus-themes-colors")))
                   (list page chapter))
-                 (string-contains page "href=\"./tsanger-license.pdf\"")
-                 (string-contains chapter "href=\"../tsanger-license.pdf\""))))
+                 (string-contains page "href=\"assets/tsanger-license.")
+                 (string-contains chapter "href=\"../assets/tsanger-license."))))
         (test-assert
           "Single and multiple upstream homepages are linked in source order"
           (let ((first
@@ -320,45 +325,78 @@
                       (published-faces name)))
                '("variable" "collection")))
         (test-assert
-          "HTML and face records preserve metadata and compact manifests"
-          (let ((face (car (published-faces "variable"))))
+          "HTML and per-package JSON preserve metadata and compact manifests"
+          (let* ((face (car (published-faces "variable")))
+                 (pkg-files
+                  (files-under (string-append output "/assets/packages")))
+                 (pkg-records (map read-json pkg-files)))
             (and (string-contains
                   page "data-name=\"测试字体 english: @{A}, B\"")
                  (string-contains page "data-embedding=\"true\"")
                  (string-contains page "data-license=\"open\"")
+                 (string-contains page "data-rendered-lang=\"en\"")
+                 (string-contains page "data-package-url=\"assets/packages/")
                  (string-contains page "再分发受限")
                  (= 300 (jref face "weight"))
                  (equal? "normal" (jref face "style"))
-                 (pair? (files-under
-                         (string-append output "/assets/previews"))))))
+                 (= (length packages) (length pkg-files))
+                 (any (lambda (record)
+                        (string-contains
+                         (jref (jref record "info") "long" "")
+                         "详细说明"))
+                      pkg-records))))
         (test-assert
-          "Static output includes only selected interface fonts and assets"
-          (and (every (lambda (name) (assoc name snapshot))
-                      (append (browser-assets) '("index.html")))
-               (not (assoc "catalog.json" snapshot))
-               (not (assoc "previews.json" snapshot))
-               (not (assoc "notices-dialog.html" snapshot))
-               (not (assoc "startup-head.html" snapshot))
-               (string-contains
-                page
-                (string-append "id=\"sample-texts\" type=\"application/json\" "
-                               "data-image-base=\"assets/images/\""))
-               (equal? (filter font-file? (map car snapshot))
-                       '("yuyang-medium.ttf" "yuyang-regular.ttf"))
-               (equal? (filter (lambda (name) (string-suffix? ".woff2" name))
-                               (map car snapshot))
-                       (sort (filter (lambda (name)
-                                       (file-exists? (web-file name)))
-                                     (commercial-font-names))
-                             string<?))
-               (let ((images
-                      (files-under (string-append output "/assets/images"))))
-                 (and (pair? images)
-                      (every (lambda (file)
-                               (and (string-suffix? ".webp" file)
-                                    (validate-image file)))
-                             images)))))
-        (let ((style (string-append output "/style.css")))
+          "Static output includes only hashed interface fonts and assets"
+          (let* ((names (map car snapshot))
+                 (has-prefix?
+                  (lambda (prefix suffix)
+                    (any (lambda (name)
+                           (and (string-prefix? prefix name)
+                                (string-suffix? suffix name)))
+                         names)))
+                 (ttf-files (filter font-file? names))
+                 (woff2-files
+                  (filter (lambda (name) (string-suffix? ".woff2" name)) names))
+                 (expected-commercial
+                  (filter (lambda (name) (file-exists? (web-file name)))
+                          (commercial-font-names))))
+            (and (assoc "index.html" snapshot)
+                 (assoc "favicon.svg" snapshot)
+                 (has-prefix? "assets/style." ".css")
+                 (has-prefix? "assets/fonts." ".css")
+                 (has-prefix? "assets/navigation." ".js")
+                 (has-prefix? "assets/bridge." ".js")
+                 (has-prefix? "assets/presentation." ".js")
+                 (has-prefix? "assets/cc0." ".svg")
+                 (has-prefix? "assets/tsanger-license." ".pdf")
+                 (has-prefix? "assets/hoot/" "/main.wasm")
+                 (has-prefix? "assets/hoot/" "/reflect.js")
+                 (has-prefix? "assets/hoot/" "/reflect.wasm")
+                 (has-prefix? "assets/hoot/" "/wtf8.wasm")
+                 (not (assoc "catalog.json" snapshot))
+                 (not (assoc "previews.json" snapshot))
+                 (not (assoc "notices-dialog.html" snapshot))
+                 (not (assoc "startup-head.html" snapshot))
+                 (string-contains
+                  page
+                  (string-append "id=\"sample-texts\" type=\"application/json\" "
+                                 "data-image-base=\"assets/images/\""))
+                 (= 2 (length ttf-files))
+                 (has-prefix? "assets/yuyang-regular." ".ttf")
+                 (has-prefix? "assets/yuyang-medium." ".ttf")
+                 (= (length expected-commercial) (length woff2-files))
+                 (let ((images
+                        (files-under (string-append output "/assets/images"))))
+                   (and (pair? images)
+                        (every (lambda (file)
+                                 (and (string-suffix? ".webp" file)
+                                      (validate-image file)))
+                               images))))))
+        (let ((style
+               (find (lambda (file)
+                       (and (string-contains file "/assets/style.")
+                            (string-suffix? ".css" file)))
+                     (files-under output))))
           (define (rebuild)
             (system* (nonempty-env "GUILE" "guile") "--no-auto-compile"
                      "-L" (string-append source-root "/module")
@@ -367,7 +405,8 @@
                      (string-append temporary "/catalog.json")
                      (string-append temporary "/inputs.json") revision manual))
           (test-assert "Incremental builds restore changed and missing output"
-            (and (zero? (rebuild))
+            (and style
+                 (zero? (rebuild))
                  (let ((image
                         (car (files-under
                               (string-append temporary "/previews/images")))))
@@ -430,6 +469,32 @@
                   (and (= 1 (car result))
                        (string-contains (cdr result) "Broken manual link")))))
             (lambda () (rename-file saved page))))
+        (let ((alt-web (string-append temporary "/alt-web"))
+              (alt-build (string-append temporary "/alt-build")))
+          (mkdir-p alt-web)
+          (for-each
+           (lambda (file)
+             (copy-file file (string-append alt-web "/" (basename file))))
+           (files-under (getenv "FONT_PAGES_WEB")))
+          (with-env
+           "FONT_PAGES_WEB" alt-web
+           (lambda ()
+             (let* ((res (build-result catalog inputs revision "" "" alt-build))
+                    (hoot-entry
+                     (lambda (dir)
+                       (find (lambda (file) (string-suffix? "/main.wasm" file))
+                             (files-under dir))))
+                    (first (hoot-entry output))
+                    (second (hoot-entry (string-append alt-build "/public"))))
+               (test-assert
+                 "Hoot bundle hash depends only on bytes, not FONT_PAGES_WEB path"
+                 (and (zero? (car res))
+                      first second
+                      (equal? (substring first (+ 1 (string-length output)))
+                              (substring second
+                                         (+ 1 (string-length
+                                               (string-append alt-build
+                                                              "/public")))))))))))
         (let ((incomplete-web (string-append temporary "/incomplete-web")))
           (mkdir-p incomplete-web)
           (for-each
@@ -471,25 +536,56 @@
           snapshot (published-files))
         (let* ((external-base
                 "https://assets.brsvh.org/chinese-fonts-overlay/images/")
+               (external-assets
+                "https://assets.brsvh.org/chinese-fonts-overlay/assets/")
                (english-digest
                 (vector-ref (cdar (published-samples "english")) 0))
-               (result (build-result catalog inputs revision external-base)))
+               (result
+                (build-result catalog inputs revision external-base ""
+                              temporary external-assets)))
           (test-assert
-            "External image base omits local images and rewrites URLs"
+            "External image and asset bases emit separate assets and rewrite URLs"
             (and (zero? (car result))
-                 (null? (files-under (string-append output "/assets/images")))
+                 (null? (files-under (string-append output "/assets")))
+                 (pair? (files-under (string-append temporary "/assets")))
+                 (pair? (files-under
+                         (string-append temporary "/assets/packages")))
                  (pair? (files-under
                          (string-append temporary "/previews/images")))
                  (let ((external-page
-                        (read-text (string-append output "/index.html"))))
+                        (read-text (string-append output "/index.html")))
+                       (external-manual
+                        (read-text (string-append output "/manual/index.html"))))
                    (and (string-contains
+                         external-page
+                         "rel=\"preconnect\" href=\"https://assets.brsvh.org\"")
+                        (string-contains
                          external-page
                          (string-append "data-image-base=\""
                                         external-base "\""))
                         (string-contains
                          external-page
+                         (string-append "data-package-url=\""
+                                        external-assets "packages/"))
+                        (string-contains
+                         external-page
+                         (string-append "data-bridge-url=\""
+                                        external-assets "bridge."))
+                        (string-contains
+                         external-page
                          (string-append "src=\"" external-base
-                                        english-digest ".webp\"")))))))
+                                        english-digest ".webp\""))
+                        (string-contains
+                         external-manual
+                         (string-append "href=\"" external-assets "style.")))))))
+        (let ((bad-assets
+               (build-result catalog inputs revision "" "" temporary
+                             "http://assets.brsvh.org/assets/")))
+          (test-assert "Reject invalid external assets base URL"
+            (and (= 1 (car bad-assets))
+                 (string-contains
+                  (cdr bad-assets)
+                  "Expected an HTTPS assets base URL ending with '/'"))))
         (let* ((batch-dir (string-append temporary "/batch-state"))
                (batch-spec (string-append temporary "/batch-spec.json"))
                (state-build (string-append temporary "/preview-state-build"))
@@ -615,6 +711,26 @@
                             (read-text
                              (string-append state-public "/index.html"))
                             "Updated Preview Face"))))
+                  (let* ((zh-sample (vector english-digest 100 66))
+                         (zh-face
+                          (jset (jset (car faces) "samples"
+                                      `(("zh" . ,zh-sample)
+                                        ("zh-cn" . ,zh-sample)))
+                                "defaultLanguage" "zh")))
+                    (write-json
+                     english-json
+                     (jset original "faces"
+                           (list->vector (cons zh-face (cdr faces)))))
+                    (let ((zh-built
+                           (build-result catalog #f revision external-base
+                                         batch-dir state-build)))
+                      (test-assert
+                        "Cover prefers zh-cn over zh for SSR default reuse"
+                        (and (zero? (car zh-built))
+                             (string-contains
+                              (read-text
+                               (string-append state-public "/index.html"))
+                              "data-rendered-lang=\"zh-cn\"")))))
                   (write-json
                    english-json
                    (jset original "faces"

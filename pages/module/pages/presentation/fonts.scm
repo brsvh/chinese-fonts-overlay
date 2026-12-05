@@ -1,6 +1,7 @@
 (define-module (chinese-fonts-overlay pages presentation fonts)
   #:use-module (chinese-fonts-overlay pages util)
-  #:export (commercial-font-names commercial-font-inputs prepare-interface))
+  #:export (commercial-font-names commercial-font-inputs fonts-stylesheet
+            prepare-interface))
 
 (define commercial-faces
   (delay
@@ -37,6 +38,25 @@
 }~%"
           family name format-name weight style))
 
+(define* (fonts-stylesheet include-commercial? #:optional (href-for identity))
+  "Return the interface @font-face stylesheet using HREF-FOR for font URLs."
+  (string-append
+   (face-css "YuYang" "400" "normal"
+             (href-for "yuyang-regular.ttf") "truetype")
+   (face-css "YuYang" "500 900" "normal"
+             (href-for "yuyang-medium.ttf") "truetype")
+   (if (not include-commercial?) ""
+       (string-append
+        ":root { --site-code-font: Triplicate; }\n"
+        (string-concatenate
+         (map (lambda (face)
+                (face-css (jref face "family")
+                          (jref face "weight")
+                          (jref face "style")
+                          (href-for (face-name face))
+                          "woff2"))
+              (force commercial-faces)))))))
+
 (define (prepare-interface directory output)
   "Prepare selected fonts and CSS in OUTPUT, preserving unchanged files."
   (let ((inputs (commercial-font-inputs directory)))
@@ -60,23 +80,7 @@
                   (let ((file (string-append output "/" name)))
                     (when (file-exists? file) (delete-file file))))
                 (commercial-font-names)))
-    (let ((css
-           (string-append
-            (face-css "YuYang" "400" "normal"
-                      "yuyang-regular.ttf" "truetype")
-            (face-css "YuYang" "500 900" "normal"
-                      "yuyang-medium.ttf" "truetype")
-            (if (null? inputs) ""
-                (string-append
-                 ":root { --site-code-font: Triplicate; }\n"
-                 (string-concatenate
-                  (map (lambda (face)
-                         (face-css (jref face "family")
-                                   (jref face "weight")
-                                   (jref face "style")
-                                   (face-name face)
-                                   "woff2"))
-                       (force commercial-faces)))))))
+    (let ((css (fonts-stylesheet (not (null? inputs))))
           (target (string-append output "/fonts.css")))
       (unless (and (file-exists? target) (equal? css (read-text target)))
         (atomic-write target (lambda (file) (write-text file css)))))))

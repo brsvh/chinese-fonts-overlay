@@ -1,5 +1,5 @@
 // Every view is also a complete static page, including under a deployment prefix.
-const root = new URL('.', import.meta.url);
+const root = new URL(document.body.dataset.siteRoot || '.', location.href);
 const views = new Map();
 let pending;
 let settleController;
@@ -152,23 +152,29 @@ async function activatePreview(view) {
   );
 
   try {
-    const { startCatalogRuntime } = await import('./bridge.js');
+    const bridgeUrl = new URL(view.body.dataset.bridgeUrl || 'bridge.js', root)
+      .href;
+    const { startCatalogRuntime } = await import(bridgeUrl);
 
-    await startCatalogRuntime(view, (url) => {
-      if (url.hash && filterKey(url) !== filterKey(new URL(view.href)))
-        url.hash = '';
-      if (active !== view || url.href === location.href) return;
+    await startCatalogRuntime(
+      view,
+      (url) => {
+        if (url.hash && filterKey(url) !== filterKey(new URL(view.href)))
+          url.hash = '';
+        if (active !== view || url.href === location.href) return;
 
-      cancelNavigation();
-      savePosition();
+        cancelNavigation();
+        savePosition();
 
-      try {
-        history.pushState({ position: [scrollX, scrollY] }, '', url);
-        view.href = url.href;
-      } catch {
-        // Keep filtering interactive if the browser rate-limits history.
-      }
-    });
+        try {
+          history.pushState({ position: [scrollX, scrollY] }, '', url);
+          view.href = url.href;
+        } catch {
+          // Keep filtering interactive if the browser rate-limits history.
+        }
+      },
+      root,
+    );
   } catch (error) {
     for (const row of view.body.querySelectorAll('#packages > article')) {
       row.hidden = false;

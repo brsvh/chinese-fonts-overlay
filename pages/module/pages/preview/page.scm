@@ -27,22 +27,22 @@
   (let ((index (if (> (vector-length sample) 3) (vector-ref sample 3) 0)))
     (list-ref (candidates tag) index)))
 
-(define (preview-html face cover? image-base)
-  "Render a face's default sample and hooks for language-specific enhancement."
+(define (cover-preview-html face image-base)
+  "Render a package's default cover sample and hooks for language enhancement."
   (let* ((tag (jref face "defaultLanguage"))
          (sample (jref (jref face "samples") tag))
          (name (jref face "name")))
     `(section
-      (@ (class ,(if cover? "cover-preview" "face-item"))
-         (data-image-preview ,(if cover? "cover" "face"))
-         (data-samples-url ,(jref face "manifest"))
-         (data-face-name ,name))
-      ,@(if cover? '() `((h3 (@ (class "face-caption")) ,name)))
-      (p (@ (class "preview-status")
-            (data-preview-status "")
-            (role "status")
-            ,@(if sample '((hidden "hidden")) '()))
-         ,(if sample " " "此款式暂无预览。"))
+      (@ (class "cover-preview")
+         (data-image-preview "cover")
+         (data-face-name ,name)
+         ,@(if sample `((data-rendered-lang ,tag)) '()))
+      ,@(if sample
+            '()
+            '((p (@ (class "preview-status")
+                    (data-preview-status "")
+                    (role "status"))
+                 "此款式暂无预览。")))
       (div (@ (data-preview-slot ""))
            ,@(if sample
                  `((div (@ (class "sample")
@@ -63,13 +63,7 @@
                                 (width ,(vector-ref sample 1))
                                 (height ,(vector-ref sample 2))
                                 (loading "lazy")))))
-                 '(" ")))
-      (button
-       (@ (class "btn btn-ghost btn-xs")
-          (data-preview-retry "")
-          (type "button")
-          (hidden "hidden"))
-       "重试加载"))))
+                 '(" "))))))
 
 (define (notices-html notices level-labels)
   "Render visible plain-text notices with localized levels and source links."
@@ -117,26 +111,25 @@
                      `(li (a (@ (href ,url)) (span ,url) ,(icon "arrow"))))
                    urls)))))))
 
-(define (package-html package notice-level-labels image-base)
-  "Render a package with localized notices, font disclosures and source links."
+(define (package-html package notice-level-labels image-base manual-links)
+  "Render a compact static package card with lazy detail hooks and manual link."
   (let* ((p (lambda (key) (jref package key)))
          (faces (jarray (p "faces")))
+         (face-names (map (lambda (face) (jref face "name")) faces))
          (licenses (jarray (p "licenses")))
          (version (if (string-null? (p "version")) "未知" (p "version")))
+         (manual-href (hash-ref manual-links (p "attribute")))
          (search
-          (append
-           (list (p "displayName")
-                 (p "pname")
-                 (p "attribute")
-                 (p "description")
-                 (p "vendorName"))
-           (jarray (p "languageNames"))
-           (jarray (p "styleNames"))
-           (map (lambda (face) (jref face "name")) faces))))
+          (delete-duplicates
+           (filter (lambda (text) (and (string? text) (not (string-null? text))))
+                   (list (p "pname") (p "description"))))))
+    (unless manual-href
+      (error "Missing manual reference link for package" (p "id")))
     (site-markup
      `(article
        (@ (class "font-row")
           (id ,(p "id"))
+          (data-package-url ,(p "packageUrl"))
           (data-search ,(string-join search " "))
           (data-name ,(p "displayName"))
           (data-vendor ,(p "vendor"))
@@ -155,8 +148,12 @@
        (details
         (@ (class "face-list"))
         (summary ,(format #f "~a 款字体" (length faces)) ,(icon "down"))
-        ,@(map (lambda (face) (preview-html face #f image-base)) faces))
-       ,(preview-html (p "cover") #t image-base)
+        (div (@ (class "face-list-body"))
+             (p (@ (class "face-names"))
+                "包含款式："
+                (span (@ (data-face-names ""))
+                      ,(string-join face-names "、")))))
+       ,(cover-preview-html (p "cover") image-base)
        (div (@ (class "row-bottom"))
             (button
              (@ (class "btn btn-ghost btn-xs copy-package")
@@ -202,23 +199,10 @@
                  (span (@ (class "info-show")) "显示字体信息")
                  (span (@ (class "info-hide")) "隐藏字体信息")
                  ,(icon "down"))
-        (dl (@ (class "package-metadata"))
-            (dt "字体介绍：")
-            (dd ,(p "description"))
-            (dt "字体详细介绍：")
-            (dd (@ (class "notice-text"))
-                ,(if (string-null? (p "longDescription"))
-                     "暂无详细介绍。"
-                     (p "longDescription")))
-            (dt "版本：")
-            (dd ,version)
-            (dt "风格：")
-            (dd ,(string-join (jarray (p "styleNames")) "、"))
-            (dt "支持语言：")
-            (dd ,(let ((names (jarray (p "languageNames"))))
-                   (if (null? names)
-                       "未检测到语言覆盖。"
-                       (string-join names "、"))))))))))
+        (div (@ (class "package-info-body"))
+             (p (@ (class "package-manual-link"))
+                (a (@ (href ,manual-href))
+                   "在手册中查看完整字体信息 →"))))))))
 
 (define (facet-label-content text)
   "Prefer wrapping between names and qualifiers when each fits the option."
@@ -331,9 +315,9 @@
          (s (string-replace-substring s "<" "&lt;")))
     (string-replace-substring s ">" "&gt;")))
 
-(define* (write-preview-page! catalog destination
-                              #:optional (image-base "assets/images/"))
-  "Write the interactive preview page with readable static package cards."
+(define (write-preview-page! catalog destination image-base assets-prefix
+                             assets manual-links)
+  "Write the interactive preview page with compact static package cards."
   (let* ((packages (jarray (jref catalog "packages")))
          (languages (jref catalog "languageLabels"))
          (revision (jref catalog "sourceRevision"))
@@ -356,11 +340,17 @@
                     packages)
                '(("unknown" . "未知"))
                '())))
+         (bridge-url (asset-url assets-prefix assets "bridge.js"))
+         (hoot-base (asset-url assets-prefix assets "hoot-dir"))
          (substitutions
-          `(("<!-- site-presentation -->" . ,(site-presentation-head "./"))
+          `(("<!-- site-presentation -->"
+             . ,(site-presentation-head assets-prefix assets 'preview))
+            ("@BRIDGE_URL@" . ,(escape-attribute bridge-url))
+            ("@HOOT_BASE@" . ,(escape-attribute hoot-base))
             ("<!-- site-loader -->" . ,(site-loader))
             ("<!-- site-header -->" . ,(site-header "./" 'preview))
-            ("<!-- site-footer -->" . ,(site-footer "./" revision))
+            ("<!-- site-footer -->"
+             . ,(site-footer assets-prefix assets revision))
             ("<!-- facets -->"
              . ,(string-append
                  (facet-html "language" "语言" languages '("zh-cn") 6 #t)
@@ -381,8 +371,14 @@
             ("<!-- language-labels -->"
              . ,(string-append
                  "<script id=\"language-labels\" type=\"application/json\">"
-                 (string-replace-substring (scm->json-string languages)
-                                           "<" "\\u003c")
+                 (string-replace-substring
+                  (scm->json-string
+                   (if (assoc "unknown" languages)
+                       languages
+                       (append languages
+                               (list (cons "unknown"
+                                           (language-label "unknown"))))))
+                  "<" "\\u003c")
                  "</script>"))
             ("<!-- sample-texts -->"
              . ,(string-append
@@ -397,7 +393,8 @@
                  (map (lambda (package)
                         (package-html package
                                       (jref catalog "noticeLevelLabels")
-                                      image-base))
+                                      image-base
+                                      manual-links))
                       packages)
                  "\n"))))
          (page (substitute-template (read-text (web-file "index.html"))

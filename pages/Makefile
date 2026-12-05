@@ -20,6 +20,7 @@ export MAKEINFO
 REFERENCE ?=
 WEBFONTS_DIR ?=
 IMAGE_BASE_URL ?=
+ASSETS_BASE_URL ?=
 PREVIEW_STATE ?=
 export PACKAGES WEBFONTS_DIR
 
@@ -58,7 +59,7 @@ all: $(NATIVE) $(ASSETS) inputs manual interface
 	$(SCHEME_ENV) $(SCHEME) "$(SOURCE_DIR)/build-aux/build.scm" \
 	  "$(SOURCE_DIR)" "$(BUILD_DIR)" "$(CACHE_DIR)" \
 	  "$(CATALOG)" "$(FONT_INPUTS)" "$(SOURCE_REVISION)" \
-	  "$(abspath $(MANUAL))" "$(IMAGE_BASE_URL)"
+	  "$(abspath $(MANUAL))" "$(IMAGE_BASE_URL)" "" "$(ASSETS_BASE_URL)"
 else
 USER_CATALOG := \
 	$(if $(filter-out file,$(origin CATALOG)),$(strip $(CATALOG)))
@@ -89,7 +90,8 @@ all: $(ASSETS) manual interface
 	  $(SCHEME) "$(SOURCE_DIR)/build-aux/build.scm" \
 	  "$(SOURCE_DIR)" "$(BUILD_DIR)" "$(CACHE_DIR)" \
 	  "$(PREVIEW_CATALOG)" "" "$(SOURCE_REVISION)" \
-	  "$(abspath $(MANUAL))" "$(IMAGE_BASE_URL)" "$(PREVIEW_STATE)"
+	  "$(abspath $(MANUAL))" "$(IMAGE_BASE_URL)" "$(PREVIEW_STATE)" \
+	  "$(ASSETS_BASE_URL)"
 endif
 
 manual: | $(BUILD_DIR)

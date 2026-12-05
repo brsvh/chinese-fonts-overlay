@@ -86,7 +86,7 @@
       (error "Missing manual conversion boundaries"))
     (substring text (+ start (string-length start-marker)) end)))
 
-(define (install-manual source output revision)
+(define (install-manual source output revision assets-prefix assets)
   "Wrap compiled SOURCE with shared site components in OUTPUT/manual."
   (validate-manual source)
   (let* ((navigation
@@ -121,8 +121,9 @@
               (title ,title " · Chinese Fonts Overlay")
               (link (@ (rel "icon") (type "image/svg+xml")
                        (href "../favicon.svg")))))
-           (site-presentation-head "../")
-           "</head><body class=\"manual-page\" data-view=\"manual\">"
+           (site-presentation-head assets-prefix assets 'manual)
+           "</head><body class=\"manual-page\" data-view=\"manual\""
+           " data-site-root=\"../\">"
            (site-loader)
            "<p id=\"manual-status\" class=\"sr-only\" role=\"status\"></p>"
            "<a class=\"skip-link\" href=\"#manual-main\">跳转到正文</a>"
@@ -137,7 +138,8 @@
            " tabindex=\"-1\">"
            "<article class=\"manual-content\">"
            (manual-body (read-text file)) "</article>"
-           (manual-pager pages name) (site-footer "../" revision)
+           (manual-pager pages name)
+           (site-footer assets-prefix assets revision)
            "</main></div></body></html>\n"))))
      (filter (lambda (file) (string-suffix? ".html" file))
              (files-under (string-append source "/html"))))

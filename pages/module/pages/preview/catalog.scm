@@ -7,7 +7,7 @@
   #:use-module (srfi srfi-1)
   #:use-module (web uri)
   #:export (load-preview-records
-            index-preview-manifests!))
+            index-package-details!))
 
 (define (validate-sample-entry id tag value allowed)
   "Validate one compact preview sample entry #(digest width height [index])."
@@ -112,14 +112,38 @@
              (else "unknown"))))
         (if (null? licenses) '(()) licenses))))
 
-(define (write-face-manifest! face destination)
-  "Write one compact public face manifest and attach its content-addressed URL."
-  (let* ((content (scm->json-string (jref face "samples")))
-         (name
-          (string-append "assets/previews/" (text-digest content) ".json")))
-    (let ((path (string-append destination "/" name)))
-      (unless (file-exists? path) (write-text path content)))
-    (jset face "manifest" name)))
+(define (write-package-detail! package faces cover assets-dir assets-prefix)
+  "Write one compact per-package JSON in ASSETS-DIR and return its public URL."
+  (let* ((version (if (string-null? (jref package "version"))
+                      "未知"
+                      (jref package "version")))
+         (long-desc (jref package "longDescription"))
+         (info
+          `(("desc" . ,(jref package "description"))
+            ,@(if (string-null? long-desc) '() `(("long" . ,long-desc)))
+            ("ver" . ,version)
+            ("styles" . ,(jref package "styleNames"))
+            ("langs" . ,(jref package "languages"))))
+         (payload
+          `(("cover" . ,(jref cover "samples"))
+            ("faces"
+             . ,(list->vector
+                 (map (lambda (face)
+                        `(("n" . ,(jref face "name"))
+                          ("s" . ,(jref face "samples"))))
+                      faces)))
+            ("info" . ,info)))
+         (content (scm->json-string payload))
+         (relative (string-append "packages/" (text-digest content) ".json"))
+         (path (string-append assets-dir "/" relative)))
+    (unless (file-exists? path) (write-text path content))
+    (string-append assets-prefix relative)))
+
+(define (cover-default-language samples)
+  "Prefer the default preview filter language (zh-cn) when available in SAMPLES."
+  (if (assoc "zh-cn" samples)
+      "zh-cn"
+      (default-language samples)))
 
 (define (cover-face name faces)
   "Choose the closest regular face for each language, without changing samples."
@@ -138,60 +162,62 @@
                (stable-sort faces (lambda (a b) (< (rank a) (rank b)))))))
     `(("name" . ,name)
       ("samples" . ,samples)
-      ("defaultLanguage" . ,(default-language samples)))))
+      ("defaultLanguage" . ,(cover-default-language samples)))))
 
-(define (catalog-entry package catalog faces cover revision)
+(define (catalog-entry package catalog faces cover revision assets-dir
+                       assets-prefix)
   "Join reviewed package facts, previews and a permanent source URL."
   (let* ((source (jref package "source"))
          (path (string-join
                 (map uri-encode (string-split (jref source "path") #\/))
-                "/")))
-    (merge package
-           `(("faces" . ,(list->vector faces))
-             ("cover" . ,cover)
-             ("licenseCategories"
-              . ,(list->vector
-                  (license-categories (jarray (jref package "licenses")))))
-             ("source" . ,(jset source
-                                "url"
-                                (string-append
-                                 source-repository
-                                 "/blob/"
-                                 revision
-                                 "/"
-                                 path)))
-             ("licenseCostName" . ,(jref (jref catalog "licenseCostLabels")
-                                         (jref package "licenseCost")))
-             ("languageNames"
-              . ,(list->vector
-                  (map language-label (jarray (jref package "languages")))))
-             ("styleNames"
-              . ,(list->vector
-                  (map (lambda (style)
-                         (jref (jref catalog "styleLabels") style))
-                       (jarray (jref package "styles")))))))))
+                "/"))
+         (enriched
+          (merge package
+                 `(("faces" . ,(list->vector faces))
+                   ("cover" . ,cover)
+                   ("licenseCategories"
+                    . ,(list->vector
+                        (license-categories (jarray (jref package "licenses")))))
+                   ("source" . ,(jset source
+                                      "url"
+                                      (string-append
+                                       source-repository
+                                       "/blob/"
+                                       revision
+                                       "/"
+                                       path)))
+                   ("licenseCostName" . ,(jref (jref catalog "licenseCostLabels")
+                                               (jref package "licenseCost")))
+                   ("languageNames"
+                    . ,(list->vector
+                        (map language-label
+                             (jarray (jref package "languages")))))
+                   ("styleNames"
+                    . ,(list->vector
+                        (map (lambda (style)
+                               (jref (jref catalog "styleLabels") style))
+                             (jarray (jref package "styles")))))))))
+    (jset enriched
+          "packageUrl"
+          (write-package-detail! enriched faces cover assets-dir
+                                 assets-prefix))))
 
-(define (index-preview-manifests! catalog rendered-previews
-                                  destination revision)
-  "Write face manifests and return the catalog with samples for page rendering."
+(define (index-package-details! catalog rendered-previews
+                                assets-dir assets-prefix revision)
+  "Write per-package detail JSONs in ASSETS-DIR and enrich CATALOG for rendering."
   (let ((raw (jarray (jref catalog "packages"))))
     (unless (equal? (sort (map car rendered-previews) string<?)
                     (sort (map (lambda (p) (jref p "id")) raw) string<?))
       (error "Expected previews for every font package"))
-    (mkdir-p (string-append destination "/assets/previews"))
+    (mkdir-p (string-append assets-dir "/packages"))
     (let* ((packages
             (map (lambda (package)
                    (let* ((preview (jref rendered-previews (jref package "id")))
                           (faces (jarray (jref preview "faces")))
                           (cover
                            (cover-face (jref package "displayName") faces)))
-                     (catalog-entry
-                      package catalog
-                      (map (lambda (face)
-                             (write-face-manifest! face destination))
-                           faces)
-                      (write-face-manifest! cover destination)
-                      revision)))
+                     (catalog-entry package catalog faces cover revision
+                                    assets-dir assets-prefix)))
                  raw))
            (languages
             (prioritize-entries

@@ -1,13 +1,18 @@
 (define-module (catalog host)
   #:use-module (hoot ffi)
   #:export (nodes listen!
+            listen-click-target!
+            listen-toggle-target!
             element-by-id
             create-element
             element-value
             element-text
             element-attribute
             element-query
+            element-has?
             checked?
+            details-open?
+            image-status
             set-checked!
             set-indeterminate!
             set-value!
@@ -22,9 +27,15 @@
             observe-size!
             clear-children!
             append-child!
+            prepend-child!
+            remove-element!
             observe!
+            unobserve!
             json-parse
+            json-empty?
+            json-object
             json-array
+            json-array-ref
             json-at
             json-length
             json-text
@@ -80,8 +91,20 @@
   "element" "query"
   (ref extern) (ref string) -> (ref extern))
 
+(define-foreign element-has?
+  "element" "has"
+  (ref extern) (ref string) -> i32)
+
 (define-foreign checked?
   "element" "checked"
+  (ref extern) -> i32)
+
+(define-foreign details-open?
+  "element" "open"
+  (ref extern) -> i32)
+
+(define-foreign image-status
+  "element" "imageStatus"
   (ref extern) -> i32)
 
 (define-foreign set-checked!
@@ -136,6 +159,14 @@
   "element" "onEvent"
   (ref extern) (ref string) (ref extern) -> none)
 
+(define-foreign on-click-target!
+  "element" "onClickTarget"
+  (ref extern) (ref string) (ref extern) -> none)
+
+(define-foreign on-toggle-target!
+  "element" "onToggleTarget"
+  (ref extern) (ref string) (ref extern) -> none)
+
 (define-foreign clear-children!
   "element" "clear"
   (ref extern) -> none)
@@ -144,17 +175,41 @@
   "element" "append"
   (ref extern) (ref extern) -> none)
 
+(define-foreign prepend-child!
+  "element" "prepend"
+  (ref extern) (ref extern) -> none)
+
+(define-foreign remove-element!
+  "element" "remove"
+  (ref extern) -> none)
+
 (define-foreign observe!
   "element" "observe"
   (ref extern) (ref extern) -> none)
+
+(define-foreign unobserve!
+  "element" "unobserve"
+  (ref extern) -> none)
 
 (define-foreign json-parse
   "json" "parse"
   (ref string) -> (ref extern))
 
+(define-foreign json-empty?
+  "json" "empty"
+  (ref extern) -> i32)
+
+(define-foreign json-object
+  "json" "object"
+  (ref extern) (ref string) -> (ref extern))
+
 (define-foreign json-array
   "json" "array"
   (ref extern) (ref string) -> (ref extern))
+
+(define-foreign json-array-ref
+  "json" "arrayRef"
+  (ref extern) i32 -> (ref extern))
 
 (define-foreign json-at
   "json" "at"
@@ -239,3 +294,11 @@
 (define (listen! element event proc)
   "Keep PROC alive as a callback for the lifetime of this static page."
   (on-event! element event (procedure->external proc)))
+
+(define (listen-click-target! container selector proc)
+  "Delegate clicks matching SELECTOR inside CONTAINER to PROC."
+  (on-click-target! container selector (procedure->external proc)))
+
+(define (listen-toggle-target! container selector proc)
+  "Delegate disclosure toggles matching SELECTOR inside CONTAINER to PROC."
+  (on-toggle-target! container selector (procedure->external proc)))

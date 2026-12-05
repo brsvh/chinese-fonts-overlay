@@ -22,8 +22,8 @@ const visibilityObserver = new IntersectionObserver(
   },
 );
 
-async function fetchJSON(url, signal) {
-  const response = await fetch(new URL(url, import.meta.url), {
+async function fetchJSON(url, signal, siteRoot) {
+  const response = await fetch(new URL(url, siteRoot), {
     signal,
   });
 
@@ -41,7 +41,7 @@ async function fetchJSON(url, signal) {
   return data;
 }
 
-function catalogImports(view, pushURL) {
+function catalogImports(view, pushURL, siteRoot) {
   const body = view.body;
 
   return {
@@ -59,9 +59,13 @@ function catalogImports(view, pushURL) {
     element: {
       value: (element) => element.value,
       checked: (element) => (element.checked ? 1 : 0),
+      open: (element) => (element.open ? 1 : 0),
+      imageStatus: (element) =>
+        element.complete ? (element.naturalWidth > 0 ? 1 : -1) : 0,
       attribute: (element, name) => element.getAttribute(name) ?? '',
       text: (element) => element.textContent,
       query: (element, selector) => element.querySelector(selector),
+      has: (element, selector) => (element.querySelector(selector) ? 1 : 0),
 
       setValue: (element, value) => {
         element.value = value;
@@ -101,7 +105,7 @@ function catalogImports(view, pushURL) {
       setAttribute: (element, name, value) =>
         element.setAttribute(
           name,
-          name === 'src' ? new URL(value, import.meta.url).href : value,
+          name === 'src' ? new URL(value, siteRoot).href : value,
         ),
       setStyle: (element, name, value) =>
         element.style.setProperty(name, value),
@@ -122,17 +126,62 @@ function catalogImports(view, pushURL) {
       onEvent: (element, name, callback) =>
         element.addEventListener(name, () => callback()),
 
+      onClickTarget: (element, selector, callback) => {
+        element.addEventListener('click', (event) => {
+          const match = event.target.closest(selector);
+          if (match && element.contains(match)) callback(match);
+        });
+      },
+
+      onToggleTarget: (element, selector, callback) => {
+        element.addEventListener(
+          'toggle',
+          (event) => {
+            if (
+              event.target instanceof Element &&
+              event.target.matches(selector)
+            )
+              callback(event.target);
+          },
+          true,
+        );
+      },
+
       clear: (element) => element.replaceChildren(),
       append: (element, child) => element.append(child),
+      prepend: (element, child) => element.prepend(child),
+      remove: (element) => element.remove(),
 
       observe: (element, callback) => {
         visibilityCallbacks.set(element, callback);
         visibilityObserver.observe(element);
       },
+
+      unobserve: (element) => {
+        visibilityCallbacks.delete(element);
+        visibilityObserver.unobserve(element);
+      },
     },
 
     json: {
       parse: (text) => JSON.parse(text),
+      empty: (value) =>
+        value !== null &&
+        typeof value === 'object' &&
+        !Array.isArray(value) &&
+        Object.keys(value).length === 0
+          ? 1
+          : 0,
+      object: (value, key) =>
+        value !== null &&
+        typeof value === 'object' &&
+        !Array.isArray(value) &&
+        Object.hasOwn(value, key) &&
+        value[key] !== null &&
+        typeof value[key] === 'object' &&
+        !Array.isArray(value[key])
+          ? value[key]
+          : {},
       array: (value, key) =>
         value !== null &&
         typeof value === 'object' &&
@@ -141,6 +190,10 @@ function catalogImports(view, pushURL) {
         Array.isArray(value[key])
           ? value[key]
           : [],
+      arrayRef: (value, index) =>
+        Array.isArray(value) && index >= 0 && index < value.length
+          ? value[index]
+          : {},
       at: (value, index) =>
         Array.isArray(value) && index >= 0 && index < value.length
           ? String(value[index] ?? '')
@@ -199,7 +252,7 @@ function catalogImports(view, pushURL) {
       fetchJSON: (url, success, failure) => {
         const controller = new AbortController();
 
-        fetchJSON(url, controller.signal)
+        fetchJSON(url, controller.signal, siteRoot)
           .then(
             (data) => success(data),
             () => failure(),
@@ -213,18 +266,25 @@ function catalogImports(view, pushURL) {
   };
 }
 
-export async function startCatalogRuntime(view, pushURL) {
+export async function startCatalogRuntime(
+  view,
+  pushURL,
+  siteRoot = new URL('.', location.href),
+) {
+  const hootBase = new URL(view.body.dataset.hootBase || '.', siteRoot);
+
   await new Promise((resolve, reject) => {
     const runtime = document.createElement('script');
-    runtime.src = new URL('reflect.js', import.meta.url).href;
+    runtime.src = new URL('reflect.js', hootBase).href;
+    runtime.crossOrigin = 'anonymous';
     runtime.onload = resolve;
     runtime.onerror = reject;
 
     document.head.append(runtime);
   });
 
-  await Scheme.load_main(new URL('main.wasm', import.meta.url).href, {
-    reflect_wasm_dir: new URL('.', import.meta.url).href.replace(/\/$/, ''),
-    user_imports: catalogImports(view, pushURL),
+  await Scheme.load_main(new URL('main.wasm', hootBase).href, {
+    reflect_wasm_dir: hootBase.href.replace(/\/$/, ''),
+    user_imports: catalogImports(view, pushURL, siteRoot),
   });
 }

@@ -3,8 +3,8 @@
              (chinese-fonts-overlay pages util))
 
 (define usage
-  (string-append "Usage: build.scm ROOT BUILD CACHE CATALOG "
-                 "FONTS REVISION MANUAL [IMAGE-BASE-URL [PREVIEW-STATE]]"))
+  (string-append "Usage: build.scm ROOT BUILD CACHE CATALOG FONTS REVISION "
+                 "MANUAL [IMAGE-BASE-URL [PREVIEW-STATE [ASSETS-BASE-URL]]]"))
 
 (catch #t
        (lambda ()
@@ -26,6 +26,9 @@
                 ((url state)
                  (build-site root directory cache catalog fonts revision
                              manual url state))
+                ((url state assets-url)
+                 (build-site root directory cache catalog fonts revision
+                             manual url state assets-url))
                 (_ (error usage)))))
            (_ (error usage))))
        (lambda (key . args)
