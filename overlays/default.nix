@@ -187,7 +187,36 @@ let
       tangut-yinchuan-inverse
     ];
 
+  buttaiwanBpmfPackages = with buttaiwanPackages; [
+    bpmf-genryumin
+    bpmf-gensekigothic
+    bpmf-gensenrounded
+    bpmf-genwanmin
+    bpmf-genyogothic
+    bpmf-genyomin
+    bpmf-huninn
+    bpmf-iansui
+    bpmf-special
+    bpmf-zihikaistd
+    bpmf-zihisans
+    bpmf-zihiserif
+  ];
+
   buttaiwanPackages = mkVendorPackages "buttaiwan";
+
+  buttaiwanTaigiPackages = with buttaiwanPackages; [
+    taigi-genryumin
+    taigi-gensekigothic
+    taigi-gensenrounded
+    taigi-genwanmin
+    taigi-huninn
+    taigi-iansui
+    taigi-kaistd
+  ];
+
+  buttaiwanVfPackages = with buttaiwanPackages; [
+    lesson-one-vf
+  ];
 
   chillJinshuPackages = with chilltypePackages; [
     chill-jinshu-mincho-b1
@@ -608,9 +637,21 @@ in
       "babelstone-tangut-fonts"
       (drv: elem drv babelstoneTangutPackages);
 
+  buttaiwan-bpmf-fonts =
+    buttaiwanPackages.combine' "buttaiwan-bpmf-fonts"
+      (drv: elem drv buttaiwanBpmfPackages);
+
   buttaiwan-fonts = buttaiwanPackages.combine (
     _: true
   );
+
+  buttaiwan-taigi-fonts =
+    buttaiwanPackages.combine' "buttaiwan-taigi-fonts"
+      (drv: elem drv buttaiwanTaigiPackages);
+
+  buttaiwan-vf-fonts =
+    buttaiwanPackages.combine' "buttaiwan-vf-fonts"
+      (drv: elem drv buttaiwanVfPackages);
 
   chill-jinshu-fonts =
     chilltypePackages.combine' "chill-jinshu-fonts"

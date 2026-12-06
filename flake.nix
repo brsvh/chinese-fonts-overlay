@@ -94,7 +94,10 @@
                 babelstone-runic-fonts
                 babelstone-symbols-fonts
                 babelstone-tangut-fonts
+                buttaiwan-bpmf-fonts
                 buttaiwan-fonts
+                buttaiwan-taigi-fonts
+                buttaiwan-vf-fonts
                 chill-jinshu-fonts
                 chill-movable-type-fonts
                 chilltype-fonts
