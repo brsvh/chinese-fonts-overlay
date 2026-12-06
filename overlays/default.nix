@@ -262,6 +262,8 @@ let
 
   dingtalkPackages = mkVendorPackages "dingtalk";
 
+  fancytypePackages = mkVendorPackages "fancytype";
+
   fontdasuPackages = mkVendorPackages "fontdasu";
 
   foundertypePackages = mkVendorPackages "foundertype";
@@ -325,6 +327,8 @@ let
   ichitenfontPackages = mkVendorPackages "ichitenfont";
 
   itoPackages = mkVendorPackages "ito";
+
+  jasonhandwritingPackages = mkVendorPackages "jasonhandwriting";
 
   jikaseiPackages = mkVendorPackages "jikasei";
 
@@ -512,6 +516,15 @@ let
     retro-pixel-thick
   ];
 
+  takushunPackages = mkVendorPackages "takushun";
+
+  takushunVfPackages = with takushunPackages; [
+    wenyuan-rounded-sc-vf
+    wenyuan-sans-sc-flex-vf
+    wenyuan-sans-sc-vf
+    wenyuan-serif-sc-vf
+  ];
+
   takwolfPackages = mkVendorPackages "takwolf";
 
   tanukiPackages = mkVendorPackages "tanuki";
@@ -560,6 +573,7 @@ in
     ctexPackages
     cwtexPackages
     dingtalkPackages
+    fancytypePackages
     fontdasuPackages
     foundertypePackages
     hanwangPackages
@@ -567,6 +581,7 @@ in
     huozicoolPackages
     ichitenfontPackages
     itoPackages
+    jasonhandwritingPackages
     jikaseiPackages
     justfontPackages
     kopusPackages
@@ -577,6 +592,7 @@ in
     miiillerPackages
     naverPackages
     oppoPackages
+    takushunPackages
     takwolfPackages
     tanukiPackages
     taobaoPackages
@@ -684,6 +700,10 @@ in
     _: true
   );
 
+  fancytype-fonts = fancytypePackages.combine (
+    _: true
+  );
+
   fontdasu-fonts = fontdasuPackages.combine (
     _: true
   );
@@ -758,6 +778,10 @@ in
 
   ito-fonts = itoPackages.combine (_: true);
 
+  jasonhandwriting-fonts =
+    jasonhandwritingPackages.combine
+      (_: true);
+
   jikasei-fonts = jikaseiPackages.combine (_: true);
 
   justfont-fonts = justfontPackages.combine (
@@ -791,6 +815,14 @@ in
   retro-pixel-fonts =
     takwolfPackages.combine' "retro-pixel-fonts"
       (drv: elem drv retroPixelPackages);
+
+  takushun-fonts = takushunPackages.combine (
+    _: true
+  );
+
+  takushun-vf-fonts =
+    takushunPackages.combine' "takushun-vf-fonts"
+      (drv: elem drv takushunVfPackages);
 
   takwolf-fonts = takwolfPackages.combine (_: true);
 

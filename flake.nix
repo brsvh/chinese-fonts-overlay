@@ -107,6 +107,7 @@
                 ctex-fonts
                 cwtex-fonts
                 dingtalk-fonts
+                fancytype-fonts
                 fontdasu-fonts
                 foundertype-ctex-fonts
                 foundertype-fonts
@@ -122,6 +123,7 @@
                 huozicool-fonts
                 ichitenfont-fonts
                 ito-fonts
+                jasonhandwriting-fonts
                 jikasei-fonts
                 justfont-fonts
                 kinghwa-oldsong-fonts
@@ -133,6 +135,8 @@
                 naver-handwriting-fonts
                 oppo-fonts
                 retro-pixel-fonts
+                takushun-fonts
+                takushun-vf-fonts
                 takwolf-fonts
                 tanuki-fonts
                 taobao-fonts
