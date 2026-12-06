@@ -12,10 +12,10 @@ let
     ;
 
   pname = "lxgw-xihei-code";
-  version = "26.10.25";
+  version = "26.11.10";
 
   src = fetchurl {
-    hash = "sha256-HwCh+7A+fBGRxV2RCRJiQI5vlvsiQ/N5KPnHPi11ygA=";
+    hash = "sha256-/lT4bXbud+U+ZLEu3cRc5ypWqtY6bhvu3wqIb8tIuM4=";
     url = "https://github.com/lxgw/NeoXiHei-Code/releases/download/${version}/XiHeiCode-Regular.ttf";
   };
 
@@ -25,7 +25,7 @@ let
   };
 
   readmeSrc = fetchurl {
-    hash = "sha256-+Necd/Cyt/HCoz5C3v+JXIAyFd17PpL0uVUZlEX/fNE=";
+    hash = "sha256-I1gpnBZvNU4ntQWX9tR45Eu4zLXdApefE6lE+cDsfP0=";
     url = "https://raw.githubusercontent.com/lxgw/NeoXiHei-Code/${version}/README.md";
   };
 
