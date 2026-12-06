@@ -54,6 +54,7 @@ stdenvNoCC.mkDerivation {
 
     install -Dm444 -t $out/share/fonts/truetype/buttaiwan \
       Iansui-Regular.ttf
+    install -Dm444 -t $out/share/doc/buttaiwan-iansui OFL.txt
 
     runHook postInstall
   '';

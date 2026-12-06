@@ -62,6 +62,7 @@ stdenvNoCC.mkDerivation {
       GenKiMin2TC-SB.otf \
       GenKiMin2TC-B.otf \
       GenKiMin2TC-H.otf
+    install -Dm444 -t $out/share/doc/buttaiwan-genkimin2-tc SIL_Open_Font_License_1.1.txt
 
     runHook postInstall
   '';

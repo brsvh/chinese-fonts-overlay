@@ -59,6 +59,7 @@ stdenvNoCC.mkDerivation {
       GenWanMin2JP-R.otf \
       GenWanMin2JP-M.otf \
       GenWanMin2JP-SB.otf
+    install -Dm444 -t $out/share/doc/buttaiwan-genwanmin2-jp SIL_Open_Font_License_1.1.txt
 
     runHook postInstall
   '';

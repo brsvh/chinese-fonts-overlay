@@ -61,6 +61,7 @@ stdenvNoCC.mkDerivation {
       GenSenRounded2TC-M.otf \
       GenSenRounded2TC-B.otf \
       GenSenRounded2TC-H.otf
+    install -Dm444 -t $out/share/doc/buttaiwan-gensenrounded2-tc SIL_Open_Font_License_1.1.txt
 
     runHook postInstall
   '';

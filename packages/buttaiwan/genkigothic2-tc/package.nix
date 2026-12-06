@@ -61,6 +61,7 @@ stdenvNoCC.mkDerivation {
       GenKiGothic2TC-M.otf \
       GenKiGothic2TC-B.otf \
       GenKiGothic2TC-H.otf
+    install -Dm444 -t $out/share/doc/buttaiwan-genkigothic2-tc SIL_Open_Font_License_1.1.txt
 
     runHook postInstall
   '';

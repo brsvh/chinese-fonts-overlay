@@ -62,6 +62,7 @@ stdenvNoCC.mkDerivation {
       GenYoGothic2JP-M.otf \
       GenYoGothic2JP-B.otf \
       GenYoGothic2JP-H.otf
+    install -Dm444 -t $out/share/doc/buttaiwan-genyogothic2-jp SIL_Open_Font_License_1.1.txt
 
     runHook postInstall
   '';

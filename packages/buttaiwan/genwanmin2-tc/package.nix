@@ -59,6 +59,7 @@ stdenvNoCC.mkDerivation {
       GenWanMin2TC-R.otf \
       GenWanMin2TC-M.otf \
       GenWanMin2TC-SB.otf
+    install -Dm444 -t $out/share/doc/buttaiwan-genwanmin2-tc SIL_Open_Font_License_1.1.txt
 
     runHook postInstall
   '';

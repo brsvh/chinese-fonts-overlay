@@ -61,6 +61,7 @@ stdenvNoCC.mkDerivation {
       GenKiMin2PJP-SB.otf \
       GenKiMin2PJP-B.otf \
       GenKiMin2PJP-H.otf
+    install -Dm444 -t $out/share/doc/buttaiwan-genkimin2-pjp SIL_Open_Font_License_1.1.txt
 
     runHook postInstall
   '';

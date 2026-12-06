@@ -62,13 +62,14 @@ stdenvNoCC.mkDerivation {
       GenYoMin2TW-SB.otf \
       GenYoMin2TW-B.otf \
       GenYoMin2TW-H.otf
+    install -Dm444 -t $out/share/doc/buttaiwan-genyomin2-tw SIL_Open_Font_License_1.1.txt
 
     runHook postInstall
   '';
 
   passthru = {
     chinese-fonts-overlay-pages = {
-      displayName = "源樣明體";
+      displayName = "源樣明體月";
 
       languages = [
         "aa"

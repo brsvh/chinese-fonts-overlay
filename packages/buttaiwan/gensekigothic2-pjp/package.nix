@@ -59,6 +59,7 @@ stdenvNoCC.mkDerivation {
       GenSekiGothic2PJP-M.otf \
       GenSekiGothic2PJP-B.otf \
       GenSekiGothic2PJP-H.otf
+    install -Dm444 -t $out/share/doc/buttaiwan-gensekigothic2-pjp SIL_Open_Font_License_1.1.txt
 
     runHook postInstall
   '';

@@ -62,6 +62,7 @@ stdenvNoCC.mkDerivation {
       GenRyuMin2JP-SB.otf \
       GenRyuMin2JP-B.otf \
       GenRyuMin2JP-H.otf
+    install -Dm444 -t $out/share/doc/buttaiwan-genryumin2-jp SIL_Open_Font_License_1.1.txt
 
     runHook postInstall
   '';

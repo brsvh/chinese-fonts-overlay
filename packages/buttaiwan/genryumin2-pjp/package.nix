@@ -62,6 +62,7 @@ stdenvNoCC.mkDerivation {
       GenRyuMin2PJP-SB.otf \
       GenRyuMin2PJP-B.otf \
       GenRyuMin2PJP-H.otf
+    install -Dm444 -t $out/share/doc/buttaiwan-genryumin2-pjp SIL_Open_Font_License_1.1.txt
 
     runHook postInstall
   '';

@@ -61,6 +61,7 @@ stdenvNoCC.mkDerivation {
       GenSenRounded2PJP-M.otf \
       GenSenRounded2PJP-B.otf \
       GenSenRounded2PJP-H.otf
+    install -Dm444 -t $out/share/doc/buttaiwan-gensenrounded2-pjp SIL_Open_Font_License_1.1.txt
 
     runHook postInstall
   '';

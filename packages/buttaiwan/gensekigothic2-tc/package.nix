@@ -59,6 +59,7 @@ stdenvNoCC.mkDerivation {
       GenSekiGothic2TC-M.otf \
       GenSekiGothic2TC-B.otf \
       GenSekiGothic2TC-H.otf
+    install -Dm444 -t $out/share/doc/buttaiwan-gensekigothic2-tc SIL_Open_Font_License_1.1.txt
 
     runHook postInstall
   '';
