@@ -12,27 +12,16 @@ let
     ;
 
   pname = "lxgw-neo-zhisong";
-  version = "1.070";
-  screenVersion = "26.08.21";
+  version = "1.071";
 
   regularSrc = fetchurl {
-    hash = "sha256-xCAAtZyv/ozPzRyQqihB3K+oZs8kdpzBsQw3CMZx8gc=";
+    hash = "sha256-/VhW+eQ1E6se1uUKvQV7N7UPFfquH/KSwCgEnxaMtE8=";
     url = "https://github.com/lxgw/LxgwNeoZhiSong/releases/download/v${version}/LXGWNeoZhiSong.ttf";
   };
 
   plusSrc = fetchurl {
-    hash = "sha256-MBHawdaPffIsmuSpG+7TI91yZsCynanxxUAkJSK2jww=";
+    hash = "sha256-AEJqITko3aA9LdV869Ks2jABk9YN4oR3F5shO8KYf/o=";
     url = "https://github.com/lxgw/LxgwNeoZhiSong/releases/download/v${version}/LXGWNeoZhiSongPlus.ttf";
-  };
-
-  screenSrc = fetchurl {
-    hash = "sha256-TgcbY+4iHnIwnscgJZ8mQCQzaZHR7gvOQugNH7OFWhw=";
-    url = "https://github.com/lxgw/LxgwNeoXiZhi-Screen/releases/download/${screenVersion}/LXGWNeoZhiSongScreen.ttf";
-  };
-
-  screenFullSrc = fetchurl {
-    hash = "sha256-nQSAgEsXkDfotQ+rjk6OxROdYtIz/Sp3iQXHLk3J9Bc=";
-    url = "https://github.com/lxgw/LxgwNeoXiZhi-Screen/releases/download/${screenVersion}/LXGWNeoZhiSongScreenFull.ttf";
   };
 
   licenseSrc = fetchurl {
@@ -45,31 +34,15 @@ let
     url = "https://raw.githubusercontent.com/lxgw/LxgwNeoZhiSong/v${version}/README.md";
   };
 
-  screenLicenseSrc = fetchurl {
-    hash = "sha256-2vkThtb5pqeOTnNsDAA3XK4wIUrFwdqyR58KBfy2Pt0=";
-    url = "https://raw.githubusercontent.com/lxgw/LxgwNeoXiZhi-Screen/${screenVersion}/IPA_Font_License_Agreement_v1.0.txt";
-  };
-
-  screenNoticesSrc = fetchurl {
-    hash = "sha256-2OA/tsS+IdRXN3CB7m8f7q8wEFEs+pdzAlzijX7mgSE=";
-    url = "https://raw.githubusercontent.com/lxgw/LxgwNeoXiZhi-Screen/${screenVersion}/licenses_of_other_incorporated_fonts.txt";
-  };
-
-  screenReadmeSrc = fetchurl {
-    hash = "sha256-e/aAsHJc3FpUF00B9lUAzd7sY8A54XoB4W3y6j888KY=";
-    url = "https://raw.githubusercontent.com/lxgw/LxgwNeoXiZhi-Screen/${screenVersion}/README.md";
-  };
-
   meta = {
     description = "LXGW Neo ZhiSong Chinese serif fonts";
     homepage = "https://github.com/lxgw/LxgwNeoZhiSong";
     license = licenses.ipa;
 
     longDescription = ''
-      Provides LXGW Neo ZhiSong and Neo ZhiSong Plus together with the
-      Screen and Screen Full variants for screen reading. The Screen
-      variants retain their final 26.08.21 release, based on Neo ZhiSong
-      1.067.
+      Provides LXGW Neo ZhiSong and Neo ZhiSong Plus, Chinese serif
+      fonts derived from IPAmj Mincho with mainland Chinese glyph
+      conventions. Plus adds complete CJK Extension A coverage.
 
       The IPA Font License 1.0 permits commercial use. Redistribution
       must preserve the license and provide a way to replace the font
@@ -94,8 +67,6 @@ stdenvNoCC.mkDerivation {
   srcs = [
     regularSrc
     plusSrc
-    screenSrc
-    screenFullSrc
   ];
 
   installPhase = ''
@@ -105,13 +76,8 @@ stdenvNoCC.mkDerivation {
     docDir=$out/share/doc/${pname}
     install -Dm444 ${regularSrc} $fontDir/LXGWNeoZhiSong.ttf
     install -Dm444 ${plusSrc} $fontDir/LXGWNeoZhiSongPlus.ttf
-    install -Dm444 ${screenSrc} $fontDir/LXGWNeoZhiSongScreen.ttf
-    install -Dm444 ${screenFullSrc} $fontDir/LXGWNeoZhiSongScreenFull.ttf
     install -Dm444 ${licenseSrc} $docDir/LICENSE.md
     install -Dm444 ${readmeSrc} $docDir/README.md
-    install -Dm444 ${screenLicenseSrc} $docDir/Screen-IPA-License.txt
-    install -Dm444 ${screenNoticesSrc} $docDir/Screen-Incorporated-Licenses.txt
-    install -Dm444 ${screenReadmeSrc} $docDir/Screen-README.md
 
     runHook postInstall
   '';
@@ -122,7 +88,6 @@ stdenvNoCC.mkDerivation {
 
       languages = [
         "aa"
-        "ab"
         "af"
         "agr"
         "ak"
@@ -146,13 +111,11 @@ stdenvNoCC.mkDerivation {
         "ca"
         "ce"
         "ch"
-        "chm"
         "cmn"
         "co"
         "crh"
         "cs"
         "csb"
-        "cu"
         "cv"
         "cy"
         "da"
@@ -203,7 +166,6 @@ stdenvNoCC.mkDerivation {
         "kj"
         "kk"
         "kl"
-        "ko"
         "kr"
         "ku-am"
         "ku-tr"
@@ -264,7 +226,6 @@ stdenvNoCC.mkDerivation {
         "ro"
         "ru"
         "rw"
-        "sah"
         "sc"
         "sco"
         "se"
@@ -272,7 +233,6 @@ stdenvNoCC.mkDerivation {
         "sg"
         "sgs"
         "sh"
-        "shs"
         "sk"
         "sl"
         "sm"
@@ -303,7 +263,6 @@ stdenvNoCC.mkDerivation {
         "unm"
         "uz"
         "ve"
-        "vi"
         "vo"
         "vot"
         "wa"
