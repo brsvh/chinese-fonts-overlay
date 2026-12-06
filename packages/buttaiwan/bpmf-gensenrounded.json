@@ -1,0 +1,841 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "agr",
+      "family": "Bpmf GenSen Rounded",
+      "name": "Bpmf GenSen Rounded EL",
+      "samples": {
+        "agr": [
+          "e0c24e1113f85e01fbe7eb26b77ce4db827b3b00cce2ca7ef8c817a0d7bf5cf9",
+          1182,
+          100
+        ],
+        "bem": [
+          "026cca81ef6dee326f04ccf771d45be1d18b19d239302030441a0eab35989649",
+          1204,
+          99
+        ],
+        "fj": [
+          "026cca81ef6dee326f04ccf771d45be1d18b19d239302030441a0eab35989649",
+          1204,
+          99
+        ],
+        "ho": [
+          "026cca81ef6dee326f04ccf771d45be1d18b19d239302030441a0eab35989649",
+          1204,
+          99
+        ],
+        "ht": [
+          "6ab33a61c822820ec0e701c61db5597b98364bf48043ec1afe738de17b5e7d98",
+          1232,
+          106
+        ],
+        "ia": [
+          "026cca81ef6dee326f04ccf771d45be1d18b19d239302030441a0eab35989649",
+          1204,
+          99
+        ],
+        "id": [
+          "4463fd5c09ccd41f2dda402e8bda81673ecd5f4001c283e65547dcc9a042572f",
+          1181,
+          100
+        ],
+        "io": [
+          "026cca81ef6dee326f04ccf771d45be1d18b19d239302030441a0eab35989649",
+          1204,
+          99
+        ],
+        "kj": [
+          "026cca81ef6dee326f04ccf771d45be1d18b19d239302030441a0eab35989649",
+          1204,
+          99
+        ],
+        "kwm": [
+          "026cca81ef6dee326f04ccf771d45be1d18b19d239302030441a0eab35989649",
+          1204,
+          99
+        ],
+        "ms": [
+          "b2ab6bbe5548547675273c59d6ef31d893d7699f6c94d0737e4527f6e0204cf3",
+          1232,
+          82
+        ],
+        "ng": [
+          "026cca81ef6dee326f04ccf771d45be1d18b19d239302030441a0eab35989649",
+          1204,
+          99
+        ],
+        "nr": [
+          "026cca81ef6dee326f04ccf771d45be1d18b19d239302030441a0eab35989649",
+          1204,
+          99
+        ],
+        "om": [
+          "026cca81ef6dee326f04ccf771d45be1d18b19d239302030441a0eab35989649",
+          1204,
+          99
+        ],
+        "rn": [
+          "026cca81ef6dee326f04ccf771d45be1d18b19d239302030441a0eab35989649",
+          1204,
+          99
+        ],
+        "rw": [
+          "026cca81ef6dee326f04ccf771d45be1d18b19d239302030441a0eab35989649",
+          1204,
+          99
+        ],
+        "sc": [
+          "0d3066f876dc70137b7d3d955c1c2630c44b8a14643a944950041ba60a2bf960",
+          482,
+          92
+        ],
+        "sn": [
+          "026cca81ef6dee326f04ccf771d45be1d18b19d239302030441a0eab35989649",
+          1204,
+          99
+        ],
+        "ss": [
+          "026cca81ef6dee326f04ccf771d45be1d18b19d239302030441a0eab35989649",
+          1204,
+          99
+        ],
+        "st": [
+          "026cca81ef6dee326f04ccf771d45be1d18b19d239302030441a0eab35989649",
+          1204,
+          99
+        ],
+        "sw": [
+          "026cca81ef6dee326f04ccf771d45be1d18b19d239302030441a0eab35989649",
+          1204,
+          99
+        ],
+        "ts": [
+          "026cca81ef6dee326f04ccf771d45be1d18b19d239302030441a0eab35989649",
+          1204,
+          99
+        ],
+        "uz": [
+          "026cca81ef6dee326f04ccf771d45be1d18b19d239302030441a0eab35989649",
+          1204,
+          99
+        ],
+        "xh": [
+          "026cca81ef6dee326f04ccf771d45be1d18b19d239302030441a0eab35989649",
+          1204,
+          99
+        ],
+        "za": [
+          "026cca81ef6dee326f04ccf771d45be1d18b19d239302030441a0eab35989649",
+          1204,
+          99
+        ],
+        "zu": [
+          "026cca81ef6dee326f04ccf771d45be1d18b19d239302030441a0eab35989649",
+          1204,
+          99
+        ]
+      },
+      "style": "normal",
+      "weight": 250
+    },
+    {
+      "defaultLanguage": "agr",
+      "family": "Bpmf GenSen Rounded",
+      "name": "Bpmf GenSen Rounded L",
+      "samples": {
+        "agr": [
+          "9eef00fff9adb340d9d8fec4d2c4d01d83e68bec6069ea26f8182e89d9bdfe84",
+          1204,
+          101
+        ],
+        "bem": [
+          "595c55871fce5ed6c890d0b9f6f582b873e0844d2fbbcb15a2eac2dac940757b",
+          1224,
+          99
+        ],
+        "fj": [
+          "595c55871fce5ed6c890d0b9f6f582b873e0844d2fbbcb15a2eac2dac940757b",
+          1224,
+          99
+        ],
+        "ho": [
+          "595c55871fce5ed6c890d0b9f6f582b873e0844d2fbbcb15a2eac2dac940757b",
+          1224,
+          99
+        ],
+        "ht": [
+          "104e9d38cccf0788fe5b721594f025c101d2cc640c74ce0e3b916f7b7757dac4",
+          1232,
+          105
+        ],
+        "ia": [
+          "595c55871fce5ed6c890d0b9f6f582b873e0844d2fbbcb15a2eac2dac940757b",
+          1224,
+          99
+        ],
+        "id": [
+          "22869df1fc42a4a928cc54e0241022a9b36a1ad232384a517ee3c0b665deec52",
+          1198,
+          101
+        ],
+        "io": [
+          "595c55871fce5ed6c890d0b9f6f582b873e0844d2fbbcb15a2eac2dac940757b",
+          1224,
+          99
+        ],
+        "kj": [
+          "595c55871fce5ed6c890d0b9f6f582b873e0844d2fbbcb15a2eac2dac940757b",
+          1224,
+          99
+        ],
+        "kwm": [
+          "595c55871fce5ed6c890d0b9f6f582b873e0844d2fbbcb15a2eac2dac940757b",
+          1224,
+          99
+        ],
+        "ms": [
+          "7457349ace319a45cb34d7408c3bef202f6fc228aed1a46843630754f1c6d590",
+          1232,
+          80
+        ],
+        "ng": [
+          "595c55871fce5ed6c890d0b9f6f582b873e0844d2fbbcb15a2eac2dac940757b",
+          1224,
+          99
+        ],
+        "nr": [
+          "595c55871fce5ed6c890d0b9f6f582b873e0844d2fbbcb15a2eac2dac940757b",
+          1224,
+          99
+        ],
+        "om": [
+          "595c55871fce5ed6c890d0b9f6f582b873e0844d2fbbcb15a2eac2dac940757b",
+          1224,
+          99
+        ],
+        "rn": [
+          "595c55871fce5ed6c890d0b9f6f582b873e0844d2fbbcb15a2eac2dac940757b",
+          1224,
+          99
+        ],
+        "rw": [
+          "595c55871fce5ed6c890d0b9f6f582b873e0844d2fbbcb15a2eac2dac940757b",
+          1224,
+          99
+        ],
+        "sc": [
+          "bf8ae4321a2987e410514f7a0b80db999c1bc7c4a6723d9b5421be72ea0e3090",
+          489,
+          92
+        ],
+        "sn": [
+          "595c55871fce5ed6c890d0b9f6f582b873e0844d2fbbcb15a2eac2dac940757b",
+          1224,
+          99
+        ],
+        "ss": [
+          "595c55871fce5ed6c890d0b9f6f582b873e0844d2fbbcb15a2eac2dac940757b",
+          1224,
+          99
+        ],
+        "st": [
+          "595c55871fce5ed6c890d0b9f6f582b873e0844d2fbbcb15a2eac2dac940757b",
+          1224,
+          99
+        ],
+        "sw": [
+          "595c55871fce5ed6c890d0b9f6f582b873e0844d2fbbcb15a2eac2dac940757b",
+          1224,
+          99
+        ],
+        "ts": [
+          "595c55871fce5ed6c890d0b9f6f582b873e0844d2fbbcb15a2eac2dac940757b",
+          1224,
+          99
+        ],
+        "uz": [
+          "595c55871fce5ed6c890d0b9f6f582b873e0844d2fbbcb15a2eac2dac940757b",
+          1224,
+          99
+        ],
+        "xh": [
+          "595c55871fce5ed6c890d0b9f6f582b873e0844d2fbbcb15a2eac2dac940757b",
+          1224,
+          99
+        ],
+        "za": [
+          "595c55871fce5ed6c890d0b9f6f582b873e0844d2fbbcb15a2eac2dac940757b",
+          1224,
+          99
+        ],
+        "zu": [
+          "595c55871fce5ed6c890d0b9f6f582b873e0844d2fbbcb15a2eac2dac940757b",
+          1224,
+          99
+        ]
+      },
+      "style": "normal",
+      "weight": 300
+    },
+    {
+      "defaultLanguage": "agr",
+      "family": "Bpmf GenSen Rounded",
+      "name": "Bpmf GenSen Rounded R",
+      "samples": {
+        "agr": [
+          "4357412e3ea3e81044f606dee9af63acefb5ab1b91098c0207b3f1ab30a8feb7",
+          1232,
+          103
+        ],
+        "bem": [
+          "d7674b5f70f60ce1bd87e223d3ee95fda11e1594b6f0564760bca147e78b6552",
+          1232,
+          97
+        ],
+        "fj": [
+          "d7674b5f70f60ce1bd87e223d3ee95fda11e1594b6f0564760bca147e78b6552",
+          1232,
+          97
+        ],
+        "ho": [
+          "d7674b5f70f60ce1bd87e223d3ee95fda11e1594b6f0564760bca147e78b6552",
+          1232,
+          97
+        ],
+        "ht": [
+          "418edf6b0ab31ce4669210a0658358c58e0ef6e6d39cb056b2696e0ab5a8609f",
+          1232,
+          105
+        ],
+        "ia": [
+          "d7674b5f70f60ce1bd87e223d3ee95fda11e1594b6f0564760bca147e78b6552",
+          1232,
+          97
+        ],
+        "id": [
+          "6e5cfceb2f50304a6ac029fa4af3f7a37e8e60d8cb7cb2cfdd196dc4932f205f",
+          1229,
+          103
+        ],
+        "io": [
+          "d7674b5f70f60ce1bd87e223d3ee95fda11e1594b6f0564760bca147e78b6552",
+          1232,
+          97
+        ],
+        "kj": [
+          "d7674b5f70f60ce1bd87e223d3ee95fda11e1594b6f0564760bca147e78b6552",
+          1232,
+          97
+        ],
+        "kwm": [
+          "d7674b5f70f60ce1bd87e223d3ee95fda11e1594b6f0564760bca147e78b6552",
+          1232,
+          97
+        ],
+        "ms": [
+          "3ee002f4393ecb64b115598d913e6fd25e7a50f8e2d2166335e804cb32748279",
+          1232,
+          80
+        ],
+        "ng": [
+          "d7674b5f70f60ce1bd87e223d3ee95fda11e1594b6f0564760bca147e78b6552",
+          1232,
+          97
+        ],
+        "nr": [
+          "d7674b5f70f60ce1bd87e223d3ee95fda11e1594b6f0564760bca147e78b6552",
+          1232,
+          97
+        ],
+        "om": [
+          "d7674b5f70f60ce1bd87e223d3ee95fda11e1594b6f0564760bca147e78b6552",
+          1232,
+          97
+        ],
+        "rn": [
+          "d7674b5f70f60ce1bd87e223d3ee95fda11e1594b6f0564760bca147e78b6552",
+          1232,
+          97
+        ],
+        "rw": [
+          "d7674b5f70f60ce1bd87e223d3ee95fda11e1594b6f0564760bca147e78b6552",
+          1232,
+          97
+        ],
+        "sc": [
+          "276a6b0aebe418b2fb26d4a03e633021d82c1aa44a91758e3f832b982c166d4c",
+          499,
+          94
+        ],
+        "sn": [
+          "d7674b5f70f60ce1bd87e223d3ee95fda11e1594b6f0564760bca147e78b6552",
+          1232,
+          97
+        ],
+        "ss": [
+          "d7674b5f70f60ce1bd87e223d3ee95fda11e1594b6f0564760bca147e78b6552",
+          1232,
+          97
+        ],
+        "st": [
+          "d7674b5f70f60ce1bd87e223d3ee95fda11e1594b6f0564760bca147e78b6552",
+          1232,
+          97
+        ],
+        "sw": [
+          "d7674b5f70f60ce1bd87e223d3ee95fda11e1594b6f0564760bca147e78b6552",
+          1232,
+          97
+        ],
+        "ts": [
+          "d7674b5f70f60ce1bd87e223d3ee95fda11e1594b6f0564760bca147e78b6552",
+          1232,
+          97
+        ],
+        "uz": [
+          "d7674b5f70f60ce1bd87e223d3ee95fda11e1594b6f0564760bca147e78b6552",
+          1232,
+          97
+        ],
+        "xh": [
+          "d7674b5f70f60ce1bd87e223d3ee95fda11e1594b6f0564760bca147e78b6552",
+          1232,
+          97
+        ],
+        "za": [
+          "d7674b5f70f60ce1bd87e223d3ee95fda11e1594b6f0564760bca147e78b6552",
+          1232,
+          97
+        ],
+        "zu": [
+          "d7674b5f70f60ce1bd87e223d3ee95fda11e1594b6f0564760bca147e78b6552",
+          1232,
+          97
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "agr",
+      "family": "Bpmf GenSen Rounded",
+      "name": "Bpmf GenSen Rounded M",
+      "samples": {
+        "agr": [
+          "c37e9258c9651817bd5712e9b72ab434d35f4952bbfc0dadecea420035c0d9ea",
+          1232,
+          102
+        ],
+        "bem": [
+          "e9f4c8203dde2bef5068618f43800b228a3a993c563ede734f2e349359ec610b",
+          1232,
+          94
+        ],
+        "fj": [
+          "e9f4c8203dde2bef5068618f43800b228a3a993c563ede734f2e349359ec610b",
+          1232,
+          94
+        ],
+        "ho": [
+          "e9f4c8203dde2bef5068618f43800b228a3a993c563ede734f2e349359ec610b",
+          1232,
+          94
+        ],
+        "ht": [
+          "b248a6fa4d50313c45313f46cb51ebd2825cd2cf16fe77bb268ecc9a21be0a9c",
+          1232,
+          104
+        ],
+        "ia": [
+          "e9f4c8203dde2bef5068618f43800b228a3a993c563ede734f2e349359ec610b",
+          1232,
+          94
+        ],
+        "id": [
+          "3755426bfe9a14c526eec36872dd7d0f6118624feb09ddbd0f238d6452a69423",
+          1232,
+          103
+        ],
+        "io": [
+          "e9f4c8203dde2bef5068618f43800b228a3a993c563ede734f2e349359ec610b",
+          1232,
+          94
+        ],
+        "kj": [
+          "e9f4c8203dde2bef5068618f43800b228a3a993c563ede734f2e349359ec610b",
+          1232,
+          94
+        ],
+        "kwm": [
+          "e9f4c8203dde2bef5068618f43800b228a3a993c563ede734f2e349359ec610b",
+          1232,
+          94
+        ],
+        "ms": [
+          "254f0837b1d851c7f32c8167e65305daed6a410f1ce00b884ef5c686a2624db6",
+          1232,
+          77
+        ],
+        "ng": [
+          "e9f4c8203dde2bef5068618f43800b228a3a993c563ede734f2e349359ec610b",
+          1232,
+          94
+        ],
+        "nr": [
+          "e9f4c8203dde2bef5068618f43800b228a3a993c563ede734f2e349359ec610b",
+          1232,
+          94
+        ],
+        "om": [
+          "e9f4c8203dde2bef5068618f43800b228a3a993c563ede734f2e349359ec610b",
+          1232,
+          94
+        ],
+        "rn": [
+          "e9f4c8203dde2bef5068618f43800b228a3a993c563ede734f2e349359ec610b",
+          1232,
+          94
+        ],
+        "rw": [
+          "e9f4c8203dde2bef5068618f43800b228a3a993c563ede734f2e349359ec610b",
+          1232,
+          94
+        ],
+        "sc": [
+          "f26e791b5a2a2d1e29048835a902412429bc10f75e7a088cd3426082ce1df608",
+          508,
+          95
+        ],
+        "sn": [
+          "e9f4c8203dde2bef5068618f43800b228a3a993c563ede734f2e349359ec610b",
+          1232,
+          94
+        ],
+        "ss": [
+          "e9f4c8203dde2bef5068618f43800b228a3a993c563ede734f2e349359ec610b",
+          1232,
+          94
+        ],
+        "st": [
+          "e9f4c8203dde2bef5068618f43800b228a3a993c563ede734f2e349359ec610b",
+          1232,
+          94
+        ],
+        "sw": [
+          "e9f4c8203dde2bef5068618f43800b228a3a993c563ede734f2e349359ec610b",
+          1232,
+          94
+        ],
+        "ts": [
+          "e9f4c8203dde2bef5068618f43800b228a3a993c563ede734f2e349359ec610b",
+          1232,
+          94
+        ],
+        "uz": [
+          "e9f4c8203dde2bef5068618f43800b228a3a993c563ede734f2e349359ec610b",
+          1232,
+          94
+        ],
+        "xh": [
+          "e9f4c8203dde2bef5068618f43800b228a3a993c563ede734f2e349359ec610b",
+          1232,
+          94
+        ],
+        "za": [
+          "e9f4c8203dde2bef5068618f43800b228a3a993c563ede734f2e349359ec610b",
+          1232,
+          94
+        ],
+        "zu": [
+          "e9f4c8203dde2bef5068618f43800b228a3a993c563ede734f2e349359ec610b",
+          1232,
+          94
+        ]
+      },
+      "style": "normal",
+      "weight": 500
+    },
+    {
+      "defaultLanguage": "agr",
+      "family": "Bpmf GenSen Rounded",
+      "name": "Bpmf GenSen Rounded B",
+      "samples": {
+        "agr": [
+          "2f81f2b70d598dfda2267d5ef84027bb1dea006b341ef3e3ee3af53dd81a4b8b",
+          1232,
+          103
+        ],
+        "bem": [
+          "e3e3a1ca25db8675285f417f7bffebceb97c8ae9c6148d4dfe6dc65f4adf4f14",
+          1232,
+          94
+        ],
+        "fj": [
+          "e3e3a1ca25db8675285f417f7bffebceb97c8ae9c6148d4dfe6dc65f4adf4f14",
+          1232,
+          94
+        ],
+        "ho": [
+          "e3e3a1ca25db8675285f417f7bffebceb97c8ae9c6148d4dfe6dc65f4adf4f14",
+          1232,
+          94
+        ],
+        "ht": [
+          "1642ecfea40d9d2dbb9b20eb6cf5da41e26a67ac9ebcc1b3370ac3167a57253c",
+          1232,
+          104
+        ],
+        "ia": [
+          "e3e3a1ca25db8675285f417f7bffebceb97c8ae9c6148d4dfe6dc65f4adf4f14",
+          1232,
+          94
+        ],
+        "id": [
+          "8376a592c9db09e38ff321a9dcebfe3b697c6c3eca104c04ec285a1fca5a29d1",
+          1232,
+          104
+        ],
+        "io": [
+          "e3e3a1ca25db8675285f417f7bffebceb97c8ae9c6148d4dfe6dc65f4adf4f14",
+          1232,
+          94
+        ],
+        "kj": [
+          "e3e3a1ca25db8675285f417f7bffebceb97c8ae9c6148d4dfe6dc65f4adf4f14",
+          1232,
+          94
+        ],
+        "kwm": [
+          "e3e3a1ca25db8675285f417f7bffebceb97c8ae9c6148d4dfe6dc65f4adf4f14",
+          1232,
+          94
+        ],
+        "ms": [
+          "037e09c262d37799e35dca30ceb22777d51e067622ebbd8e0361908bde64dff2",
+          1232,
+          77
+        ],
+        "ng": [
+          "e3e3a1ca25db8675285f417f7bffebceb97c8ae9c6148d4dfe6dc65f4adf4f14",
+          1232,
+          94
+        ],
+        "nr": [
+          "e3e3a1ca25db8675285f417f7bffebceb97c8ae9c6148d4dfe6dc65f4adf4f14",
+          1232,
+          94
+        ],
+        "om": [
+          "e3e3a1ca25db8675285f417f7bffebceb97c8ae9c6148d4dfe6dc65f4adf4f14",
+          1232,
+          94
+        ],
+        "rn": [
+          "e3e3a1ca25db8675285f417f7bffebceb97c8ae9c6148d4dfe6dc65f4adf4f14",
+          1232,
+          94
+        ],
+        "rw": [
+          "e3e3a1ca25db8675285f417f7bffebceb97c8ae9c6148d4dfe6dc65f4adf4f14",
+          1232,
+          94
+        ],
+        "sc": [
+          "214f1cf9c96149546ee6685867294f081fc79a3ccc7bc87ecf99676743ea0eb7",
+          520,
+          97
+        ],
+        "sn": [
+          "e3e3a1ca25db8675285f417f7bffebceb97c8ae9c6148d4dfe6dc65f4adf4f14",
+          1232,
+          94
+        ],
+        "ss": [
+          "e3e3a1ca25db8675285f417f7bffebceb97c8ae9c6148d4dfe6dc65f4adf4f14",
+          1232,
+          94
+        ],
+        "st": [
+          "e3e3a1ca25db8675285f417f7bffebceb97c8ae9c6148d4dfe6dc65f4adf4f14",
+          1232,
+          94
+        ],
+        "sw": [
+          "e3e3a1ca25db8675285f417f7bffebceb97c8ae9c6148d4dfe6dc65f4adf4f14",
+          1232,
+          94
+        ],
+        "ts": [
+          "e3e3a1ca25db8675285f417f7bffebceb97c8ae9c6148d4dfe6dc65f4adf4f14",
+          1232,
+          94
+        ],
+        "uz": [
+          "e3e3a1ca25db8675285f417f7bffebceb97c8ae9c6148d4dfe6dc65f4adf4f14",
+          1232,
+          94
+        ],
+        "xh": [
+          "e3e3a1ca25db8675285f417f7bffebceb97c8ae9c6148d4dfe6dc65f4adf4f14",
+          1232,
+          94
+        ],
+        "za": [
+          "e3e3a1ca25db8675285f417f7bffebceb97c8ae9c6148d4dfe6dc65f4adf4f14",
+          1232,
+          94
+        ],
+        "zu": [
+          "e3e3a1ca25db8675285f417f7bffebceb97c8ae9c6148d4dfe6dc65f4adf4f14",
+          1232,
+          94
+        ]
+      },
+      "style": "normal",
+      "weight": 700
+    },
+    {
+      "defaultLanguage": "agr",
+      "family": "Bpmf GenSen Rounded",
+      "name": "Bpmf GenSen Rounded H",
+      "samples": {
+        "agr": [
+          "2100781c6cf4f5e2998e8205f4c7545dcf985465dfa39e709de01c4d06201afb",
+          1232,
+          103
+        ],
+        "bem": [
+          "22ad325780d1141ffaa43bbb0122d66e9f79ebd8634b3419dee9bb29903801fe",
+          1232,
+          94
+        ],
+        "fj": [
+          "22ad325780d1141ffaa43bbb0122d66e9f79ebd8634b3419dee9bb29903801fe",
+          1232,
+          94
+        ],
+        "ho": [
+          "22ad325780d1141ffaa43bbb0122d66e9f79ebd8634b3419dee9bb29903801fe",
+          1232,
+          94
+        ],
+        "ht": [
+          "f1d4707a3eea1fdbbd29182251fa50f5ae25cddcb8e74b7c027b30d25490f9d1",
+          1232,
+          104
+        ],
+        "ia": [
+          "22ad325780d1141ffaa43bbb0122d66e9f79ebd8634b3419dee9bb29903801fe",
+          1232,
+          94
+        ],
+        "id": [
+          "b4f611a431a1e184df9c99106fef34186e761a9491419b3227c989e3c7f7e6d2",
+          1232,
+          104
+        ],
+        "io": [
+          "22ad325780d1141ffaa43bbb0122d66e9f79ebd8634b3419dee9bb29903801fe",
+          1232,
+          94
+        ],
+        "kj": [
+          "22ad325780d1141ffaa43bbb0122d66e9f79ebd8634b3419dee9bb29903801fe",
+          1232,
+          94
+        ],
+        "kwm": [
+          "22ad325780d1141ffaa43bbb0122d66e9f79ebd8634b3419dee9bb29903801fe",
+          1232,
+          94
+        ],
+        "ms": [
+          "4b5ad31f7178e7c879c7bf0ad27a6c7e8b171e9ae12ee6b0f47757c5a6f06031",
+          1232,
+          77
+        ],
+        "ng": [
+          "22ad325780d1141ffaa43bbb0122d66e9f79ebd8634b3419dee9bb29903801fe",
+          1232,
+          94
+        ],
+        "nr": [
+          "22ad325780d1141ffaa43bbb0122d66e9f79ebd8634b3419dee9bb29903801fe",
+          1232,
+          94
+        ],
+        "om": [
+          "22ad325780d1141ffaa43bbb0122d66e9f79ebd8634b3419dee9bb29903801fe",
+          1232,
+          94
+        ],
+        "rn": [
+          "22ad325780d1141ffaa43bbb0122d66e9f79ebd8634b3419dee9bb29903801fe",
+          1232,
+          94
+        ],
+        "rw": [
+          "22ad325780d1141ffaa43bbb0122d66e9f79ebd8634b3419dee9bb29903801fe",
+          1232,
+          94
+        ],
+        "sc": [
+          "601283b84ae2e764488107d25f3e1ec7703cdeeadea5c3bbb1fc79ae04f43bec",
+          529,
+          99
+        ],
+        "sn": [
+          "22ad325780d1141ffaa43bbb0122d66e9f79ebd8634b3419dee9bb29903801fe",
+          1232,
+          94
+        ],
+        "ss": [
+          "22ad325780d1141ffaa43bbb0122d66e9f79ebd8634b3419dee9bb29903801fe",
+          1232,
+          94
+        ],
+        "st": [
+          "22ad325780d1141ffaa43bbb0122d66e9f79ebd8634b3419dee9bb29903801fe",
+          1232,
+          94
+        ],
+        "sw": [
+          "22ad325780d1141ffaa43bbb0122d66e9f79ebd8634b3419dee9bb29903801fe",
+          1232,
+          94
+        ],
+        "ts": [
+          "22ad325780d1141ffaa43bbb0122d66e9f79ebd8634b3419dee9bb29903801fe",
+          1232,
+          94
+        ],
+        "uz": [
+          "22ad325780d1141ffaa43bbb0122d66e9f79ebd8634b3419dee9bb29903801fe",
+          1232,
+          94
+        ],
+        "xh": [
+          "22ad325780d1141ffaa43bbb0122d66e9f79ebd8634b3419dee9bb29903801fe",
+          1232,
+          94
+        ],
+        "za": [
+          "22ad325780d1141ffaa43bbb0122d66e9f79ebd8634b3419dee9bb29903801fe",
+          1232,
+          94
+        ],
+        "zu": [
+          "22ad325780d1141ffaa43bbb0122d66e9f79ebd8634b3419dee9bb29903801fe",
+          1232,
+          94
+        ]
+      },
+      "style": "normal",
+      "weight": 900
+    }
+  ],
+  "package": "buttaiwan.bpmf-gensenrounded",
+  "previewKey": "e0bbaa88ee9b999cd467a28b5cbe6a7a0b9093f031728cbad3fbf26ed5556a93",
+  "schema": 1
+}
