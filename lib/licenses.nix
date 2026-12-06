@@ -90,6 +90,14 @@
     url = "https://github.com/Warren2060/ChillShouZhuo/blob/763e4380fce1443ae5e5bc3ccfd124863c2dc39f/README.md";
   };
 
+  fcfl-1-0 = {
+    free = false;
+    fullName = "Free For Commercial Use Font License 1.0";
+    redistributable = true;
+    shortName = "fcfl-1-0";
+    url = "https://github.com/free-commercial-font-license-chinese/fcfl";
+  };
+
   fontdasu-naisho-moji-license = {
     free = false;
     fullName = "FONTDASU ナイショ文字 利用条件";
