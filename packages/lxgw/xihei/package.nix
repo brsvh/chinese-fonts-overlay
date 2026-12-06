@@ -12,15 +12,15 @@ let
     ;
 
   pname = "lxgw-xihei";
-  version = "1.002";
+  version = "1.003";
 
   classicSrc = fetchurl {
-    hash = "sha256-fEN7vQXqsAWXgCkKceDvcEzSRoQzsoxypcevovIwpQg=";
+    hash = "sha256-PA6EAdrJCFUdJyquHuMIkXWdrGQtDSqFSqMF3tN0v+E=";
     url = "https://github.com/lxgw/LxgwXiHei/releases/download/v${version}/LXGWXiHeiCL.ttf";
   };
 
   modernSrc = fetchurl {
-    hash = "sha256-G8Vue54YRp78Qp3KpjpkogUFo4vHhBjgw50JSqhiRRQ=";
+    hash = "sha256-GC8/FmkSaDNLZohTnhkI888XGuDd3Yh5CDNXBZp1Hxg=";
     url = "https://github.com/lxgw/LxgwXiHei/releases/download/v${version}/LXGWXiHeiMN.ttf";
   };
 
@@ -30,7 +30,7 @@ let
   };
 
   readmeSrc = fetchurl {
-    hash = "sha256-Hleovl/DA8PQhycuhpayxc/sBwCtn06X/nQKq24dcNU=";
+    hash = "sha256-ktoNd8VjatVvPF66DBmYjwvU0VygegFuwfY2Tz5PXHE=";
     url = "https://raw.githubusercontent.com/lxgw/LxgwXiHei/v${version}/README.md";
   };
 
