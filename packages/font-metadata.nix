@@ -62,6 +62,7 @@ let
     ctex = "CTeX-org（中国 TeX 社区）";
     cwtex = "cwTeX Q";
     dingtalk = "DingTalk（钉钉）";
+    fancytype = "Fancytype（字言字型 / Luke Liu）";
     fontdasu = "FONTDASU（只野凡字）";
     foundertype = "FounderType（方正字库）";
     hanwang = "H.T.Wang Free Fonts（王漢宗自由字型）";
@@ -69,6 +70,7 @@ let
     huozicool = "Huozicool（特里活字库）";
     ichitenfont = "I.字坊／刻石錄";
     ito = "糸 FONT";
+    jasonhandwriting = "游清松（清松手寫體）";
     jikasei = "自家製フォント工房";
     justfont = "justfont";
     kopus = "KOPUS（韩国出版人会议）";
@@ -78,6 +80,7 @@ let
     miiiller = "Miiiller（香萃字库）";
     naver = "NAVER";
     oppo = "OPPO";
+    takushun = "takushun（文津／文渊字体）";
     takwolf = "TakWolf（像素字体工房）";
     tanuki = "たぬきフォント";
     taobao = "Taobao（淘宝）";
