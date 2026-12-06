@@ -12,15 +12,15 @@ let
     ;
 
   pname = "lxgw-zhisong";
-  version = "1.002";
+  version = "1.003";
 
   classicSrc = fetchurl {
-    hash = "sha256-YiOPJTq21Ys4CCpcdbYJQJ0FwU9XNyB8lO0uTMAjgSs=";
+    hash = "sha256-lOBzRMLKHN1EqKeP2TonBETzLdfr/GN6hyYfM1Xd0og=";
     url = "https://github.com/lxgw/LxgwZhiSong/releases/download/v${version}/LXGWZhiSongCL.ttf";
   };
 
   modernSrc = fetchurl {
-    hash = "sha256-lNnlobL3tD343WLfdy406YTGz8npR6IW44G0dyus0oM=";
+    hash = "sha256-Vz51Og+5oPjRlXhHLj9kxMGDSg8i7VMaRPBmwGTLGeg=";
     url = "https://github.com/lxgw/LxgwZhiSong/releases/download/v${version}/LXGWZhiSongMN.ttf";
   };
 
