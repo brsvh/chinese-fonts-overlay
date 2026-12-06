@@ -194,6 +194,14 @@
     url = "https://www.kopus.org/wp-content/uploads/2021/04/%EC%84%9C%EC%B2%B4_%EB%9D%BC%EC%9D%B4%EC%84%A0%EC%8A%A4.pdf";
   };
 
+  lxgw-fasmart-gothic-license = {
+    free = false;
+    fullName = "霞鹜尚智黑许可（IPA Font License 1.0 附 FLOP DESIGN 03スマートフォントUI 制限）";
+    redistributable = false;
+    shortName = "lxgw-fasmart-gothic-license";
+    url = "https://github.com/lxgw/LxgwFasmartGothic/blob/v1.201/README.md#%E6%8E%88%E6%9D%83%E4%BF%A1%E6%81%AF";
+  };
+
   mi-sans-font-license = {
     free = false;
     fullName = "MiSans字体知识产权许可协议";
