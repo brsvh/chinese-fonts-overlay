@@ -13,10 +13,10 @@ let
     ;
 
   pname = "lxgw-marker-gothic";
-  version = "1.004";
+  version = "1.013";
 
   src = fetchurl {
-    hash = "sha256-SjDIIgBmTVNm7Y74Iu4gha0Wx2eGI5a5a4kk/ZQpeqY=";
+    hash = "sha256-MxuY2yKhdNBumn1VR0QyLsGHnvPcHbo3JCs610x9HQ8=";
     url = "https://github.com/lxgw/LxgwMarkerGothic/releases/download/v${version}/LxgwMarkerGothic-v${version}.zip";
   };
 
@@ -127,11 +127,13 @@ stdenvNoCC.mkDerivation {
         "io"
         "is"
         "it"
+        "ja"
         "kaa"
         "ki"
         "kj"
         "kk"
         "kl"
+        "ko"
         "kr"
         "ku-tr"
         "kum"
