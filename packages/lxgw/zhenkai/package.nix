@@ -12,11 +12,11 @@ let
     ;
 
   pname = "lxgw-zhenkai";
-  version = "0.827";
+  version = "0.828";
   legacyVersion = "0.825";
 
   slabGbSrc = fetchurl {
-    hash = "sha256-v06ow5tReERpAgEgElcV0wdRNyM/4ze10Kcyf538A70=";
+    hash = "sha256-AID3TZhvXyMrrZgVyUf6aJFu3PF8P/uvai9yAhMSA0w=";
     url = "https://github.com/lxgw/LxgwZhenKai/releases/download/v${version}/LXGWZhenKaiSlabGB-Regular.ttf";
   };
 
