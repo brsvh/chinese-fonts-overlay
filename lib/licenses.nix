@@ -98,6 +98,14 @@
     url = "https://github.com/free-commercial-font-license-chinese/fcfl";
   };
 
+  flyflower-song-license = {
+    free = false;
+    fullName = "飞花宋体授权条款（基于 GlyphWiki 许可及作者附加条款）";
+    redistributable = true;
+    shortName = "flyflower-song-license";
+    url = "https://github.com/Skr-ZERO/FlyFlowerSong/blob/2.70/README.md";
+  };
+
   fontdasu-naisho-moji-license = {
     free = false;
     fullName = "FONTDASU ナイショ文字 利用条件";
