@@ -85,6 +85,7 @@
               inherit (pkgs)
                 alibaba-fonts
                 alimama-fonts
+                ayaka14732-fonts
                 babelstone-fonts
                 babelstone-han-fonts
                 babelstone-jurchen-fonts
@@ -98,13 +99,16 @@
                 buttaiwan-fonts
                 buttaiwan-taigi-fonts
                 buttaiwan-vf-fonts
+                chenyu-fonts
                 chill-jinshu-fonts
                 chill-movable-type-fonts
                 chilltype-fonts
                 chilltype-vf-fonts
                 chiron-fonts
                 chiron-vf-fonts
+                chncwk-fonts
                 ctex-fonts
+                cubic11-fonts
                 cwtex-fonts
                 dingtalk-fonts
                 fancytype-fonts
@@ -120,6 +124,7 @@
                 harmonyos-sans-fonts
                 harmonyos-sans-vf-fonts
                 huawei-fonts
+                huayuan-fonts
                 huozicool-fonts
                 ichitenfont-fonts
                 ito-fonts
@@ -127,14 +132,19 @@
                 jikasei-fonts
                 justfont-fonts
                 kinghwa-oldsong-fonts
+                kingnam-fonts
                 kopus-fonts
                 lingdong-fonts
                 lxgw-fonts
+                maoken-fonts
+                maoken-vf-fonts
                 miiiller-fonts
                 naver-fonts
                 naver-handwriting-fonts
                 oppo-fonts
+                projectccs-fonts
                 retro-pixel-fonts
+                slidefont-fonts
                 takushun-fonts
                 takushun-vf-fonts
                 takwolf-fonts
@@ -145,6 +155,7 @@
                 tsangertype-fonts
                 tsangertype-gcu-fonts
                 tsangertype-gpu-fonts
+                wenquanyi-fonts
                 windows-fonts
                 xiaomi-fonts
                 zevacode-fonts

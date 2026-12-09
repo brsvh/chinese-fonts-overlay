@@ -91,6 +91,8 @@ let
 
   alimamaPackages = mkVendorPackages "alimama";
 
+  ayaka14732Packages = mkVendorPackages "ayaka14732";
+
   babelstoneHanPackages = with babelstonePackages; [
     erjian-1
     erjian-2
@@ -218,6 +220,8 @@ let
     lesson-one-vf
   ];
 
+  chenyuPackages = mkVendorPackages "chenyu";
+
   chillJinshuPackages = with chilltypePackages; [
     chill-jinshu-mincho-b1
     chill-jinshu-mincho-b1-soft
@@ -256,7 +260,11 @@ let
     zev-hei-tc-n
   ];
 
+  chncwkPackages = mkVendorPackages "chncwk";
+
   ctexPackages = mkVendorPackages "ctex";
+
+  cubic11Packages = mkVendorPackages "cubic11";
 
   cwtexPackages = mkVendorPackages "cwtex";
 
@@ -322,6 +330,8 @@ let
 
   huaweiPackages = mkVendorPackages "huawei";
 
+  huayuanPackages = mkVendorPackages "huayuan";
+
   huozicoolPackages = mkVendorPackages "huozicool";
 
   ichitenfontPackages = mkVendorPackages "ichitenfont";
@@ -343,11 +353,19 @@ let
     kinghwa-oldsong-mn
   ];
 
+  kingnamPackages = mkVendorPackages "kingnam";
+
   kopusPackages = mkVendorPackages "kopus";
 
   lingdongPackages = mkVendorPackages "lingdong";
 
   lxgwPackages = mkVendorPackages "lxgw";
+
+  maokenPackages = mkVendorPackages "maoken";
+
+  maokenVfPackages = with maokenPackages; [
+    frex-sans-gb-vf
+  ];
 
   microsoftPackages =
     let
@@ -507,6 +525,8 @@ let
 
   oppoPackages = mkVendorPackages "oppo";
 
+  projectccsPackages = mkVendorPackages "projectccs";
+
   retroPixelPackages = with takwolfPackages; [
     retro-pixel-arcade
     retro-pixel-cute-mono
@@ -515,6 +535,8 @@ let
     retro-pixel-petty-5x5
     retro-pixel-thick
   ];
+
+  slidefontPackages = mkVendorPackages "slidefont";
 
   takushunPackages = mkVendorPackages "takushun";
 
@@ -536,6 +558,8 @@ let
   trionestypePackages = mkVendorPackages "trionestype";
 
   tsangertypePackages = mkVendorPackages "tsangertype";
+
+  wenquanyiPackages = mkVendorPackages "wenquanyi";
 
   xiaomiPackages = mkVendorPackages "xiaomi";
 
@@ -566,11 +590,15 @@ in
   inherit
     alibabaPackages
     alimamaPackages
+    ayaka14732Packages
     babelstonePackages
     buttaiwanPackages
+    chenyuPackages
     chilltypePackages
     chironPackages
+    chncwkPackages
     ctexPackages
+    cubic11Packages
     cwtexPackages
     dingtalkPackages
     fancytypePackages
@@ -578,20 +606,25 @@ in
     foundertypePackages
     hanwangPackages
     huaweiPackages
+    huayuanPackages
     huozicoolPackages
     ichitenfontPackages
     itoPackages
     jasonhandwritingPackages
     jikaseiPackages
     justfontPackages
+    kingnamPackages
     kopusPackages
     lib
     lingdongPackages
     lxgwPackages
+    maokenPackages
     microsoftPackages
     miiillerPackages
     naverPackages
     oppoPackages
+    projectccsPackages
+    slidefontPackages
     takushunPackages
     takwolfPackages
     tanukiPackages
@@ -599,6 +632,7 @@ in
     tianhengPackages
     trionestypePackages
     tsangertypePackages
+    wenquanyiPackages
     xiaomiPackages
     ;
 
@@ -609,6 +643,10 @@ in
   alibaba-fonts = alibabaPackages.combine (_: true);
 
   alimama-fonts = alimamaPackages.combine (_: true);
+
+  ayaka14732-fonts = ayaka14732Packages.combine (
+    _: true
+  );
 
   babelstone-fonts = babelstonePackages.combine (
     _: true
@@ -669,6 +707,8 @@ in
     buttaiwanPackages.combine' "buttaiwan-vf-fonts"
       (drv: elem drv buttaiwanVfPackages);
 
+  chenyu-fonts = chenyuPackages.combine (_: true);
+
   chill-jinshu-fonts =
     chilltypePackages.combine' "chill-jinshu-fonts"
       (drv: elem drv chillJinshuPackages);
@@ -692,7 +732,11 @@ in
     chironPackages.combine' "chiron-vf-fonts"
       (drv: elem drv chironVfPackages);
 
+  chncwk-fonts = chncwkPackages.combine (_: true);
+
   ctex-fonts = ctexPackages.combine (_: true);
+
+  cubic11-fonts = cubic11Packages.combine (_: true);
 
   cwtex-fonts = cwtexPackages.combine (_: true);
 
@@ -768,6 +812,8 @@ in
 
   huawei-fonts = huaweiPackages.combine (_: true);
 
+  huayuan-fonts = huayuanPackages.combine (_: true);
+
   huozicool-fonts = huozicoolPackages.combine (
     _: true
   );
@@ -792,6 +838,8 @@ in
     huozicoolPackages.combine' "kinghwa-oldsong-fonts"
       (drv: elem drv kinghwaOldsongPackages);
 
+  kingnam-fonts = kingnamPackages.combine (_: true);
+
   kopus-fonts = kopusPackages.combine (_: true);
 
   lingdong-fonts = lingdongPackages.combine (
@@ -799,6 +847,12 @@ in
   );
 
   lxgw-fonts = lxgwPackages.combine (_: true);
+
+  maoken-fonts = maokenPackages.combine (_: true);
+
+  maoken-vf-fonts =
+    maokenPackages.combine' "maoken-vf-fonts"
+      (drv: elem drv maokenVfPackages);
 
   miiiller-fonts = miiillerPackages.combine (
     _: true
@@ -812,9 +866,17 @@ in
 
   oppo-fonts = oppoPackages.combine (_: true);
 
+  projectccs-fonts = projectccsPackages.combine (
+    _: true
+  );
+
   retro-pixel-fonts =
     takwolfPackages.combine' "retro-pixel-fonts"
       (drv: elem drv retroPixelPackages);
+
+  slidefont-fonts = slidefontPackages.combine (
+    _: true
+  );
 
   takushun-fonts = takushunPackages.combine (
     _: true
@@ -866,6 +928,10 @@ in
         (license == tsangertype-freefont-license)
         || (license == tsangertype-font-license)
       );
+
+  wenquanyi-fonts = wenquanyiPackages.combine (
+    _: true
+  );
 
   xiaomi-fonts = xiaomiPackages.combine (_: true);
 
