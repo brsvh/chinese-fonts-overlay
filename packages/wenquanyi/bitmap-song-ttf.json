@@ -1,0 +1,927 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "zh",
+      "family": "WenQuanYi Bitmap Song 12px",
+      "name": "WenQuanYi Bitmap Song 12px",
+      "samples": {
+        "bem": [
+          "95431092cd694d4020fb992d63451413ae6a5cab01f6c17de77f60be6571aa0f",
+          1232,
+          75
+        ],
+        "bg": [
+          "211fa3fd29c8d80b776094d5a1dff6b0830ecfc078d0961969b61e1d57b95865",
+          1232,
+          54
+        ],
+        "cmn": [
+          "369e26b44ff633779e43fb79bb1fec581f3602dc7856c1fb995e9a33945e9a24",
+          1232,
+          64
+        ],
+        "fj": [
+          "95431092cd694d4020fb992d63451413ae6a5cab01f6c17de77f60be6571aa0f",
+          1232,
+          75
+        ],
+        "hak": [
+          "369e26b44ff633779e43fb79bb1fec581f3602dc7856c1fb995e9a33945e9a24",
+          1232,
+          64
+        ],
+        "ho": [
+          "95431092cd694d4020fb992d63451413ae6a5cab01f6c17de77f60be6571aa0f",
+          1232,
+          75
+        ],
+        "ia": [
+          "95431092cd694d4020fb992d63451413ae6a5cab01f6c17de77f60be6571aa0f",
+          1232,
+          75
+        ],
+        "io": [
+          "95431092cd694d4020fb992d63451413ae6a5cab01f6c17de77f60be6571aa0f",
+          1232,
+          75
+        ],
+        "kj": [
+          "95431092cd694d4020fb992d63451413ae6a5cab01f6c17de77f60be6571aa0f",
+          1232,
+          75
+        ],
+        "kum": [
+          "e16024830150400c02d309c9ff999602fec2541bdda37e6c52e89bfedcf1514d",
+          1232,
+          64
+        ],
+        "kwm": [
+          "95431092cd694d4020fb992d63451413ae6a5cab01f6c17de77f60be6571aa0f",
+          1232,
+          75
+        ],
+        "lzh": [
+          "369e26b44ff633779e43fb79bb1fec581f3602dc7856c1fb995e9a33945e9a24",
+          1232,
+          64
+        ],
+        "mhr": [
+          "e16024830150400c02d309c9ff999602fec2541bdda37e6c52e89bfedcf1514d",
+          1232,
+          64
+        ],
+        "ms": [
+          "f151fd7f572bee0d61c8038dd40718024c120ec11bf09c685118dd0e946c4f13",
+          1232,
+          73
+        ],
+        "ng": [
+          "95431092cd694d4020fb992d63451413ae6a5cab01f6c17de77f60be6571aa0f",
+          1232,
+          75
+        ],
+        "nr": [
+          "95431092cd694d4020fb992d63451413ae6a5cab01f6c17de77f60be6571aa0f",
+          1232,
+          75
+        ],
+        "om": [
+          "95431092cd694d4020fb992d63451413ae6a5cab01f6c17de77f60be6571aa0f",
+          1232,
+          75
+        ],
+        "os": [
+          "e16024830150400c02d309c9ff999602fec2541bdda37e6c52e89bfedcf1514d",
+          1232,
+          64
+        ],
+        "rn": [
+          "95431092cd694d4020fb992d63451413ae6a5cab01f6c17de77f60be6571aa0f",
+          1232,
+          75
+        ],
+        "ru": [
+          "d18e8039aa2001f7405be032d0be6fccbf83dec753d94bc95931abebfd72f0f3",
+          1232,
+          57
+        ],
+        "rw": [
+          "95431092cd694d4020fb992d63451413ae6a5cab01f6c17de77f60be6571aa0f",
+          1232,
+          75
+        ],
+        "sel": [
+          "e16024830150400c02d309c9ff999602fec2541bdda37e6c52e89bfedcf1514d",
+          1232,
+          64
+        ],
+        "sn": [
+          "95431092cd694d4020fb992d63451413ae6a5cab01f6c17de77f60be6571aa0f",
+          1232,
+          75
+        ],
+        "ss": [
+          "95431092cd694d4020fb992d63451413ae6a5cab01f6c17de77f60be6571aa0f",
+          1232,
+          75
+        ],
+        "st": [
+          "95431092cd694d4020fb992d63451413ae6a5cab01f6c17de77f60be6571aa0f",
+          1232,
+          75
+        ],
+        "sw": [
+          "95431092cd694d4020fb992d63451413ae6a5cab01f6c17de77f60be6571aa0f",
+          1232,
+          75
+        ],
+        "ts": [
+          "95431092cd694d4020fb992d63451413ae6a5cab01f6c17de77f60be6571aa0f",
+          1232,
+          75
+        ],
+        "uz": [
+          "95431092cd694d4020fb992d63451413ae6a5cab01f6c17de77f60be6571aa0f",
+          1232,
+          75
+        ],
+        "xh": [
+          "95431092cd694d4020fb992d63451413ae6a5cab01f6c17de77f60be6571aa0f",
+          1232,
+          75
+        ],
+        "za": [
+          "95431092cd694d4020fb992d63451413ae6a5cab01f6c17de77f60be6571aa0f",
+          1232,
+          75
+        ],
+        "zh": [
+          "58af6fc4dfc2e7f34966667f264fa8000c2e758551829c941ebb135c4f017a15",
+          589,
+          79
+        ],
+        "zh-cn": [
+          "58af6fc4dfc2e7f34966667f264fa8000c2e758551829c941ebb135c4f017a15",
+          589,
+          79
+        ],
+        "zh-sg": [
+          "58af6fc4dfc2e7f34966667f264fa8000c2e758551829c941ebb135c4f017a15",
+          589,
+          79
+        ],
+        "zh-tw": [
+          "6bbf4db2d5e80e3e16e71198ab29fc231a6f4c9ba14dc4c63fa71d2414d86cfd",
+          589,
+          79
+        ],
+        "zu": [
+          "95431092cd694d4020fb992d63451413ae6a5cab01f6c17de77f60be6571aa0f",
+          1232,
+          75
+        ]
+      },
+      "style": "normal",
+      "weight": 500
+    },
+    {
+      "defaultLanguage": "zh",
+      "family": "WenQuanYi Bitmap Song 13px",
+      "name": "WenQuanYi Bitmap Song 13px",
+      "samples": {
+        "bem": [
+          "43fc9b6fd9308a8f6c56869f0b7588f93d511b28118c6e293f453e07910a69bd",
+          1232,
+          83
+        ],
+        "bg": [
+          "1b56b306a8218314e050009eb4f7fb31f8065f36ecf4bd388627b34195d517cc",
+          1232,
+          52
+        ],
+        "cmn": [
+          "a92dce7096fcb0490c09387e1d170171c8750be9348c300af60d37ae5d4a1a86",
+          1232,
+          64
+        ],
+        "fj": [
+          "43fc9b6fd9308a8f6c56869f0b7588f93d511b28118c6e293f453e07910a69bd",
+          1232,
+          83
+        ],
+        "hak": [
+          "a92dce7096fcb0490c09387e1d170171c8750be9348c300af60d37ae5d4a1a86",
+          1232,
+          64
+        ],
+        "ho": [
+          "43fc9b6fd9308a8f6c56869f0b7588f93d511b28118c6e293f453e07910a69bd",
+          1232,
+          83
+        ],
+        "ia": [
+          "43fc9b6fd9308a8f6c56869f0b7588f93d511b28118c6e293f453e07910a69bd",
+          1232,
+          83
+        ],
+        "io": [
+          "43fc9b6fd9308a8f6c56869f0b7588f93d511b28118c6e293f453e07910a69bd",
+          1232,
+          83
+        ],
+        "kj": [
+          "43fc9b6fd9308a8f6c56869f0b7588f93d511b28118c6e293f453e07910a69bd",
+          1232,
+          83
+        ],
+        "kum": [
+          "3a9f0b95b28930d65ddaffc2112da587f941bca6a41793ffd9690b7fc90fee99",
+          1232,
+          67
+        ],
+        "kwm": [
+          "43fc9b6fd9308a8f6c56869f0b7588f93d511b28118c6e293f453e07910a69bd",
+          1232,
+          83
+        ],
+        "lzh": [
+          "a92dce7096fcb0490c09387e1d170171c8750be9348c300af60d37ae5d4a1a86",
+          1232,
+          64
+        ],
+        "mhr": [
+          "3a9f0b95b28930d65ddaffc2112da587f941bca6a41793ffd9690b7fc90fee99",
+          1232,
+          67
+        ],
+        "ms": [
+          "ad93ad5834a60b2532c5c8f4aa3dbee571877aba2dd4390eca0988c8978fc83f",
+          1232,
+          78
+        ],
+        "ng": [
+          "43fc9b6fd9308a8f6c56869f0b7588f93d511b28118c6e293f453e07910a69bd",
+          1232,
+          83
+        ],
+        "nr": [
+          "43fc9b6fd9308a8f6c56869f0b7588f93d511b28118c6e293f453e07910a69bd",
+          1232,
+          83
+        ],
+        "om": [
+          "43fc9b6fd9308a8f6c56869f0b7588f93d511b28118c6e293f453e07910a69bd",
+          1232,
+          83
+        ],
+        "os": [
+          "3a9f0b95b28930d65ddaffc2112da587f941bca6a41793ffd9690b7fc90fee99",
+          1232,
+          67
+        ],
+        "rn": [
+          "43fc9b6fd9308a8f6c56869f0b7588f93d511b28118c6e293f453e07910a69bd",
+          1232,
+          83
+        ],
+        "ru": [
+          "04041d38ad3a24a924ecb02fe46c361633d51ef130193b21b0f109b7351c8824",
+          1232,
+          56
+        ],
+        "rw": [
+          "43fc9b6fd9308a8f6c56869f0b7588f93d511b28118c6e293f453e07910a69bd",
+          1232,
+          83
+        ],
+        "sel": [
+          "3a9f0b95b28930d65ddaffc2112da587f941bca6a41793ffd9690b7fc90fee99",
+          1232,
+          67
+        ],
+        "sn": [
+          "43fc9b6fd9308a8f6c56869f0b7588f93d511b28118c6e293f453e07910a69bd",
+          1232,
+          83
+        ],
+        "ss": [
+          "43fc9b6fd9308a8f6c56869f0b7588f93d511b28118c6e293f453e07910a69bd",
+          1232,
+          83
+        ],
+        "st": [
+          "43fc9b6fd9308a8f6c56869f0b7588f93d511b28118c6e293f453e07910a69bd",
+          1232,
+          83
+        ],
+        "sw": [
+          "43fc9b6fd9308a8f6c56869f0b7588f93d511b28118c6e293f453e07910a69bd",
+          1232,
+          83
+        ],
+        "ts": [
+          "43fc9b6fd9308a8f6c56869f0b7588f93d511b28118c6e293f453e07910a69bd",
+          1232,
+          83
+        ],
+        "uz": [
+          "43fc9b6fd9308a8f6c56869f0b7588f93d511b28118c6e293f453e07910a69bd",
+          1232,
+          83
+        ],
+        "xh": [
+          "43fc9b6fd9308a8f6c56869f0b7588f93d511b28118c6e293f453e07910a69bd",
+          1232,
+          83
+        ],
+        "za": [
+          "43fc9b6fd9308a8f6c56869f0b7588f93d511b28118c6e293f453e07910a69bd",
+          1232,
+          83
+        ],
+        "zh": [
+          "4b214a4e0d0aec490921cecb6dd2728e49cbe2c35c33117e625fe53accba94e4",
+          634,
+          83
+        ],
+        "zh-cn": [
+          "4b214a4e0d0aec490921cecb6dd2728e49cbe2c35c33117e625fe53accba94e4",
+          634,
+          83
+        ],
+        "zh-sg": [
+          "4b214a4e0d0aec490921cecb6dd2728e49cbe2c35c33117e625fe53accba94e4",
+          634,
+          83
+        ],
+        "zh-tw": [
+          "df57329160d36e994e4f6540924b62a10b93844a29392284210f787ba37da952",
+          633,
+          83
+        ],
+        "zu": [
+          "43fc9b6fd9308a8f6c56869f0b7588f93d511b28118c6e293f453e07910a69bd",
+          1232,
+          83
+        ]
+      },
+      "style": "normal",
+      "weight": 500
+    },
+    {
+      "defaultLanguage": "zh",
+      "family": "WenQuanYi Bitmap Song 14px",
+      "name": "WenQuanYi Bitmap Song 14px",
+      "samples": {
+        "bem": [
+          "97c16f433d863895b02349f3e855e1a680a9443287ed850ee277b84f9620792f",
+          1163,
+          88
+        ],
+        "bg": [
+          "156d9095a446ef307a6fb6674885c225671b2d59fed7079fc6c5ed4482ca7e88",
+          1232,
+          52
+        ],
+        "cmn": [
+          "eb05f20f6fcd1da81365aa5624a749783524da88c5286eb156b195adea4148ae",
+          1232,
+          69
+        ],
+        "fj": [
+          "97c16f433d863895b02349f3e855e1a680a9443287ed850ee277b84f9620792f",
+          1163,
+          88
+        ],
+        "hak": [
+          "eb05f20f6fcd1da81365aa5624a749783524da88c5286eb156b195adea4148ae",
+          1232,
+          69
+        ],
+        "ho": [
+          "97c16f433d863895b02349f3e855e1a680a9443287ed850ee277b84f9620792f",
+          1163,
+          88
+        ],
+        "ia": [
+          "97c16f433d863895b02349f3e855e1a680a9443287ed850ee277b84f9620792f",
+          1163,
+          88
+        ],
+        "io": [
+          "97c16f433d863895b02349f3e855e1a680a9443287ed850ee277b84f9620792f",
+          1163,
+          88
+        ],
+        "kj": [
+          "97c16f433d863895b02349f3e855e1a680a9443287ed850ee277b84f9620792f",
+          1163,
+          88
+        ],
+        "kum": [
+          "e645f62134dce76713ae6ecf3f89d6f509303d9a385ffccce7da1dd05134f80c",
+          1232,
+          72
+        ],
+        "kwm": [
+          "97c16f433d863895b02349f3e855e1a680a9443287ed850ee277b84f9620792f",
+          1163,
+          88
+        ],
+        "lzh": [
+          "eb05f20f6fcd1da81365aa5624a749783524da88c5286eb156b195adea4148ae",
+          1232,
+          69
+        ],
+        "mhr": [
+          "e645f62134dce76713ae6ecf3f89d6f509303d9a385ffccce7da1dd05134f80c",
+          1232,
+          72
+        ],
+        "ms": [
+          "608ae8f8dd68945cfefc403438d5f6de83c0c0f09acb540f68e8edd5c6e54c70",
+          1232,
+          80
+        ],
+        "ng": [
+          "97c16f433d863895b02349f3e855e1a680a9443287ed850ee277b84f9620792f",
+          1163,
+          88
+        ],
+        "nr": [
+          "97c16f433d863895b02349f3e855e1a680a9443287ed850ee277b84f9620792f",
+          1163,
+          88
+        ],
+        "om": [
+          "97c16f433d863895b02349f3e855e1a680a9443287ed850ee277b84f9620792f",
+          1163,
+          88
+        ],
+        "os": [
+          "e645f62134dce76713ae6ecf3f89d6f509303d9a385ffccce7da1dd05134f80c",
+          1232,
+          72
+        ],
+        "rn": [
+          "97c16f433d863895b02349f3e855e1a680a9443287ed850ee277b84f9620792f",
+          1163,
+          88
+        ],
+        "ru": [
+          "29a2628e0783fce630a3e7db8469c2c414eb3856c8e22d286ae48b31215bfa65",
+          1232,
+          57
+        ],
+        "rw": [
+          "97c16f433d863895b02349f3e855e1a680a9443287ed850ee277b84f9620792f",
+          1163,
+          88
+        ],
+        "sel": [
+          "e645f62134dce76713ae6ecf3f89d6f509303d9a385ffccce7da1dd05134f80c",
+          1232,
+          72
+        ],
+        "sn": [
+          "97c16f433d863895b02349f3e855e1a680a9443287ed850ee277b84f9620792f",
+          1163,
+          88
+        ],
+        "ss": [
+          "97c16f433d863895b02349f3e855e1a680a9443287ed850ee277b84f9620792f",
+          1163,
+          88
+        ],
+        "st": [
+          "97c16f433d863895b02349f3e855e1a680a9443287ed850ee277b84f9620792f",
+          1163,
+          88
+        ],
+        "sw": [
+          "97c16f433d863895b02349f3e855e1a680a9443287ed850ee277b84f9620792f",
+          1163,
+          88
+        ],
+        "ts": [
+          "97c16f433d863895b02349f3e855e1a680a9443287ed850ee277b84f9620792f",
+          1163,
+          88
+        ],
+        "uz": [
+          "97c16f433d863895b02349f3e855e1a680a9443287ed850ee277b84f9620792f",
+          1163,
+          88
+        ],
+        "xh": [
+          "97c16f433d863895b02349f3e855e1a680a9443287ed850ee277b84f9620792f",
+          1163,
+          88
+        ],
+        "za": [
+          "97c16f433d863895b02349f3e855e1a680a9443287ed850ee277b84f9620792f",
+          1163,
+          88
+        ],
+        "zh": [
+          "8dd7ec747449eef4b9b8921f3bb03825825be4fbbe78420f07b3b07b6d48a657",
+          688,
+          88
+        ],
+        "zh-cn": [
+          "8dd7ec747449eef4b9b8921f3bb03825825be4fbbe78420f07b3b07b6d48a657",
+          688,
+          88
+        ],
+        "zh-sg": [
+          "8dd7ec747449eef4b9b8921f3bb03825825be4fbbe78420f07b3b07b6d48a657",
+          688,
+          88
+        ],
+        "zh-tw": [
+          "9976b4c11efa7a4068864d110be572dd7f1594e631934885cc6eb3023029da7e",
+          688,
+          88
+        ],
+        "zu": [
+          "97c16f433d863895b02349f3e855e1a680a9443287ed850ee277b84f9620792f",
+          1163,
+          88
+        ]
+      },
+      "style": "normal",
+      "weight": 500
+    },
+    {
+      "defaultLanguage": "zh",
+      "family": "WenQuanYi Bitmap Song 15px",
+      "name": "WenQuanYi Bitmap Song 15px",
+      "samples": {
+        "bem": [
+          "54f7f1930fe4bbce0bc23769fca5a5a3c0b6d4c81424c5569472eb2c6b727863",
+          1232,
+          81
+        ],
+        "bg": [
+          "bdbab5ed9c1771be4c6533faf7df7572d132f4d30d368143896f63dc6651c265",
+          1232,
+          54
+        ],
+        "cmn": [
+          "e1a2449ff0698af2c76a40561b298b5a26f1a310cf2ddbe63076a8d24d3dca9b",
+          1232,
+          66
+        ],
+        "fj": [
+          "54f7f1930fe4bbce0bc23769fca5a5a3c0b6d4c81424c5569472eb2c6b727863",
+          1232,
+          81
+        ],
+        "hak": [
+          "e1a2449ff0698af2c76a40561b298b5a26f1a310cf2ddbe63076a8d24d3dca9b",
+          1232,
+          66
+        ],
+        "ho": [
+          "54f7f1930fe4bbce0bc23769fca5a5a3c0b6d4c81424c5569472eb2c6b727863",
+          1232,
+          81
+        ],
+        "ia": [
+          "54f7f1930fe4bbce0bc23769fca5a5a3c0b6d4c81424c5569472eb2c6b727863",
+          1232,
+          81
+        ],
+        "io": [
+          "54f7f1930fe4bbce0bc23769fca5a5a3c0b6d4c81424c5569472eb2c6b727863",
+          1232,
+          81
+        ],
+        "kj": [
+          "54f7f1930fe4bbce0bc23769fca5a5a3c0b6d4c81424c5569472eb2c6b727863",
+          1232,
+          81
+        ],
+        "kum": [
+          "b14e49f5aa2e1b40dfc5530a2f31228d32d3e976be5716efb015fbb42cbb4d42",
+          1232,
+          68
+        ],
+        "kwm": [
+          "54f7f1930fe4bbce0bc23769fca5a5a3c0b6d4c81424c5569472eb2c6b727863",
+          1232,
+          81
+        ],
+        "lzh": [
+          "e1a2449ff0698af2c76a40561b298b5a26f1a310cf2ddbe63076a8d24d3dca9b",
+          1232,
+          66
+        ],
+        "mhr": [
+          "b14e49f5aa2e1b40dfc5530a2f31228d32d3e976be5716efb015fbb42cbb4d42",
+          1232,
+          68
+        ],
+        "ms": [
+          "58619ff674bcca0c68df8856bc4399f5aeceb3296570da77ba8e2d850b76edd8",
+          1232,
+          78
+        ],
+        "ng": [
+          "54f7f1930fe4bbce0bc23769fca5a5a3c0b6d4c81424c5569472eb2c6b727863",
+          1232,
+          81
+        ],
+        "nr": [
+          "54f7f1930fe4bbce0bc23769fca5a5a3c0b6d4c81424c5569472eb2c6b727863",
+          1232,
+          81
+        ],
+        "om": [
+          "54f7f1930fe4bbce0bc23769fca5a5a3c0b6d4c81424c5569472eb2c6b727863",
+          1232,
+          81
+        ],
+        "os": [
+          "b14e49f5aa2e1b40dfc5530a2f31228d32d3e976be5716efb015fbb42cbb4d42",
+          1232,
+          68
+        ],
+        "rn": [
+          "54f7f1930fe4bbce0bc23769fca5a5a3c0b6d4c81424c5569472eb2c6b727863",
+          1232,
+          81
+        ],
+        "ru": [
+          "7ca97b9662ea00eb336daf139c66ad54176e07ae7fc53dba1ff7de11805fbbd1",
+          1232,
+          57
+        ],
+        "rw": [
+          "54f7f1930fe4bbce0bc23769fca5a5a3c0b6d4c81424c5569472eb2c6b727863",
+          1232,
+          81
+        ],
+        "sel": [
+          "b14e49f5aa2e1b40dfc5530a2f31228d32d3e976be5716efb015fbb42cbb4d42",
+          1232,
+          68
+        ],
+        "sn": [
+          "54f7f1930fe4bbce0bc23769fca5a5a3c0b6d4c81424c5569472eb2c6b727863",
+          1232,
+          81
+        ],
+        "ss": [
+          "54f7f1930fe4bbce0bc23769fca5a5a3c0b6d4c81424c5569472eb2c6b727863",
+          1232,
+          81
+        ],
+        "st": [
+          "54f7f1930fe4bbce0bc23769fca5a5a3c0b6d4c81424c5569472eb2c6b727863",
+          1232,
+          81
+        ],
+        "sw": [
+          "54f7f1930fe4bbce0bc23769fca5a5a3c0b6d4c81424c5569472eb2c6b727863",
+          1232,
+          81
+        ],
+        "ts": [
+          "54f7f1930fe4bbce0bc23769fca5a5a3c0b6d4c81424c5569472eb2c6b727863",
+          1232,
+          81
+        ],
+        "uz": [
+          "54f7f1930fe4bbce0bc23769fca5a5a3c0b6d4c81424c5569472eb2c6b727863",
+          1232,
+          81
+        ],
+        "xh": [
+          "54f7f1930fe4bbce0bc23769fca5a5a3c0b6d4c81424c5569472eb2c6b727863",
+          1232,
+          81
+        ],
+        "za": [
+          "54f7f1930fe4bbce0bc23769fca5a5a3c0b6d4c81424c5569472eb2c6b727863",
+          1232,
+          81
+        ],
+        "zh": [
+          "40f77f8543d626678caf38acd46e30e9ab904cdb330d9c1cbbd8f6d4a0c27539",
+          612,
+          83
+        ],
+        "zh-cn": [
+          "40f77f8543d626678caf38acd46e30e9ab904cdb330d9c1cbbd8f6d4a0c27539",
+          612,
+          83
+        ],
+        "zh-sg": [
+          "40f77f8543d626678caf38acd46e30e9ab904cdb330d9c1cbbd8f6d4a0c27539",
+          612,
+          83
+        ],
+        "zh-tw": [
+          "0ee1dff6302868e7f21775af156cafcc8ffbed97fb12ff3a812b2afcba6724af",
+          612,
+          83
+        ],
+        "zu": [
+          "54f7f1930fe4bbce0bc23769fca5a5a3c0b6d4c81424c5569472eb2c6b727863",
+          1232,
+          81
+        ]
+      },
+      "style": "normal",
+      "weight": 500
+    },
+    {
+      "defaultLanguage": "zh",
+      "family": "WenQuanYi Bitmap Song 16px",
+      "name": "WenQuanYi Bitmap Song 16px",
+      "samples": {
+        "bem": [
+          "fb09610209853a73239f9252fdfbe461b54eeb1e3d6a796849e32b2eb041ba07",
+          1232,
+          78
+        ],
+        "bg": [
+          "96c6afbd961631463b2b2f3a487337925a6af66685657f6c9c6f9a63a0a000d6",
+          1232,
+          53
+        ],
+        "cmn": [
+          "9bff5fc957be90080f4e2958a0ac05bbae39a67a57e6d1d52d48d09284868d8b",
+          1232,
+          68
+        ],
+        "fj": [
+          "fb09610209853a73239f9252fdfbe461b54eeb1e3d6a796849e32b2eb041ba07",
+          1232,
+          78
+        ],
+        "hak": [
+          "9bff5fc957be90080f4e2958a0ac05bbae39a67a57e6d1d52d48d09284868d8b",
+          1232,
+          68
+        ],
+        "ho": [
+          "fb09610209853a73239f9252fdfbe461b54eeb1e3d6a796849e32b2eb041ba07",
+          1232,
+          78
+        ],
+        "ia": [
+          "fb09610209853a73239f9252fdfbe461b54eeb1e3d6a796849e32b2eb041ba07",
+          1232,
+          78
+        ],
+        "io": [
+          "fb09610209853a73239f9252fdfbe461b54eeb1e3d6a796849e32b2eb041ba07",
+          1232,
+          78
+        ],
+        "kj": [
+          "fb09610209853a73239f9252fdfbe461b54eeb1e3d6a796849e32b2eb041ba07",
+          1232,
+          78
+        ],
+        "kum": [
+          "4835739df6c98da23bb902a3567aab7c24ac4beae280d6fa7f3bee9f22d15c10",
+          1232,
+          67
+        ],
+        "kwm": [
+          "fb09610209853a73239f9252fdfbe461b54eeb1e3d6a796849e32b2eb041ba07",
+          1232,
+          78
+        ],
+        "lzh": [
+          "9bff5fc957be90080f4e2958a0ac05bbae39a67a57e6d1d52d48d09284868d8b",
+          1232,
+          68
+        ],
+        "mhr": [
+          "4835739df6c98da23bb902a3567aab7c24ac4beae280d6fa7f3bee9f22d15c10",
+          1232,
+          67
+        ],
+        "ms": [
+          "67ade5dca51915251e7a0c7136d0da7c0f1f957b4ef3e86201cde9db720edde7",
+          1232,
+          76
+        ],
+        "ng": [
+          "fb09610209853a73239f9252fdfbe461b54eeb1e3d6a796849e32b2eb041ba07",
+          1232,
+          78
+        ],
+        "nr": [
+          "fb09610209853a73239f9252fdfbe461b54eeb1e3d6a796849e32b2eb041ba07",
+          1232,
+          78
+        ],
+        "om": [
+          "fb09610209853a73239f9252fdfbe461b54eeb1e3d6a796849e32b2eb041ba07",
+          1232,
+          78
+        ],
+        "os": [
+          "4835739df6c98da23bb902a3567aab7c24ac4beae280d6fa7f3bee9f22d15c10",
+          1232,
+          67
+        ],
+        "rn": [
+          "fb09610209853a73239f9252fdfbe461b54eeb1e3d6a796849e32b2eb041ba07",
+          1232,
+          78
+        ],
+        "ru": [
+          "40c563626d0fa9e41b33e047f3c5f6dff87f65a969a1f33bff510880fdcdf351",
+          1232,
+          56
+        ],
+        "rw": [
+          "fb09610209853a73239f9252fdfbe461b54eeb1e3d6a796849e32b2eb041ba07",
+          1232,
+          78
+        ],
+        "sel": [
+          "4835739df6c98da23bb902a3567aab7c24ac4beae280d6fa7f3bee9f22d15c10",
+          1232,
+          67
+        ],
+        "sn": [
+          "fb09610209853a73239f9252fdfbe461b54eeb1e3d6a796849e32b2eb041ba07",
+          1232,
+          78
+        ],
+        "ss": [
+          "fb09610209853a73239f9252fdfbe461b54eeb1e3d6a796849e32b2eb041ba07",
+          1232,
+          78
+        ],
+        "st": [
+          "fb09610209853a73239f9252fdfbe461b54eeb1e3d6a796849e32b2eb041ba07",
+          1232,
+          78
+        ],
+        "sw": [
+          "fb09610209853a73239f9252fdfbe461b54eeb1e3d6a796849e32b2eb041ba07",
+          1232,
+          78
+        ],
+        "ts": [
+          "fb09610209853a73239f9252fdfbe461b54eeb1e3d6a796849e32b2eb041ba07",
+          1232,
+          78
+        ],
+        "uz": [
+          "fb09610209853a73239f9252fdfbe461b54eeb1e3d6a796849e32b2eb041ba07",
+          1232,
+          78
+        ],
+        "xh": [
+          "fb09610209853a73239f9252fdfbe461b54eeb1e3d6a796849e32b2eb041ba07",
+          1232,
+          78
+        ],
+        "za": [
+          "fb09610209853a73239f9252fdfbe461b54eeb1e3d6a796849e32b2eb041ba07",
+          1232,
+          78
+        ],
+        "zh": [
+          "63b6e6d0c39c7a3b1b8036e0431971c1c2efc7d25baf762cbbce2fab445ac928",
+          656,
+          90
+        ],
+        "zh-cn": [
+          "63b6e6d0c39c7a3b1b8036e0431971c1c2efc7d25baf762cbbce2fab445ac928",
+          656,
+          90
+        ],
+        "zh-sg": [
+          "63b6e6d0c39c7a3b1b8036e0431971c1c2efc7d25baf762cbbce2fab445ac928",
+          656,
+          90
+        ],
+        "zh-tw": [
+          "e7838d81d86f45d6cffc7469c435812f4f96c725e551dd39c74545050f8781f3",
+          656,
+          90
+        ],
+        "zu": [
+          "fb09610209853a73239f9252fdfbe461b54eeb1e3d6a796849e32b2eb041ba07",
+          1232,
+          78
+        ]
+      },
+      "style": "normal",
+      "weight": 500
+    }
+  ],
+  "package": "wenquanyi.bitmap-song-ttf",
+  "previewKey": "28d6f84bf0314e6f25823e60bca43876a1a94e9327cf0b249198d28bef501dba",
+  "schema": 1
+}
