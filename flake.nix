@@ -108,6 +108,7 @@
                 chiron-fonts
                 chiron-vf-fonts
                 chncwk-fonts
+                chosun-fonts
                 ctex-fonts
                 cubic11-fonts
                 cwtex-fonts

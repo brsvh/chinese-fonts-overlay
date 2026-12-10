@@ -267,6 +267,8 @@ let
 
   chncwkPackages = mkVendorPackages "chncwk";
 
+  chosunPackages = mkVendorPackages "chosun";
+
   ctexPackages = mkVendorPackages "ctex";
 
   cubic11Packages = mkVendorPackages "cubic11";
@@ -603,6 +605,7 @@ in
     chilltypePackages
     chironPackages
     chncwkPackages
+    chosunPackages
     ctexPackages
     cubic11Packages
     cwtexPackages
@@ -741,6 +744,8 @@ in
       (drv: elem drv chironVfPackages);
 
   chncwk-fonts = chncwkPackages.combine (_: true);
+
+  chosun-fonts = chosunPackages.combine (_: true);
 
   ctex-fonts = ctexPackages.combine (_: true);
 
