@@ -63,6 +63,7 @@ let
     chilltype = "ChillType（寒蝉字型）";
     chiron = "Chiron Fonts（昭源字體）";
     chncwk = "chncwk／izfsk-ium（屏显臻宋）";
+    chosun = "Chosun Ilbo（朝鲜日报）";
     ctex = "CTeX-org（中国 TeX 社区）";
     cubic11 = "Cubic 11 项目（ACh-K）";
     cwtex = "cwTeX Q";

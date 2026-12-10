@@ -106,6 +106,14 @@
     url = "https://github.com/Warren2060/ChillShouZhuo/blob/763e4380fce1443ae5e5bc3ccfd124863c2dc39f/README.md";
   };
 
+  chosun-font-license = {
+    free = false;
+    fullName = "조선100년체 및 조선일보 전용서체 라이선스";
+    redistributable = true;
+    shortName = "chosun-font-license";
+    url = "https://event.chosun.com/100/100font.html";
+  };
+
   fcfl-1-0 = {
     free = false;
     fullName = "Free For Commercial Use Font License 1.0";
