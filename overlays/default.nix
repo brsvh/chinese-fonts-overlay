@@ -76,7 +76,10 @@ let
     vendor:
     let
       packages = packagesFromDirectoryRecursive {
-        inherit (final) callPackage newScope;
+        inherit (final)
+          callPackage
+          newScope
+          ;
 
         directory = projectRoot + "/packages/${vendor}";
       };
@@ -90,6 +93,8 @@ let
   alibabaPackages = mkVendorPackages "alibaba";
 
   alimamaPackages = mkVendorPackages "alimama";
+
+  applePackages = mkVendorPackages "apple";
 
   ayaka14732Packages = mkVendorPackages "ayaka14732";
 
@@ -590,6 +595,7 @@ in
   inherit
     alibabaPackages
     alimamaPackages
+    applePackages
     ayaka14732Packages
     babelstonePackages
     buttaiwanPackages
@@ -643,6 +649,8 @@ in
   alibaba-fonts = alibabaPackages.combine (_: true);
 
   alimama-fonts = alimamaPackages.combine (_: true);
+
+  apple-fonts = applePackages.combine (_: true);
 
   ayaka14732-fonts = ayaka14732Packages.combine (
     _: true
@@ -943,4 +951,8 @@ in
     chironPackages.combine' "zevacode-vf-fonts"
       (drv: elem drv zevacodeVfPackages);
 }
-// import ./renamed.nix { inherit lib; }
+// import ./renamed.nix {
+  inherit
+    lib
+    ;
+}

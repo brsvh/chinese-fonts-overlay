@@ -85,6 +85,7 @@
               inherit (pkgs)
                 alibaba-fonts
                 alimama-fonts
+                apple-fonts
                 ayaka14732-fonts
                 babelstone-fonts
                 babelstone-han-fonts
@@ -165,7 +166,10 @@
 
             all-fonts = linkFarm "all-fonts" (
               mapAttrsToList (name: path: {
-                inherit name path;
+                inherit
+                  name
+                  path
+                  ;
               }) fonts
             );
           in
