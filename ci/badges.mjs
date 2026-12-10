@@ -344,6 +344,7 @@ export async function publishBadges(root, cacheUrl = defaultCacheUrl) {
         if (!exists && !uploaded.has(item.digest)) {
           const blob = await api.request('/git/blobs', {
             method: 'POST',
+            retryPost: true,
             body: { encoding: 'base64', content: item.data.toString('base64') },
           });
           ensure(
@@ -363,12 +364,14 @@ export async function publishBadges(root, cacheUrl = defaultCacheUrl) {
 
       const createdTree = await api.request('/git/trees', {
         method: 'POST',
+        retryPost: true,
         body: { tree: treeEntries },
       });
       ensure(matches(sha, createdTree?.sha), 'Invalid created badges tree');
 
       const commit = await api.request('/git/commits', {
         method: 'POST',
+        retryPost: true,
         body: {
           message: 'Update README badge data',
           parents: parent ? [parent] : [],

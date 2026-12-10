@@ -21,11 +21,59 @@ export class ApiError extends Error {
   }
 }
 
+const maxAttempts = 4;
+const maxRetryDelayMs = 60000;
+const retryableStatuses = [429, 500, 502, 503, 504];
+const transientErrorCodes = [
+  'ECONNRESET',
+  'EPIPE',
+  'ETIMEDOUT',
+  'EAI_AGAIN',
+  'UND_ERR_CONNECT_TIMEOUT',
+  'UND_ERR_HEADERS_TIMEOUT',
+  'UND_ERR_BODY_TIMEOUT',
+  'UND_ERR_SOCKET',
+  'TimeoutError',
+];
+
+function retryDelayMs(response, attempt) {
+  const defaultDelay = 1000 * 2 ** (attempt - 1);
+  const header = response?.headers?.get('retry-after')?.trim();
+
+  if (!header) {
+    return defaultDelay;
+  }
+
+  const seconds = Number(header);
+
+  if (Number.isFinite(seconds) && seconds >= 0) {
+    const wait = Math.ceil(seconds * 1000);
+    return wait <= maxRetryDelayMs ? Math.max(wait, defaultDelay) : null;
+  }
+
+  const targetTime = Date.parse(header);
+
+  if (Number.isFinite(targetTime)) {
+    const wait = Math.max(0, targetTime - Date.now());
+    return wait <= maxRetryDelayMs ? Math.max(wait, defaultDelay) : null;
+  }
+
+  return defaultDelay;
+}
+
 export async function fetchResponse(url, options = {}) {
   const target = new URL(url);
-  const { method = 'GET', timeout = 30000, retryPut, ...rest } = options;
+  const {
+    method = 'GET',
+    timeout = 30000,
+    retryPut,
+    retryPost = false,
+    ...rest
+  } = options;
   const guardedPut = method === 'PUT' && typeof retryPut === 'function';
-  const retryable = ['GET', 'HEAD'].includes(method) || guardedPut;
+  const idempotentPost = method === 'POST' && retryPost === true;
+  const retryable =
+    ['GET', 'HEAD'].includes(method) || guardedPut || idempotentPost;
 
   for (let attempt = 1; ; attempt += 1) {
     if (attempt > 1 && guardedPut) {
@@ -42,39 +90,46 @@ export async function fetchResponse(url, options = {}) {
       });
     } catch (error) {
       const code = error.cause?.code ?? error.name;
-      const transient = [
-        'ECONNRESET',
-        'ETIMEDOUT',
-        'EAI_AGAIN',
-        'UND_ERR_CONNECT_TIMEOUT',
-        'UND_ERR_SOCKET',
-        'TimeoutError',
-      ].includes(code);
+      const transient = transientErrorCodes.includes(code);
       const context = method + ' ' + target.origin + ' failed (' + code + ')';
 
-      // Only state PUTs opt in to replaying a write, with a freshness guard.
-      if (!retryable || !transient || attempt >= 3) {
+      // Only guarded state PUTs and explicitly idempotent POSTs replay writes.
+      if (!retryable || !transient || attempt >= maxAttempts) {
         throw new Error(context, { cause: error });
       }
 
-      console.error(context + '; retry ' + attempt + '/2');
-      await delay(1000 * attempt);
+      const wait = retryDelayMs(null, attempt);
+      console.error(context + '; retry ' + attempt + '/' + (maxAttempts - 1));
+      await delay(wait);
       continue;
     }
 
     if (
       !retryable ||
-      ![502, 503, 504].includes(response.status) ||
-      attempt >= 3
+      !retryableStatuses.includes(response.status) ||
+      attempt >= maxAttempts
     ) {
+      return response;
+    }
+
+    const wait = retryDelayMs(response, attempt);
+
+    if (wait === null) {
       return response;
     }
 
     await response.body?.cancel();
 
     const context = method + ' ' + target.origin + ' returned HTTP ';
-    console.error(context + response.status + '; retry ' + attempt + '/2');
-    await delay(1000 * attempt);
+    console.error(
+      context +
+        response.status +
+        '; retry ' +
+        attempt +
+        '/' +
+        (maxAttempts - 1),
+    );
+    await delay(wait);
   }
 }
 
@@ -89,6 +144,8 @@ export async function request(url, token, options = {}) {
   const response = await fetchResponse(target, {
     method,
     retryPut: options.retryPut,
+    retryPost: options.retryPost,
+    ...(options.timeout === undefined ? {} : { timeout: options.timeout }),
     headers: {
       accept: 'application/vnd.github+json',
       'user-agent': 'chinese-fonts-overlay-ci',

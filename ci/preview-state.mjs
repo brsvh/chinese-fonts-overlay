@@ -255,6 +255,7 @@ export async function updatePreviewState(
     for (const item of toUpload) {
       const blob = await api.request('/git/blobs', {
         method: 'POST',
+        retryPost: true,
         body: { encoding: 'base64', content: item.data.toString('base64') },
       });
       ensure(blob.sha === item.digest, 'Uploaded preview blob integrity error');
@@ -292,10 +293,12 @@ export async function updatePreviewState(
 
     const created = await api.request('/git/trees', {
       method: 'POST',
+      retryPost: true,
       body: treeBody,
     });
     const commit = await api.request('/git/commits', {
       method: 'POST',
+      retryPost: true,
       body: {
         message,
         tree: created.sha,

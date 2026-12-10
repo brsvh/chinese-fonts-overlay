@@ -165,12 +165,14 @@ export async function updateBuildState(api, plan, update, guard) {
 
     const blob = await api.request('/git/blobs', {
       method: 'POST',
+      retryPost: true,
       body: { encoding: 'base64', content: data.toString('base64') },
     });
     ensure(blob.sha === digest, 'Uploaded blob integrity error');
 
     const created = await api.request('/git/trees', {
       method: 'POST',
+      retryPost: true,
       body: {
         ...(tree ? { base_tree: tree } : {}),
         tree: [{ path: file, mode: '100644', type: 'blob', sha: digest }],
@@ -178,6 +180,7 @@ export async function updateBuildState(api, plan, update, guard) {
     });
     const commit = await api.request('/git/commits', {
       method: 'POST',
+      retryPost: true,
       body: {
         message: 'Record font builds for PR #' + plan.pr,
         tree: created.sha,
