@@ -1,0 +1,26 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "bo",
+      "family": "Kokonor",
+      "name": "Kokonor Regular",
+      "samples": {
+        "bo": [
+          "6c269d04f8476493cc2c5fc179ce252155de97f7ceb48fde747d5c80cc1caa8a",
+          578,
+          116
+        ],
+        "dz": [
+          "d42840dcc25cec358413370e4e0f90ea6cc823d53a2d5d3ec40c9ef4c5e51ed3",
+          1232,
+          98
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    }
+  ],
+  "package": "apple.kokonor",
+  "previewKey": "c7665eb6ef077820f786b509212a4a15b26405b67fba61b6ae277888050c4c9e",
+  "schema": 1
+}

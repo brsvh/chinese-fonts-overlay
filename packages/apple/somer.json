@@ -1,0 +1,36 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "unknown",
+      "family": ".Somer PUA",
+      "name": ".Somer PUA Regular",
+      "samples": {
+        "unknown": [
+          "60269d167e422d64ff6a1bb81d02ff8df8c7720ac899715336317a1b049568bf",
+          224,
+          62,
+          12
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "Somer",
+      "name": "Somer Regular",
+      "samples": {
+        "ar": [
+          "6276df4b5a250337d124b034abc21e4724f417b06eac1f513a82e5cc030aec2b",
+          467,
+          98
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    }
+  ],
+  "package": "apple.somer",
+  "previewKey": "312ce6921b0790680f117627e67d27d2a719e6001cb21200d49ef174ec21819e",
+  "schema": 1
+}

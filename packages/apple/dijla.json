@@ -1,0 +1,36 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "unknown",
+      "family": ".Dijla PUA",
+      "name": ".Dijla PUA Regular",
+      "samples": {
+        "unknown": [
+          "0cd705c974b00231a1f2f031de6406ca4d38237c15da56b5e4955aec849a1612",
+          233,
+          62,
+          12
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "Dijla",
+      "name": "Dijla Regular",
+      "samples": {
+        "ar": [
+          "df4f53930d1543d60af7a9930a7ebca7ef655d46500f7476a302d210de49f5c5",
+          382,
+          95
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    }
+  ],
+  "package": "apple.dijla",
+  "previewKey": "65c0725692880f8055d80cd172ad0f4247062b0bf100c97b416cfedb91b45d5d",
+  "schema": 1
+}

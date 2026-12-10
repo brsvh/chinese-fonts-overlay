@@ -1,0 +1,91 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "ta",
+      "family": "Sama Tamil",
+      "name": "Sama Tamil Book",
+      "samples": {
+        "ta": [
+          "60d686f0d2d8dbb3be010b11dd1433296f897dde3f58c79ca90694806ca7aef4",
+          1232,
+          74
+        ]
+      },
+      "style": "normal",
+      "weight": 350
+    },
+    {
+      "defaultLanguage": "ta",
+      "family": "Sama Tamil",
+      "name": "Sama Tamil Regular",
+      "samples": {
+        "ta": [
+          "4d99ca12fdd44c169b8dec7c2c8698a8a81c5895f56817ffe0b42c500b0fb8ff",
+          1232,
+          74
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "ta",
+      "family": "Sama Tamil",
+      "name": "Sama Tamil Medium",
+      "samples": {
+        "ta": [
+          "0b88e7b0e9c79813a9bcf81309550951de329844bef5842d11ca8e15b5bf19b1",
+          1232,
+          74
+        ]
+      },
+      "style": "normal",
+      "weight": 500
+    },
+    {
+      "defaultLanguage": "ta",
+      "family": "Sama Tamil",
+      "name": "Sama Tamil SemiBold",
+      "samples": {
+        "ta": [
+          "1e602a26f36787e2a9d7a222b542af0b4264dc471a3444ed8876ec8f761d3cf1",
+          1232,
+          74
+        ]
+      },
+      "style": "normal",
+      "weight": 600
+    },
+    {
+      "defaultLanguage": "ta",
+      "family": "Sama Tamil",
+      "name": "Sama Tamil Bold",
+      "samples": {
+        "ta": [
+          "c3c7403f0d9c16a43bc769557a61e7dfd043261b80fb4feed5fa103ee8c10479",
+          1232,
+          73
+        ]
+      },
+      "style": "normal",
+      "weight": 700
+    },
+    {
+      "defaultLanguage": "ta",
+      "family": "Sama Tamil",
+      "name": "Sama Tamil ExtraBold",
+      "samples": {
+        "ta": [
+          "3959a69c7bd84cbbadb284d408d4d9562913b465cd743c87a265f825f67f1217",
+          1232,
+          74
+        ]
+      },
+      "style": "normal",
+      "weight": 800
+    }
+  ],
+  "package": "apple.sama-tamil",
+  "previewKey": "587892183bdac2059ae5c454ce2fe72f9b0846baae6e93b9604d0b5fd9728877",
+  "schema": 1
+}

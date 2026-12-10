@@ -1,0 +1,64 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "he",
+      "family": "Arial Hebrew Scholar",
+      "name": "Arial Hebrew Scholar Light",
+      "samples": {
+        "he": [
+          "1a737085ecc895955c2d05db1be27656e78d5d82603ffa006cd3d782a61973b5",
+          1232,
+          80
+        ],
+        "yi": [
+          "6f956c2d44aedf6d383e14097d3f6f0eb888659241efb2a1e51fbacacfe3ae33",
+          1028,
+          91
+        ]
+      },
+      "style": "normal",
+      "weight": 300
+    },
+    {
+      "defaultLanguage": "he",
+      "family": "Arial Hebrew Scholar",
+      "name": "Arial Hebrew Scholar Regular",
+      "samples": {
+        "he": [
+          "75aa5c90ce8fe6b404fc3bf7b2b2cffe4607148810276d2f51827d5b34a3da21",
+          1232,
+          79
+        ],
+        "yi": [
+          "75c93d7da5eb97bd85312d2c9711a611fa392dacb15322a4712d24ed0dd2bb77",
+          1079,
+          92
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "he",
+      "family": "Arial Hebrew Scholar",
+      "name": "Arial Hebrew Scholar Bold",
+      "samples": {
+        "he": [
+          "d556561701d687078b3209d2021440fe1f76f951bf98aa718552c35f1079c78b",
+          1232,
+          77
+        ],
+        "yi": [
+          "d3557e2c008e740cf572d14f2da2a9e3ff838f9ea949a3a640f58e2f1d920f5c",
+          1128,
+          92
+        ]
+      },
+      "style": "normal",
+      "weight": 700
+    }
+  ],
+  "package": "apple.arial-hebrew-scholar",
+  "previewKey": "9b790a3d67d0460bfdff4862c94291b6af75f6b076d6b46b2f9fea145a87a80e",
+  "schema": 1
+}

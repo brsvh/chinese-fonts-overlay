@@ -1,0 +1,121 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "kn",
+      "family": "Sama Kannada",
+      "name": "Sama Kannada Book",
+      "samples": {
+        "kn": [
+          "de560fc20c052e9759a71058e95741001675f6d78f50450e12c238e3b3a071a9",
+          1232,
+          88
+        ],
+        "tcy": [
+          "cb401a8469d5f3ae2beba35d3f97342ba7e8afe5e568df050485b2ffa9ff669e",
+          1232,
+          75
+        ]
+      },
+      "style": "normal",
+      "weight": 350
+    },
+    {
+      "defaultLanguage": "kn",
+      "family": "Sama Kannada",
+      "name": "Sama Kannada Regular",
+      "samples": {
+        "kn": [
+          "7297ef2d5f5bd729f4d30ae39fb7ff204538b961aed328ff035008018ad31a1e",
+          1232,
+          88
+        ],
+        "tcy": [
+          "15a964cba56181df051fc94d84629503873b6d14d3106048b85747bb34503f37",
+          1232,
+          75
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "kn",
+      "family": "Sama Kannada",
+      "name": "Sama Kannada Medium",
+      "samples": {
+        "kn": [
+          "146ed1f30ed1ef33a8c2fa1e0505701bbe6b860c7ce5ee39783da974d0bccad8",
+          1232,
+          88
+        ],
+        "tcy": [
+          "3248565f5928c32b2f2c4847ca5044015943d1a7a402406ca50f01088df901f0",
+          1232,
+          76
+        ]
+      },
+      "style": "normal",
+      "weight": 500
+    },
+    {
+      "defaultLanguage": "kn",
+      "family": "Sama Kannada",
+      "name": "Sama Kannada SemiBold",
+      "samples": {
+        "kn": [
+          "82a521968741c4db4806ddc83589ece66135a84ae4661bea34d04528c46ba9e4",
+          1232,
+          88
+        ],
+        "tcy": [
+          "663a78f9dbc087708f482dd5d790f3940e8441b09166a10ebffacac72db12765",
+          1232,
+          76
+        ]
+      },
+      "style": "normal",
+      "weight": 600
+    },
+    {
+      "defaultLanguage": "kn",
+      "family": "Sama Kannada",
+      "name": "Sama Kannada Bold",
+      "samples": {
+        "kn": [
+          "d153b97c9959000e6421cda3aa4fafff6f66d2cea1dde4268f03dc79fb5c720b",
+          1232,
+          88
+        ],
+        "tcy": [
+          "91bce7095f92dd51f5435d338628c4cc88f993890d1325a60b9c3b6444368207",
+          1232,
+          77
+        ]
+      },
+      "style": "normal",
+      "weight": 700
+    },
+    {
+      "defaultLanguage": "kn",
+      "family": "Sama Kannada",
+      "name": "Sama Kannada ExtraBold",
+      "samples": {
+        "kn": [
+          "aa03caaa871836eb3b0def9770a1fc75e74f9124a7eebc430295cb9def60ce4a",
+          1232,
+          88
+        ],
+        "tcy": [
+          "46d820798c2deaa51ea873f4e72798d02b51b3a2546c86005095758dc276a607",
+          1232,
+          76
+        ]
+      },
+      "style": "normal",
+      "weight": 800
+    }
+  ],
+  "package": "apple.sama-kannada",
+  "previewKey": "19007c7ccb8b2e2283986e2816fc414a69f7a204d039bbad064a554e09829459",
+  "schema": 1
+}

@@ -1,0 +1,574 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "ko",
+      "family": "Nanum Gothic",
+      "name": "Nanum Gothic Regular",
+      "samples": {
+        "aa": [
+          "dff97a448414d1a60e6aa4442c89491205b9efb2e61108b158361270667b5223",
+          541,
+          87
+        ],
+        "af": [
+          "c7f3230917609af5fd8b00bffb4947a1a3e3ce0e8120f1e6f18c1e6add3ae39c",
+          1232,
+          84
+        ],
+        "bem": [
+          "a8aabe50fb3c2bf4288c6effe2728fa090c0e1a0e3025bc9a8bcf4892fb2faa9",
+          1232,
+          87
+        ],
+        "bg": [
+          "691db87b640d1bc97f410288357d39f126a6ae1ad2487d858d19c0682532d207",
+          1232,
+          65
+        ],
+        "bi": [
+          "8203d499992aed73e4d90fbd2ec8210050f529f9b3894467ef0414288fc8925a",
+          1232,
+          90
+        ],
+        "fj": [
+          "a8aabe50fb3c2bf4288c6effe2728fa090c0e1a0e3025bc9a8bcf4892fb2faa9",
+          1232,
+          87
+        ],
+        "gv": [
+          "b4c88d95fc62caf2aaf192f3765fa9d682930bbd1c845b0c5d71fbd30b14d42f",
+          1232,
+          79
+        ],
+        "ho": [
+          "a8aabe50fb3c2bf4288c6effe2728fa090c0e1a0e3025bc9a8bcf4892fb2faa9",
+          1232,
+          87
+        ],
+        "ia": [
+          "a8aabe50fb3c2bf4288c6effe2728fa090c0e1a0e3025bc9a8bcf4892fb2faa9",
+          1232,
+          87
+        ],
+        "id": [
+          "ac84c2de2ae3b2cfbb4a9917ad456270e19b0207e69a686cc21d7d1529137a7c",
+          1232,
+          88
+        ],
+        "io": [
+          "a8aabe50fb3c2bf4288c6effe2728fa090c0e1a0e3025bc9a8bcf4892fb2faa9",
+          1232,
+          87
+        ],
+        "kj": [
+          "a8aabe50fb3c2bf4288c6effe2728fa090c0e1a0e3025bc9a8bcf4892fb2faa9",
+          1232,
+          87
+        ],
+        "ko": [
+          "f41318b2394e3037f3c2abe27ee3ca4149df5a707c8ca8037a49edcc221908c7",
+          1232,
+          86
+        ],
+        "kum": [
+          "691c0696ed1bd24a0232686bcfcea1f080c52c5bdb702bfa15f43805de164d0b",
+          1232,
+          85
+        ],
+        "kwm": [
+          "a8aabe50fb3c2bf4288c6effe2728fa090c0e1a0e3025bc9a8bcf4892fb2faa9",
+          1232,
+          87
+        ],
+        "lg": [
+          "96d6eac101cfd985dab4ca7e4426802c550aeaf74d8dd9ea3a9ac1b28c8ea648",
+          1232,
+          88
+        ],
+        "mhr": [
+          "691c0696ed1bd24a0232686bcfcea1f080c52c5bdb702bfa15f43805de164d0b",
+          1232,
+          85
+        ],
+        "ms": [
+          "856e18b067b262efe7311f394189476a10d05a963f43d1b9462bc1316e1652e4",
+          1232,
+          77
+        ],
+        "ng": [
+          "a8aabe50fb3c2bf4288c6effe2728fa090c0e1a0e3025bc9a8bcf4892fb2faa9",
+          1232,
+          87
+        ],
+        "nr": [
+          "a8aabe50fb3c2bf4288c6effe2728fa090c0e1a0e3025bc9a8bcf4892fb2faa9",
+          1232,
+          87
+        ],
+        "om": [
+          "a8aabe50fb3c2bf4288c6effe2728fa090c0e1a0e3025bc9a8bcf4892fb2faa9",
+          1232,
+          87
+        ],
+        "os": [
+          "691c0696ed1bd24a0232686bcfcea1f080c52c5bdb702bfa15f43805de164d0b",
+          1232,
+          85
+        ],
+        "rn": [
+          "a8aabe50fb3c2bf4288c6effe2728fa090c0e1a0e3025bc9a8bcf4892fb2faa9",
+          1232,
+          87
+        ],
+        "ru": [
+          "c1109b95ebc26d7ceb2d9a0483679246dc3b96e7505ae364cbe103c981e2b10e",
+          1232,
+          68
+        ],
+        "rw": [
+          "a8aabe50fb3c2bf4288c6effe2728fa090c0e1a0e3025bc9a8bcf4892fb2faa9",
+          1232,
+          87
+        ],
+        "sel": [
+          "691c0696ed1bd24a0232686bcfcea1f080c52c5bdb702bfa15f43805de164d0b",
+          1232,
+          85
+        ],
+        "sn": [
+          "a8aabe50fb3c2bf4288c6effe2728fa090c0e1a0e3025bc9a8bcf4892fb2faa9",
+          1232,
+          87
+        ],
+        "sq": [
+          "83663270a83edceff6a4d3bc97630dfdcc30a59efb1c89c8b6933d49115ed0b9",
+          1232,
+          90
+        ],
+        "ss": [
+          "a8aabe50fb3c2bf4288c6effe2728fa090c0e1a0e3025bc9a8bcf4892fb2faa9",
+          1232,
+          87
+        ],
+        "st": [
+          "a8aabe50fb3c2bf4288c6effe2728fa090c0e1a0e3025bc9a8bcf4892fb2faa9",
+          1232,
+          87
+        ],
+        "sw": [
+          "a8aabe50fb3c2bf4288c6effe2728fa090c0e1a0e3025bc9a8bcf4892fb2faa9",
+          1232,
+          87
+        ],
+        "ts": [
+          "a8aabe50fb3c2bf4288c6effe2728fa090c0e1a0e3025bc9a8bcf4892fb2faa9",
+          1232,
+          87
+        ],
+        "uz": [
+          "a8aabe50fb3c2bf4288c6effe2728fa090c0e1a0e3025bc9a8bcf4892fb2faa9",
+          1232,
+          87
+        ],
+        "xh": [
+          "a8aabe50fb3c2bf4288c6effe2728fa090c0e1a0e3025bc9a8bcf4892fb2faa9",
+          1232,
+          87
+        ],
+        "za": [
+          "a8aabe50fb3c2bf4288c6effe2728fa090c0e1a0e3025bc9a8bcf4892fb2faa9",
+          1232,
+          87
+        ],
+        "zu": [
+          "a8aabe50fb3c2bf4288c6effe2728fa090c0e1a0e3025bc9a8bcf4892fb2faa9",
+          1232,
+          87
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "ko",
+      "family": "Nanum Gothic",
+      "name": "Nanum Gothic Bold",
+      "samples": {
+        "aa": [
+          "0b493fd3ebab8e54940704967246f1d006057beb9cbf31de2ade8efbf6a228cf",
+          551,
+          88
+        ],
+        "af": [
+          "e258433bbfce23549447c2e0c0cd0e2bdbcd893bd0fea97d9e78c8a7c9f02d61",
+          1232,
+          84
+        ],
+        "bem": [
+          "453b4aef41d173dfd2d658a35a28cdf8289f36548527b9d592bf64beccf85cb9",
+          1232,
+          87
+        ],
+        "bg": [
+          "901e402710ed3db6305b1a084152d5e2adc368eb555c23ac8446e5671cafd84a",
+          1232,
+          66
+        ],
+        "bi": [
+          "feaad71d42282019c31edbffa24eb2ad134daca135825281f6903b49fbb3461f",
+          1232,
+          90
+        ],
+        "fj": [
+          "453b4aef41d173dfd2d658a35a28cdf8289f36548527b9d592bf64beccf85cb9",
+          1232,
+          87
+        ],
+        "gv": [
+          "2f72c5942c64df4655c073e7e2f15178ea3e13a525da2176239f7544220cc32e",
+          1232,
+          79
+        ],
+        "ho": [
+          "453b4aef41d173dfd2d658a35a28cdf8289f36548527b9d592bf64beccf85cb9",
+          1232,
+          87
+        ],
+        "ia": [
+          "453b4aef41d173dfd2d658a35a28cdf8289f36548527b9d592bf64beccf85cb9",
+          1232,
+          87
+        ],
+        "id": [
+          "123ed8e0e45206c869543e53a16d703c8a7596d1282cd9ccbbcab125f88b2a3a",
+          1232,
+          88
+        ],
+        "io": [
+          "453b4aef41d173dfd2d658a35a28cdf8289f36548527b9d592bf64beccf85cb9",
+          1232,
+          87
+        ],
+        "kj": [
+          "453b4aef41d173dfd2d658a35a28cdf8289f36548527b9d592bf64beccf85cb9",
+          1232,
+          87
+        ],
+        "ko": [
+          "b09ba51144432c6812f44e7ad9705f45c8186d11921764a1e0c08db09c4d720a",
+          1232,
+          87
+        ],
+        "kum": [
+          "cf20250402251659b7d6c29554fceaab6f582de1f44d12992463209b1c4c757b",
+          1232,
+          86
+        ],
+        "kwm": [
+          "453b4aef41d173dfd2d658a35a28cdf8289f36548527b9d592bf64beccf85cb9",
+          1232,
+          87
+        ],
+        "lg": [
+          "d22be76ae38f4e19895d4e3d3ade91319025d49ce7016b8eb9ec42b1fca395be",
+          1232,
+          88
+        ],
+        "mhr": [
+          "cf20250402251659b7d6c29554fceaab6f582de1f44d12992463209b1c4c757b",
+          1232,
+          86
+        ],
+        "ms": [
+          "1256074a15cdba58853ade4f55ca396c9a50ab41108f797af0989cdfc8bd6e85",
+          1232,
+          77
+        ],
+        "ng": [
+          "453b4aef41d173dfd2d658a35a28cdf8289f36548527b9d592bf64beccf85cb9",
+          1232,
+          87
+        ],
+        "nr": [
+          "453b4aef41d173dfd2d658a35a28cdf8289f36548527b9d592bf64beccf85cb9",
+          1232,
+          87
+        ],
+        "om": [
+          "453b4aef41d173dfd2d658a35a28cdf8289f36548527b9d592bf64beccf85cb9",
+          1232,
+          87
+        ],
+        "os": [
+          "cf20250402251659b7d6c29554fceaab6f582de1f44d12992463209b1c4c757b",
+          1232,
+          86
+        ],
+        "rn": [
+          "453b4aef41d173dfd2d658a35a28cdf8289f36548527b9d592bf64beccf85cb9",
+          1232,
+          87
+        ],
+        "ru": [
+          "2aa5fceaad4d89aaef07b5307d3f04190234647bb1adf4dd017fb73c5cb75120",
+          1232,
+          69
+        ],
+        "rw": [
+          "453b4aef41d173dfd2d658a35a28cdf8289f36548527b9d592bf64beccf85cb9",
+          1232,
+          87
+        ],
+        "sel": [
+          "cf20250402251659b7d6c29554fceaab6f582de1f44d12992463209b1c4c757b",
+          1232,
+          86
+        ],
+        "sn": [
+          "453b4aef41d173dfd2d658a35a28cdf8289f36548527b9d592bf64beccf85cb9",
+          1232,
+          87
+        ],
+        "sq": [
+          "6ac5fd671636460027927a051c33dd95546ce0f7f4d4460b15ca7dbc9086f1d8",
+          1232,
+          90
+        ],
+        "ss": [
+          "453b4aef41d173dfd2d658a35a28cdf8289f36548527b9d592bf64beccf85cb9",
+          1232,
+          87
+        ],
+        "st": [
+          "453b4aef41d173dfd2d658a35a28cdf8289f36548527b9d592bf64beccf85cb9",
+          1232,
+          87
+        ],
+        "sw": [
+          "453b4aef41d173dfd2d658a35a28cdf8289f36548527b9d592bf64beccf85cb9",
+          1232,
+          87
+        ],
+        "ts": [
+          "453b4aef41d173dfd2d658a35a28cdf8289f36548527b9d592bf64beccf85cb9",
+          1232,
+          87
+        ],
+        "uz": [
+          "453b4aef41d173dfd2d658a35a28cdf8289f36548527b9d592bf64beccf85cb9",
+          1232,
+          87
+        ],
+        "xh": [
+          "453b4aef41d173dfd2d658a35a28cdf8289f36548527b9d592bf64beccf85cb9",
+          1232,
+          87
+        ],
+        "za": [
+          "453b4aef41d173dfd2d658a35a28cdf8289f36548527b9d592bf64beccf85cb9",
+          1232,
+          87
+        ],
+        "zu": [
+          "453b4aef41d173dfd2d658a35a28cdf8289f36548527b9d592bf64beccf85cb9",
+          1232,
+          87
+        ]
+      },
+      "style": "normal",
+      "weight": 600
+    },
+    {
+      "defaultLanguage": "ko",
+      "family": "Nanum Gothic",
+      "name": "Nanum Gothic ExtraBold",
+      "samples": {
+        "aa": [
+          "cc5ca225551bdc30ecbd45fd01c9f733e58f4e7924315b5c27a51d7761d9a390",
+          564,
+          88
+        ],
+        "af": [
+          "1d6a70f5f6b024ec1ccfd368be04a2931b2da937c28459b080d9687fad65a562",
+          1232,
+          84
+        ],
+        "bem": [
+          "9f04d398f9ea1e12dbbd32c621d96ab04507025774dfa87fba3e7d79d765d8d5",
+          1232,
+          88
+        ],
+        "bg": [
+          "bc4d21299fa95fb244aa16c9cf40191b9b020174a800c3fc597f6907d4c9d40b",
+          1232,
+          66
+        ],
+        "bi": [
+          "a0a508c309b225cc4604fba09f9ddbba834cf97fa6a3c8983311607fe2136c9b",
+          1232,
+          90
+        ],
+        "fj": [
+          "9f04d398f9ea1e12dbbd32c621d96ab04507025774dfa87fba3e7d79d765d8d5",
+          1232,
+          88
+        ],
+        "gv": [
+          "247469b8ad2363bfa84861d3ecfb57f6b4867de248a8fb3338b286917701faee",
+          1232,
+          79
+        ],
+        "ho": [
+          "9f04d398f9ea1e12dbbd32c621d96ab04507025774dfa87fba3e7d79d765d8d5",
+          1232,
+          88
+        ],
+        "ia": [
+          "9f04d398f9ea1e12dbbd32c621d96ab04507025774dfa87fba3e7d79d765d8d5",
+          1232,
+          88
+        ],
+        "id": [
+          "603efc08464069e8a593581998565244e19433f23daf1ebf1f26c37c4d68aff5",
+          1232,
+          88
+        ],
+        "io": [
+          "9f04d398f9ea1e12dbbd32c621d96ab04507025774dfa87fba3e7d79d765d8d5",
+          1232,
+          88
+        ],
+        "kj": [
+          "9f04d398f9ea1e12dbbd32c621d96ab04507025774dfa87fba3e7d79d765d8d5",
+          1232,
+          88
+        ],
+        "ko": [
+          "18da7b2893db1b41e4b016f46b0aad80283f20e802e8fd5dbe94de0fa06cbee9",
+          1232,
+          87
+        ],
+        "kum": [
+          "d93d309a3be13335a17af8bcd301a71e8c1f48ff7ea94be7b47cbf3e9194093d",
+          1232,
+          86
+        ],
+        "kwm": [
+          "9f04d398f9ea1e12dbbd32c621d96ab04507025774dfa87fba3e7d79d765d8d5",
+          1232,
+          88
+        ],
+        "lg": [
+          "0660edaa3d5fa9f0e3cb390396abf3caed1b9a2298d44707928df07bbfe720fd",
+          1232,
+          88
+        ],
+        "mhr": [
+          "d93d309a3be13335a17af8bcd301a71e8c1f48ff7ea94be7b47cbf3e9194093d",
+          1232,
+          86
+        ],
+        "ms": [
+          "78e8a31aa1d5a8842e2e8e4131f866d31e12d60c7e539d2d3dbea5c5bdaf0641",
+          1232,
+          76
+        ],
+        "ng": [
+          "9f04d398f9ea1e12dbbd32c621d96ab04507025774dfa87fba3e7d79d765d8d5",
+          1232,
+          88
+        ],
+        "nr": [
+          "9f04d398f9ea1e12dbbd32c621d96ab04507025774dfa87fba3e7d79d765d8d5",
+          1232,
+          88
+        ],
+        "om": [
+          "9f04d398f9ea1e12dbbd32c621d96ab04507025774dfa87fba3e7d79d765d8d5",
+          1232,
+          88
+        ],
+        "os": [
+          "d93d309a3be13335a17af8bcd301a71e8c1f48ff7ea94be7b47cbf3e9194093d",
+          1232,
+          86
+        ],
+        "rn": [
+          "9f04d398f9ea1e12dbbd32c621d96ab04507025774dfa87fba3e7d79d765d8d5",
+          1232,
+          88
+        ],
+        "ru": [
+          "99e0b2f930bcebaf7f1b56ab0e16fa9f6ded43b848680eff620be69e80d3a013",
+          1232,
+          69
+        ],
+        "rw": [
+          "9f04d398f9ea1e12dbbd32c621d96ab04507025774dfa87fba3e7d79d765d8d5",
+          1232,
+          88
+        ],
+        "sel": [
+          "d93d309a3be13335a17af8bcd301a71e8c1f48ff7ea94be7b47cbf3e9194093d",
+          1232,
+          86
+        ],
+        "sn": [
+          "9f04d398f9ea1e12dbbd32c621d96ab04507025774dfa87fba3e7d79d765d8d5",
+          1232,
+          88
+        ],
+        "sq": [
+          "ac76541ba250efdb0ba25373ccd8f102185404b0bdabf133f5d7ebfffd1a302a",
+          1232,
+          90
+        ],
+        "ss": [
+          "9f04d398f9ea1e12dbbd32c621d96ab04507025774dfa87fba3e7d79d765d8d5",
+          1232,
+          88
+        ],
+        "st": [
+          "9f04d398f9ea1e12dbbd32c621d96ab04507025774dfa87fba3e7d79d765d8d5",
+          1232,
+          88
+        ],
+        "sw": [
+          "9f04d398f9ea1e12dbbd32c621d96ab04507025774dfa87fba3e7d79d765d8d5",
+          1232,
+          88
+        ],
+        "ts": [
+          "9f04d398f9ea1e12dbbd32c621d96ab04507025774dfa87fba3e7d79d765d8d5",
+          1232,
+          88
+        ],
+        "uz": [
+          "9f04d398f9ea1e12dbbd32c621d96ab04507025774dfa87fba3e7d79d765d8d5",
+          1232,
+          88
+        ],
+        "xh": [
+          "9f04d398f9ea1e12dbbd32c621d96ab04507025774dfa87fba3e7d79d765d8d5",
+          1232,
+          88
+        ],
+        "za": [
+          "9f04d398f9ea1e12dbbd32c621d96ab04507025774dfa87fba3e7d79d765d8d5",
+          1232,
+          88
+        ],
+        "zu": [
+          "9f04d398f9ea1e12dbbd32c621d96ab04507025774dfa87fba3e7d79d765d8d5",
+          1232,
+          88
+        ]
+      },
+      "style": "normal",
+      "weight": 700
+    }
+  ],
+  "package": "apple.nanum-gothic",
+  "previewKey": "12eb2f3249bcd843b8e62ee45874dcc51054635eafd1dfd99cf5f7031a1e843f",
+  "schema": 1
+}

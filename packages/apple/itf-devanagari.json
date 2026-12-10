@@ -1,0 +1,947 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "hi",
+      "family": "ITF Devanagari",
+      "name": "ITF Devanagari Light",
+      "samples": {
+        "anp": [
+          "fba1d8de66d230c12d34567d899555b86f27ca683ccbcbc94549cb4074a27f62",
+          1232,
+          94
+        ],
+        "bh": [
+          "fba1d8de66d230c12d34567d899555b86f27ca683ccbcbc94549cb4074a27f62",
+          1232,
+          94
+        ],
+        "bhb": [
+          "fba1d8de66d230c12d34567d899555b86f27ca683ccbcbc94549cb4074a27f62",
+          1232,
+          94
+        ],
+        "bho": [
+          "fba1d8de66d230c12d34567d899555b86f27ca683ccbcbc94549cb4074a27f62",
+          1232,
+          94
+        ],
+        "brx": [
+          "d5d87b35e8a047b5404cc9170350effafc87c27e472ad2643053708e1775e561",
+          1232,
+          93
+        ],
+        "doi": [
+          "a5a43c2e442b0e19f86774bf9d85ea99e9c5f1fca2207ce21e822519d2067033",
+          868,
+          106
+        ],
+        "hi": [
+          "c13dcb710e6c71ef0171c1c7fbbb4deae69c947991566418e7afe3211890e67f",
+          1050,
+          112
+        ],
+        "hif": [
+          "fba1d8de66d230c12d34567d899555b86f27ca683ccbcbc94549cb4074a27f62",
+          1232,
+          94
+        ],
+        "hne": [
+          "fba1d8de66d230c12d34567d899555b86f27ca683ccbcbc94549cb4074a27f62",
+          1232,
+          94
+        ],
+        "kok": [
+          "fba1d8de66d230c12d34567d899555b86f27ca683ccbcbc94549cb4074a27f62",
+          1232,
+          94
+        ],
+        "mag": [
+          "fba1d8de66d230c12d34567d899555b86f27ca683ccbcbc94549cb4074a27f62",
+          1232,
+          94
+        ],
+        "mai": [
+          "5e6dafc3948272284fe94487fb6bc75023126703685fe2bb4183864b525a1597",
+          649,
+          112
+        ],
+        "mr": [
+          "fea596b95631be47d14663489c41f3f457a337502a914ab81cbb5c14f2b59fd6",
+          917,
+          106
+        ],
+        "ne": [
+          "2c8d4b1efda9e931ef5aed0812164b54098b46c14fff7db03cef44c76c3c704d",
+          725,
+          112
+        ],
+        "raj": [
+          "fba1d8de66d230c12d34567d899555b86f27ca683ccbcbc94549cb4074a27f62",
+          1232,
+          94
+        ],
+        "sa": [
+          "af7dbc8c6dd62daccd59043b50d50bb83fd145bb6d5b1f061ac5ee1ca599e3cf",
+          851,
+          105
+        ],
+        "the": [
+          "fba1d8de66d230c12d34567d899555b86f27ca683ccbcbc94549cb4074a27f62",
+          1232,
+          94
+        ]
+      },
+      "style": "normal",
+      "weight": 300
+    },
+    {
+      "defaultLanguage": "hi",
+      "family": "ITF Devanagari",
+      "name": "ITF Devanagari Book",
+      "samples": {
+        "anp": [
+          "25e0864f6f115f2cdcfb9625860ed2c83971988fa3caa6afdc652a5e7fd96c6b",
+          1232,
+          96
+        ],
+        "bh": [
+          "25e0864f6f115f2cdcfb9625860ed2c83971988fa3caa6afdc652a5e7fd96c6b",
+          1232,
+          96
+        ],
+        "bhb": [
+          "25e0864f6f115f2cdcfb9625860ed2c83971988fa3caa6afdc652a5e7fd96c6b",
+          1232,
+          96
+        ],
+        "bho": [
+          "25e0864f6f115f2cdcfb9625860ed2c83971988fa3caa6afdc652a5e7fd96c6b",
+          1232,
+          96
+        ],
+        "brx": [
+          "4e7855546a051d7b7b61beb2b4a39138049a747819471039f1571db300336708",
+          1232,
+          94
+        ],
+        "doi": [
+          "7e8292a0abdfe6cadbf6fca8ef498f496ea3388f9f22522111f6dfcb3f1c9add",
+          880,
+          108
+        ],
+        "hi": [
+          "1f8b7085159cae8c235bccfe12b4214a8fc73fba1112e7eafd8e835679a404fc",
+          1065,
+          114
+        ],
+        "hif": [
+          "25e0864f6f115f2cdcfb9625860ed2c83971988fa3caa6afdc652a5e7fd96c6b",
+          1232,
+          96
+        ],
+        "hne": [
+          "25e0864f6f115f2cdcfb9625860ed2c83971988fa3caa6afdc652a5e7fd96c6b",
+          1232,
+          96
+        ],
+        "kok": [
+          "25e0864f6f115f2cdcfb9625860ed2c83971988fa3caa6afdc652a5e7fd96c6b",
+          1232,
+          96
+        ],
+        "mag": [
+          "25e0864f6f115f2cdcfb9625860ed2c83971988fa3caa6afdc652a5e7fd96c6b",
+          1232,
+          96
+        ],
+        "mai": [
+          "c55f822a8098aed331ac3f87968712c8c428d1a1f844f5ac3dd15f97822a27dd",
+          660,
+          114
+        ],
+        "mr": [
+          "31596d0f60e898382095fce843a95c500e51b4be44084071e9c4fc3839d9e358",
+          933,
+          109
+        ],
+        "ne": [
+          "1363fbd125d2f15c165729ac758885f26063fd18a5f40dab75cb673823241685",
+          736,
+          114
+        ],
+        "raj": [
+          "25e0864f6f115f2cdcfb9625860ed2c83971988fa3caa6afdc652a5e7fd96c6b",
+          1232,
+          96
+        ],
+        "sa": [
+          "1cb97155ed577bc45c4b26cf843db3fa009bcb61cfad32dc576c48ec0ccf3806",
+          864,
+          107
+        ],
+        "the": [
+          "25e0864f6f115f2cdcfb9625860ed2c83971988fa3caa6afdc652a5e7fd96c6b",
+          1232,
+          96
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "hi",
+      "family": "ITF Devanagari",
+      "name": "ITF Devanagari Medium",
+      "samples": {
+        "anp": [
+          "7218755605f9a53213159f5feb06aaae1075576a1afb38dcc543b63c0934363f",
+          1232,
+          96
+        ],
+        "bh": [
+          "7218755605f9a53213159f5feb06aaae1075576a1afb38dcc543b63c0934363f",
+          1232,
+          96
+        ],
+        "bhb": [
+          "7218755605f9a53213159f5feb06aaae1075576a1afb38dcc543b63c0934363f",
+          1232,
+          96
+        ],
+        "bho": [
+          "7218755605f9a53213159f5feb06aaae1075576a1afb38dcc543b63c0934363f",
+          1232,
+          96
+        ],
+        "brx": [
+          "447055d3912d595d92fb7725c90769cea806d44b84464cdcbf800e774a703478",
+          1232,
+          93
+        ],
+        "doi": [
+          "852a8b461124a09ee51a6c0247ffbf97cdbf7ff499adc4f6b393ae388b4ebc46",
+          900,
+          111
+        ],
+        "hi": [
+          "c14ed5921fc3d87b99c02f5dcd1b5a50a60c7bc20ff75f4111b7858eec208d82",
+          1083,
+          116
+        ],
+        "hif": [
+          "7218755605f9a53213159f5feb06aaae1075576a1afb38dcc543b63c0934363f",
+          1232,
+          96
+        ],
+        "hne": [
+          "7218755605f9a53213159f5feb06aaae1075576a1afb38dcc543b63c0934363f",
+          1232,
+          96
+        ],
+        "kok": [
+          "7218755605f9a53213159f5feb06aaae1075576a1afb38dcc543b63c0934363f",
+          1232,
+          96
+        ],
+        "mag": [
+          "7218755605f9a53213159f5feb06aaae1075576a1afb38dcc543b63c0934363f",
+          1232,
+          96
+        ],
+        "mai": [
+          "26a0e7c909b265f5cbfe28c1858d8d49419fde027aa1a4394d3b15737345ef0e",
+          669,
+          116
+        ],
+        "mr": [
+          "58d1c7467a64ed170ca3e32dd901e241a3efbdf8bd3310959ee621786441899e",
+          949,
+          110
+        ],
+        "ne": [
+          "4baf023f72ac1788ef818e70e5b095700c082ffb1b5d742bc9e0c70c2ecabbdc",
+          746,
+          116
+        ],
+        "raj": [
+          "7218755605f9a53213159f5feb06aaae1075576a1afb38dcc543b63c0934363f",
+          1232,
+          96
+        ],
+        "sa": [
+          "92255aaeab4e73738ede8fed4a35abc44b071ab36dd08d76c5ea51d221b23e57",
+          876,
+          108
+        ],
+        "the": [
+          "7218755605f9a53213159f5feb06aaae1075576a1afb38dcc543b63c0934363f",
+          1232,
+          96
+        ]
+      },
+      "style": "normal",
+      "weight": 500
+    },
+    {
+      "defaultLanguage": "hi",
+      "family": "ITF Devanagari",
+      "name": "ITF Devanagari Demi",
+      "samples": {
+        "anp": [
+          "ad1fe1ee902bc5b69d020bba00402ebb39a394f90498a50fb067eb090cb3f773",
+          1232,
+          97
+        ],
+        "bh": [
+          "ad1fe1ee902bc5b69d020bba00402ebb39a394f90498a50fb067eb090cb3f773",
+          1232,
+          97
+        ],
+        "bhb": [
+          "ad1fe1ee902bc5b69d020bba00402ebb39a394f90498a50fb067eb090cb3f773",
+          1232,
+          97
+        ],
+        "bho": [
+          "ad1fe1ee902bc5b69d020bba00402ebb39a394f90498a50fb067eb090cb3f773",
+          1232,
+          97
+        ],
+        "brx": [
+          "665f052d041dc06fb03e6956bca96a53d181f275bad3e4cbb964e495133fff65",
+          1232,
+          95
+        ],
+        "doi": [
+          "7084bb06c7c8664950c508a7acece21aa14053680368a0eb2f09d8e6647a0b7a",
+          917,
+          114
+        ],
+        "hi": [
+          "3b1210de887ae75e2832ae568c08370fe259a0fbac9ea93a3f23208c43e568a9",
+          1104,
+          118
+        ],
+        "hif": [
+          "ad1fe1ee902bc5b69d020bba00402ebb39a394f90498a50fb067eb090cb3f773",
+          1232,
+          97
+        ],
+        "hne": [
+          "ad1fe1ee902bc5b69d020bba00402ebb39a394f90498a50fb067eb090cb3f773",
+          1232,
+          97
+        ],
+        "kok": [
+          "ad1fe1ee902bc5b69d020bba00402ebb39a394f90498a50fb067eb090cb3f773",
+          1232,
+          97
+        ],
+        "mag": [
+          "ad1fe1ee902bc5b69d020bba00402ebb39a394f90498a50fb067eb090cb3f773",
+          1232,
+          97
+        ],
+        "mai": [
+          "b40579dc4fd0c24540286e9420a43c761ddb920ecf0ad7582bfc1384284e1bda",
+          682,
+          118
+        ],
+        "mr": [
+          "c251ef1fee1aa139fcf775fef868338debc406a7488e918d32433515c06e6931",
+          968,
+          113
+        ],
+        "ne": [
+          "205801c647aa25c592bb7c4f417e3ed95dcb51157225932350b958cdfba53c0b",
+          761,
+          118
+        ],
+        "raj": [
+          "ad1fe1ee902bc5b69d020bba00402ebb39a394f90498a50fb067eb090cb3f773",
+          1232,
+          97
+        ],
+        "sa": [
+          "437af48f2508fdb4146588c1cc3b4648aa5e0d733b16435f61604047861b910a",
+          895,
+          110
+        ],
+        "the": [
+          "ad1fe1ee902bc5b69d020bba00402ebb39a394f90498a50fb067eb090cb3f773",
+          1232,
+          97
+        ]
+      },
+      "style": "normal",
+      "weight": 600
+    },
+    {
+      "defaultLanguage": "hi",
+      "family": "ITF Devanagari",
+      "name": "ITF Devanagari Bold",
+      "samples": {
+        "anp": [
+          "c8e8b154fa87954ebb4c31efc0530170143a26285e9be560d6b06ab404b89ddb",
+          1232,
+          99
+        ],
+        "bh": [
+          "c8e8b154fa87954ebb4c31efc0530170143a26285e9be560d6b06ab404b89ddb",
+          1232,
+          99
+        ],
+        "bhb": [
+          "c8e8b154fa87954ebb4c31efc0530170143a26285e9be560d6b06ab404b89ddb",
+          1232,
+          99
+        ],
+        "bho": [
+          "c8e8b154fa87954ebb4c31efc0530170143a26285e9be560d6b06ab404b89ddb",
+          1232,
+          99
+        ],
+        "brx": [
+          "e7b3290296bc0b7a8301fc4ff77cf9f68f442d3eacd13e910d91e96e3821ec2b",
+          1232,
+          98
+        ],
+        "doi": [
+          "6ecc07044a4bacae80026bcb67389566309dfbb509f74376d55f1ba855113678",
+          935,
+          118
+        ],
+        "hi": [
+          "4ce0b344d3d4a4328adacd3c4adb43b7707f9cdd036c3a77f846cdf740248232",
+          1125,
+          121
+        ],
+        "hif": [
+          "c8e8b154fa87954ebb4c31efc0530170143a26285e9be560d6b06ab404b89ddb",
+          1232,
+          99
+        ],
+        "hne": [
+          "c8e8b154fa87954ebb4c31efc0530170143a26285e9be560d6b06ab404b89ddb",
+          1232,
+          99
+        ],
+        "kok": [
+          "c8e8b154fa87954ebb4c31efc0530170143a26285e9be560d6b06ab404b89ddb",
+          1232,
+          99
+        ],
+        "mag": [
+          "c8e8b154fa87954ebb4c31efc0530170143a26285e9be560d6b06ab404b89ddb",
+          1232,
+          99
+        ],
+        "mai": [
+          "e058eb316d1d44a246ccc4499486df9932fcc617d1d0c9862cf8f8f547b5983a",
+          691,
+          121
+        ],
+        "mr": [
+          "f6771b76c40eaff74a2a76a9745f4fad9fb50e10e7859987dc742ef5f6bac622",
+          982,
+          116
+        ],
+        "ne": [
+          "f9dab42f50dadbe51f62b5ccb3523b5cfd9373d2e1da6833aa92a0bf1e88af4b",
+          775,
+          121
+        ],
+        "raj": [
+          "c8e8b154fa87954ebb4c31efc0530170143a26285e9be560d6b06ab404b89ddb",
+          1232,
+          99
+        ],
+        "sa": [
+          "07c83ff28d0b86809a217ac5e16063b2241af0a15bcc773e02acf7a9844d04cc",
+          909,
+          112
+        ],
+        "the": [
+          "c8e8b154fa87954ebb4c31efc0530170143a26285e9be560d6b06ab404b89ddb",
+          1232,
+          99
+        ]
+      },
+      "style": "normal",
+      "weight": 700
+    },
+    {
+      "defaultLanguage": "hi",
+      "family": "ITF Devanagari Marathi",
+      "name": "ITF Devanagari Marathi Light",
+      "samples": {
+        "anp": [
+          "d20f54363a8070ae774fc54c547c20427f91685ce3d0a7ef6bb6e57e0474027f",
+          1232,
+          95
+        ],
+        "bh": [
+          "d20f54363a8070ae774fc54c547c20427f91685ce3d0a7ef6bb6e57e0474027f",
+          1232,
+          95
+        ],
+        "bhb": [
+          "d20f54363a8070ae774fc54c547c20427f91685ce3d0a7ef6bb6e57e0474027f",
+          1232,
+          95
+        ],
+        "bho": [
+          "d20f54363a8070ae774fc54c547c20427f91685ce3d0a7ef6bb6e57e0474027f",
+          1232,
+          95
+        ],
+        "brx": [
+          "d5d87b35e8a047b5404cc9170350effafc87c27e472ad2643053708e1775e561",
+          1232,
+          93
+        ],
+        "doi": [
+          "56565f23e4f7f3f4ced828786bd6853f9a7f87e4a30a80e379e4fde57fd49492",
+          865,
+          106
+        ],
+        "hi": [
+          "9b91a391ed72938021ba76e510ab27fac9a56df8ad7bcdf3b8fe0fa3ef2c9fa1",
+          1047,
+          112
+        ],
+        "hif": [
+          "d20f54363a8070ae774fc54c547c20427f91685ce3d0a7ef6bb6e57e0474027f",
+          1232,
+          95
+        ],
+        "hne": [
+          "d20f54363a8070ae774fc54c547c20427f91685ce3d0a7ef6bb6e57e0474027f",
+          1232,
+          95
+        ],
+        "kok": [
+          "d20f54363a8070ae774fc54c547c20427f91685ce3d0a7ef6bb6e57e0474027f",
+          1232,
+          95
+        ],
+        "mag": [
+          "d20f54363a8070ae774fc54c547c20427f91685ce3d0a7ef6bb6e57e0474027f",
+          1232,
+          95
+        ],
+        "mai": [
+          "5e6dafc3948272284fe94487fb6bc75023126703685fe2bb4183864b525a1597",
+          649,
+          112
+        ],
+        "mr": [
+          "7bda6f507e7ddecbb2cb93097459ab2aea7e055a1c3b1fbb28451de7e5e319bd",
+          911,
+          106
+        ],
+        "ne": [
+          "2c8d4b1efda9e931ef5aed0812164b54098b46c14fff7db03cef44c76c3c704d",
+          725,
+          112
+        ],
+        "raj": [
+          "d20f54363a8070ae774fc54c547c20427f91685ce3d0a7ef6bb6e57e0474027f",
+          1232,
+          95
+        ],
+        "sa": [
+          "22301cd56cd41500a27cdc4882b6ba17a420803c6034dae4ef310a0df825ec53",
+          848,
+          105
+        ],
+        "the": [
+          "d20f54363a8070ae774fc54c547c20427f91685ce3d0a7ef6bb6e57e0474027f",
+          1232,
+          95
+        ]
+      },
+      "style": "normal",
+      "weight": 300
+    },
+    {
+      "defaultLanguage": "hi",
+      "family": "ITF Devanagari Marathi",
+      "name": "ITF Devanagari Marathi Book",
+      "samples": {
+        "anp": [
+          "50e3ef750e43f5617008d906deffff6a5a90fbdfcb9123dffd4eb66a5278d019",
+          1232,
+          96
+        ],
+        "bh": [
+          "50e3ef750e43f5617008d906deffff6a5a90fbdfcb9123dffd4eb66a5278d019",
+          1232,
+          96
+        ],
+        "bhb": [
+          "50e3ef750e43f5617008d906deffff6a5a90fbdfcb9123dffd4eb66a5278d019",
+          1232,
+          96
+        ],
+        "bho": [
+          "50e3ef750e43f5617008d906deffff6a5a90fbdfcb9123dffd4eb66a5278d019",
+          1232,
+          96
+        ],
+        "brx": [
+          "4e7855546a051d7b7b61beb2b4a39138049a747819471039f1571db300336708",
+          1232,
+          94
+        ],
+        "doi": [
+          "6e917eb689863209187acba1002b860b802cb5c25d8ab7b9313d32a2a66da884",
+          878,
+          108
+        ],
+        "hi": [
+          "f998dbfcc65fae78616e982684e59d669732499d2cb652aac929827eaddc3df0",
+          1063,
+          114
+        ],
+        "hif": [
+          "50e3ef750e43f5617008d906deffff6a5a90fbdfcb9123dffd4eb66a5278d019",
+          1232,
+          96
+        ],
+        "hne": [
+          "50e3ef750e43f5617008d906deffff6a5a90fbdfcb9123dffd4eb66a5278d019",
+          1232,
+          96
+        ],
+        "kok": [
+          "50e3ef750e43f5617008d906deffff6a5a90fbdfcb9123dffd4eb66a5278d019",
+          1232,
+          96
+        ],
+        "mag": [
+          "50e3ef750e43f5617008d906deffff6a5a90fbdfcb9123dffd4eb66a5278d019",
+          1232,
+          96
+        ],
+        "mai": [
+          "c55f822a8098aed331ac3f87968712c8c428d1a1f844f5ac3dd15f97822a27dd",
+          660,
+          114
+        ],
+        "mr": [
+          "8cf6663c07b2756c5e99cf4debe61ae351fbd84aeadaf31775ce9f216c69178e",
+          928,
+          109
+        ],
+        "ne": [
+          "1363fbd125d2f15c165729ac758885f26063fd18a5f40dab75cb673823241685",
+          736,
+          114
+        ],
+        "raj": [
+          "50e3ef750e43f5617008d906deffff6a5a90fbdfcb9123dffd4eb66a5278d019",
+          1232,
+          96
+        ],
+        "sa": [
+          "defe555e56d6fb111851efa425243f6851d20834fca12a5d1ec454febea58062",
+          861,
+          107
+        ],
+        "the": [
+          "50e3ef750e43f5617008d906deffff6a5a90fbdfcb9123dffd4eb66a5278d019",
+          1232,
+          96
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "hi",
+      "family": "ITF Devanagari Marathi",
+      "name": "ITF Devanagari Marathi Medium",
+      "samples": {
+        "anp": [
+          "111bd0038180556a2b06c68c6c22c5afdc8441afdb7a1d77f15abc3e66899019",
+          1232,
+          96
+        ],
+        "bh": [
+          "111bd0038180556a2b06c68c6c22c5afdc8441afdb7a1d77f15abc3e66899019",
+          1232,
+          96
+        ],
+        "bhb": [
+          "111bd0038180556a2b06c68c6c22c5afdc8441afdb7a1d77f15abc3e66899019",
+          1232,
+          96
+        ],
+        "bho": [
+          "111bd0038180556a2b06c68c6c22c5afdc8441afdb7a1d77f15abc3e66899019",
+          1232,
+          96
+        ],
+        "brx": [
+          "447055d3912d595d92fb7725c90769cea806d44b84464cdcbf800e774a703478",
+          1232,
+          93
+        ],
+        "doi": [
+          "563315d6a3b059432327de0a1c0ae489e78a08d74892c87c4d19564f2cd68729",
+          898,
+          111
+        ],
+        "hi": [
+          "ecc2e73340100985dce00fcb6a3545f5f3dc6dd1159b0ae81aad3d219fbda1be",
+          1081,
+          116
+        ],
+        "hif": [
+          "111bd0038180556a2b06c68c6c22c5afdc8441afdb7a1d77f15abc3e66899019",
+          1232,
+          96
+        ],
+        "hne": [
+          "111bd0038180556a2b06c68c6c22c5afdc8441afdb7a1d77f15abc3e66899019",
+          1232,
+          96
+        ],
+        "kok": [
+          "111bd0038180556a2b06c68c6c22c5afdc8441afdb7a1d77f15abc3e66899019",
+          1232,
+          96
+        ],
+        "mag": [
+          "111bd0038180556a2b06c68c6c22c5afdc8441afdb7a1d77f15abc3e66899019",
+          1232,
+          96
+        ],
+        "mai": [
+          "26a0e7c909b265f5cbfe28c1858d8d49419fde027aa1a4394d3b15737345ef0e",
+          669,
+          116
+        ],
+        "mr": [
+          "3a739641035c43023149b94c45207e869780fa8bd7876b064f8da80d1eddd7d4",
+          944,
+          110
+        ],
+        "ne": [
+          "4baf023f72ac1788ef818e70e5b095700c082ffb1b5d742bc9e0c70c2ecabbdc",
+          746,
+          116
+        ],
+        "raj": [
+          "111bd0038180556a2b06c68c6c22c5afdc8441afdb7a1d77f15abc3e66899019",
+          1232,
+          96
+        ],
+        "sa": [
+          "8d528e49fbd9177bf00e2fcba6b9fb4858633c7d1f41ef5062183026dc23d7f3",
+          873,
+          108
+        ],
+        "the": [
+          "111bd0038180556a2b06c68c6c22c5afdc8441afdb7a1d77f15abc3e66899019",
+          1232,
+          96
+        ]
+      },
+      "style": "normal",
+      "weight": 500
+    },
+    {
+      "defaultLanguage": "hi",
+      "family": "ITF Devanagari Marathi",
+      "name": "ITF Devanagari Marathi Demi",
+      "samples": {
+        "anp": [
+          "3a1adf4b780af6b9168267de55eb396f640bc2776438cafee0f9a1afe7c2dcf7",
+          1232,
+          97
+        ],
+        "bh": [
+          "3a1adf4b780af6b9168267de55eb396f640bc2776438cafee0f9a1afe7c2dcf7",
+          1232,
+          97
+        ],
+        "bhb": [
+          "3a1adf4b780af6b9168267de55eb396f640bc2776438cafee0f9a1afe7c2dcf7",
+          1232,
+          97
+        ],
+        "bho": [
+          "3a1adf4b780af6b9168267de55eb396f640bc2776438cafee0f9a1afe7c2dcf7",
+          1232,
+          97
+        ],
+        "brx": [
+          "665f052d041dc06fb03e6956bca96a53d181f275bad3e4cbb964e495133fff65",
+          1232,
+          95
+        ],
+        "doi": [
+          "78f72b782990f78d976ee29484480903557385ae952bdd3c827156673641b8bf",
+          915,
+          114
+        ],
+        "hi": [
+          "bccef0de684a2a5cd2281ad7d6683d13157c7b698e5503207dbfa1af63845c21",
+          1102,
+          118
+        ],
+        "hif": [
+          "3a1adf4b780af6b9168267de55eb396f640bc2776438cafee0f9a1afe7c2dcf7",
+          1232,
+          97
+        ],
+        "hne": [
+          "3a1adf4b780af6b9168267de55eb396f640bc2776438cafee0f9a1afe7c2dcf7",
+          1232,
+          97
+        ],
+        "kok": [
+          "3a1adf4b780af6b9168267de55eb396f640bc2776438cafee0f9a1afe7c2dcf7",
+          1232,
+          97
+        ],
+        "mag": [
+          "3a1adf4b780af6b9168267de55eb396f640bc2776438cafee0f9a1afe7c2dcf7",
+          1232,
+          97
+        ],
+        "mai": [
+          "b40579dc4fd0c24540286e9420a43c761ddb920ecf0ad7582bfc1384284e1bda",
+          682,
+          118
+        ],
+        "mr": [
+          "15c0ce63b4c3c3e597a62d6dc639c499354449e12d48d475f00d13fcf5899750",
+          963,
+          113
+        ],
+        "ne": [
+          "205801c647aa25c592bb7c4f417e3ed95dcb51157225932350b958cdfba53c0b",
+          761,
+          118
+        ],
+        "raj": [
+          "3a1adf4b780af6b9168267de55eb396f640bc2776438cafee0f9a1afe7c2dcf7",
+          1232,
+          97
+        ],
+        "sa": [
+          "878ee673f4237f9b5f5a6b97db83067dc129b12722d0dca0a9cf565fadc4682e",
+          892,
+          110
+        ],
+        "the": [
+          "3a1adf4b780af6b9168267de55eb396f640bc2776438cafee0f9a1afe7c2dcf7",
+          1232,
+          97
+        ]
+      },
+      "style": "normal",
+      "weight": 600
+    },
+    {
+      "defaultLanguage": "hi",
+      "family": "ITF Devanagari Marathi",
+      "name": "ITF Devanagari Marathi Bold",
+      "samples": {
+        "anp": [
+          "8d00e536278385ed7dfee4152fcb01170f1055d21ebde017099e253b99bf7c7a",
+          1232,
+          99
+        ],
+        "bh": [
+          "8d00e536278385ed7dfee4152fcb01170f1055d21ebde017099e253b99bf7c7a",
+          1232,
+          99
+        ],
+        "bhb": [
+          "8d00e536278385ed7dfee4152fcb01170f1055d21ebde017099e253b99bf7c7a",
+          1232,
+          99
+        ],
+        "bho": [
+          "8d00e536278385ed7dfee4152fcb01170f1055d21ebde017099e253b99bf7c7a",
+          1232,
+          99
+        ],
+        "brx": [
+          "e7b3290296bc0b7a8301fc4ff77cf9f68f442d3eacd13e910d91e96e3821ec2b",
+          1232,
+          98
+        ],
+        "doi": [
+          "ecf4fb680a1911d1c89631832f4d4b9273626ee427e3108d2e3009df558fe8bb",
+          933,
+          118
+        ],
+        "hi": [
+          "a926808836db7ca025a0e75a49a8ce2b12975d0ebe016aede1d74963a390e1ab",
+          1123,
+          121
+        ],
+        "hif": [
+          "8d00e536278385ed7dfee4152fcb01170f1055d21ebde017099e253b99bf7c7a",
+          1232,
+          99
+        ],
+        "hne": [
+          "8d00e536278385ed7dfee4152fcb01170f1055d21ebde017099e253b99bf7c7a",
+          1232,
+          99
+        ],
+        "kok": [
+          "8d00e536278385ed7dfee4152fcb01170f1055d21ebde017099e253b99bf7c7a",
+          1232,
+          99
+        ],
+        "mag": [
+          "8d00e536278385ed7dfee4152fcb01170f1055d21ebde017099e253b99bf7c7a",
+          1232,
+          99
+        ],
+        "mai": [
+          "e058eb316d1d44a246ccc4499486df9932fcc617d1d0c9862cf8f8f547b5983a",
+          691,
+          121
+        ],
+        "mr": [
+          "5b0fb38cd1f00e4d213f8c58608e855e2a7664d965dc358e831ec5969449a0c6",
+          978,
+          116
+        ],
+        "ne": [
+          "f9dab42f50dadbe51f62b5ccb3523b5cfd9373d2e1da6833aa92a0bf1e88af4b",
+          775,
+          121
+        ],
+        "raj": [
+          "8d00e536278385ed7dfee4152fcb01170f1055d21ebde017099e253b99bf7c7a",
+          1232,
+          99
+        ],
+        "sa": [
+          "7010e47cf0f20e8091f1f18651c6fe959eae63f4712dc6b1c6875737258dec1a",
+          907,
+          112
+        ],
+        "the": [
+          "8d00e536278385ed7dfee4152fcb01170f1055d21ebde017099e253b99bf7c7a",
+          1232,
+          99
+        ]
+      },
+      "style": "normal",
+      "weight": 700
+    }
+  ],
+  "package": "apple.itf-devanagari",
+  "previewKey": "54adb504f402f184b78962d99658bb03a54715f12b5dd4460f84385c73a88eae",
+  "schema": 1
+}

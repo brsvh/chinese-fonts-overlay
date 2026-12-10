@@ -1,0 +1,36 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "unknown",
+      "family": ".AlFirat PUA",
+      "name": ".AlFirat PUA Regular",
+      "samples": {
+        "unknown": [
+          "8d593152e091a18ac9a076825242c6ed2f0417555e6693860844c7026ae4aa9e",
+          256,
+          64,
+          12
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "Al Firat",
+      "name": "Al Firat Regular",
+      "samples": {
+        "ar": [
+          "5c51decdfad7b888b63e253c7e16b787bbbb4c5d5fa1cfa67251cf99f6be8bbc",
+          485,
+          93
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    }
+  ],
+  "package": "apple.al-firat",
+  "previewKey": "624f5e62685d242cf9aed9469e4265d62a9e9dfc224adddf43fe717464a67708",
+  "schema": 1
+}

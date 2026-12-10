@@ -1,0 +1,36 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "unknown",
+      "family": ".Raya PUA",
+      "name": ".Raya PUA Regular",
+      "samples": {
+        "unknown": [
+          "a2aed7baf0ca2b122292c543deb2d91a7906ccfd3922e19a610e5a899a06b4e8",
+          246,
+          62,
+          12
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "Raya",
+      "name": "Raya Regular",
+      "samples": {
+        "ar": [
+          "e76f5ec8efa9a76b06becff31daf2ecf6130d5cbb640bb7cbbd5e81e40834362",
+          686,
+          93
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    }
+  ],
+  "package": "apple.raya",
+  "previewKey": "5e4cb18f8bac19c02f0f98e6359cbd86e970ad08d0e51b0eddf73181ef858016",
+  "schema": 1
+}

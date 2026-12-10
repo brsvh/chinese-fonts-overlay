@@ -1,0 +1,65 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "unknown",
+      "family": ".Zawra PUA",
+      "name": ".Zawra PUA Bold",
+      "samples": {
+        "unknown": [
+          "aea57686fb2ae424c8fc49acd33034a441f77cc493a2688ff981918adf7c00ba",
+          265,
+          62,
+          12
+        ]
+      },
+      "style": "normal",
+      "weight": 700
+    },
+    {
+      "defaultLanguage": "unknown",
+      "family": ".Zawra PUA",
+      "name": ".Zawra PUA Heavy",
+      "samples": {
+        "unknown": [
+          "d882a87ea0a63d54d60b90e7d5d25e6392fec1b2c3d7031d1f050e1c81bd78c4",
+          292,
+          66,
+          12
+        ]
+      },
+      "style": "normal",
+      "weight": 900
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "Zawra",
+      "name": "Zawra Bold",
+      "samples": {
+        "ar": [
+          "63455fff93245dac2e8ce0dad2896275605c7f97d22ca4d51cfd57ac2960691a",
+          494,
+          100
+        ]
+      },
+      "style": "normal",
+      "weight": 700
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "Zawra",
+      "name": "Zawra Heavy",
+      "samples": {
+        "ar": [
+          "538053dd2c2fd908e183eb0bc266ba71cc1a0e8939690e774181eda73973702a",
+          557,
+          101
+        ]
+      },
+      "style": "normal",
+      "weight": 900
+    }
+  ],
+  "package": "apple.zawra",
+  "previewKey": "3e312ac9e9114b46e6ede6ee2ca752588915363e24017bd0845714b5bf3ba1d8",
+  "schema": 1
+}

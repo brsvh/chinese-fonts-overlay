@@ -1,0 +1,45 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "he",
+      "family": "Corsiva Hebrew",
+      "name": "Corsiva Hebrew Bold",
+      "samples": {
+        "he": [
+          "6dc935f9382fed4383563212d82dba328171b3a3a3da0af40b458794ac790d0b",
+          1232,
+          79
+        ],
+        "yi": [
+          "21b1708c514825ff712a6cfeacdea2cb5733742dd22752e88c93f1c2fee3b8ee",
+          1025,
+          87
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "he",
+      "family": "Corsiva Hebrew",
+      "name": "Corsiva Hebrew Regular",
+      "samples": {
+        "he": [
+          "f4f733b5ba1e1feea2965ced3d023c380692e99b65668a76db9b86634aa99d42",
+          1232,
+          86
+        ],
+        "yi": [
+          "b1227f4c5f15fa9dc5cd71566a17fc276a8548ee733ab2a7445826b848e5de9a",
+          874,
+          86
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    }
+  ],
+  "package": "apple.corsiva-hebrew",
+  "previewKey": "a081a82a0f638c8514995a4c42db9c8a5b1f28cb86038f31aed66ace5dd92804",
+  "schema": 1
+}

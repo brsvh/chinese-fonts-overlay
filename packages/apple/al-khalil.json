@@ -1,0 +1,65 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "unknown",
+      "family": ".AlKhalil PUA",
+      "name": ".AlKhalil PUA Regular",
+      "samples": {
+        "unknown": [
+          "1486451c716a192b22b0ea6c43d328a8f55ac13632b8422e7ca5dd8715ecac9c",
+          322,
+          69,
+          12
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "unknown",
+      "family": ".AlKhalil PUA",
+      "name": ".AlKhalil PUA Bold",
+      "samples": {
+        "unknown": [
+          "3e56eeebc2a3f520b1d858fe7e80291cc04ccdac17d5071ec7133479f7035748",
+          245,
+          60,
+          12
+        ]
+      },
+      "style": "normal",
+      "weight": 700
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "Al Khalil",
+      "name": "Al Khalil Regular",
+      "samples": {
+        "ar": [
+          "bae4eb2346e1b6ee92e91de09d00e0464354f8ecc91569884a87cc4dfa9598ea",
+          606,
+          104
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "Al Khalil",
+      "name": "Al Khalil Bold",
+      "samples": {
+        "ar": [
+          "1a51f5e80036ebebff618d4d9c2b72ce192d5faeaa1a57fafd0b6958cd8e996a",
+          655,
+          100
+        ]
+      },
+      "style": "normal",
+      "weight": 700
+    }
+  ],
+  "package": "apple.al-khalil",
+  "previewKey": "e3e5b545e9d90dacae8707111b7ce966a66490b90b46392b26f4758fa6dd9d94",
+  "schema": 1
+}

@@ -1,0 +1,65 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "unknown",
+      "family": ".Basra PUA",
+      "name": ".Basra PUA Regular",
+      "samples": {
+        "unknown": [
+          "d882a87ea0a63d54d60b90e7d5d25e6392fec1b2c3d7031d1f050e1c81bd78c4",
+          292,
+          66,
+          12
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "unknown",
+      "family": ".Basra PUA",
+      "name": ".Basra PUA Bold",
+      "samples": {
+        "unknown": [
+          "a767b53790a2a6d788d08212c5f75affa87303d7712769468d0e6e24b98a7e79",
+          292,
+          66,
+          12
+        ]
+      },
+      "style": "normal",
+      "weight": 700
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "Basra",
+      "name": "Basra Regular",
+      "samples": {
+        "ar": [
+          "737b1e5b3fcc17aadd4185c02ed92428cb235469473758a74348524f7b78e5ec",
+          640,
+          114
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "Basra",
+      "name": "Basra Bold",
+      "samples": {
+        "ar": [
+          "b9ff79ec00e503718e33635ea334ec397d7e970334ab6f69d3555ec33ec7837e",
+          699,
+          117
+        ]
+      },
+      "style": "normal",
+      "weight": 700
+    }
+  ],
+  "package": "apple.basra",
+  "previewKey": "b8983d729e80f8e8fb91aa0cca55e6d3ae59c5e2b3a5626702bfe868c236655c",
+  "schema": 1
+}

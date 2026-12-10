@@ -1,0 +1,63 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "hy",
+      "family": "Mshtakan",
+      "name": "Mshtakan Oblique",
+      "samples": {
+        "hy": [
+          "498646491569c6b8ba14ec597070bc512b6bb7ac0bd24dfb478c4a982e13eece",
+          1232,
+          83
+        ]
+      },
+      "style": "italic",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "hy",
+      "family": "Mshtakan",
+      "name": "Mshtakan Regular",
+      "samples": {
+        "hy": [
+          "6a9a64d46f04d680ee5a16422bc57520aec88bcd99e3cf7e2354ba5880438c0a",
+          1232,
+          83
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "hy",
+      "family": "Mshtakan",
+      "name": "Mshtakan BoldOblique",
+      "samples": {
+        "hy": [
+          "09a37dd494eedf36f0f4b79b3455434b8a3ed86e3e408427b863f62c2b2d10b5",
+          1232,
+          83
+        ]
+      },
+      "style": "italic",
+      "weight": 700
+    },
+    {
+      "defaultLanguage": "hy",
+      "family": "Mshtakan",
+      "name": "Mshtakan Bold",
+      "samples": {
+        "hy": [
+          "bfaf62baa0f108d88df929922939392c6528a82218341292c63b58311f1430e3",
+          1232,
+          83
+        ]
+      },
+      "style": "normal",
+      "weight": 700
+    }
+  ],
+  "package": "apple.mshtakan",
+  "previewKey": "a718cca2fc93ee2eb347b3eb7149679f5da42c4fbe86b408931f350ea853d5bf",
+  "schema": 1
+}

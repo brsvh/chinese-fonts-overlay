@@ -1,0 +1,91 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "gu",
+      "family": "Sama Gujarati",
+      "name": "Sama Gujarati Book",
+      "samples": {
+        "gu": [
+          "99ece48f778fc27f90dead405cb09d26f491c897162f95076ab25c4674fc06c5",
+          1004,
+          116
+        ]
+      },
+      "style": "normal",
+      "weight": 350
+    },
+    {
+      "defaultLanguage": "gu",
+      "family": "Sama Gujarati",
+      "name": "Sama Gujarati Regular",
+      "samples": {
+        "gu": [
+          "84a9bcdda558239a681dfe1d3c7e6673c09275a190ad4f1a65aaaca9f4170f63",
+          1004,
+          119
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "gu",
+      "family": "Sama Gujarati",
+      "name": "Sama Gujarati Medium",
+      "samples": {
+        "gu": [
+          "c056592a6cb1d8a4833f4052fb6225244c6d934b6e281c220f8169fc320b7908",
+          1010,
+          121
+        ]
+      },
+      "style": "normal",
+      "weight": 500
+    },
+    {
+      "defaultLanguage": "gu",
+      "family": "Sama Gujarati",
+      "name": "Sama Gujarati SemiBold",
+      "samples": {
+        "gu": [
+          "cf2708491a7daed194c904685637bfa9b13f8bc28d679b2ef35947dfcb531d56",
+          1019,
+          123
+        ]
+      },
+      "style": "normal",
+      "weight": 600
+    },
+    {
+      "defaultLanguage": "gu",
+      "family": "Sama Gujarati",
+      "name": "Sama Gujarati Bold",
+      "samples": {
+        "gu": [
+          "498941d324743ed36d182e0aa166b8aa8ba7d83efb6bf7ccc86feb8932274250",
+          1022,
+          126
+        ]
+      },
+      "style": "normal",
+      "weight": 700
+    },
+    {
+      "defaultLanguage": "gu",
+      "family": "Sama Gujarati",
+      "name": "Sama Gujarati ExtraBold",
+      "samples": {
+        "gu": [
+          "9efe18aa5ad7fc204e7278b833acdc29dea89f8d6c4c7ac56fe276d4fb41f1f8",
+          1036,
+          129
+        ]
+      },
+      "style": "normal",
+      "weight": 800
+    }
+  ],
+  "package": "apple.sama-gujarati",
+  "previewKey": "2ee97015d5cff3240f6575b81a990edc96e73c16fafa389cc20f384b88e17d05",
+  "schema": 1
+}

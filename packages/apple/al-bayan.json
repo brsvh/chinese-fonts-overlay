@@ -1,0 +1,71 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": null,
+      "family": ".Al Bayan PUA",
+      "name": ".Al Bayan PUA Plain",
+      "samples": {},
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": null,
+      "family": ".Al Bayan PUA",
+      "name": ".Al Bayan PUA Bold",
+      "samples": {},
+      "style": "normal",
+      "weight": 700
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "Al Bayan",
+      "name": "Al Bayan Plain",
+      "samples": {
+        "ar": [
+          "fcca68332d3488fdd0e4cb2113eca7789d6c316a53c28e671b0571978d866f0d",
+          613,
+          96
+        ],
+        "az-ir": [
+          "b57b3be5554d97fa41f1d1b7fe988caf264dba17fcf331006fe6093a1bc02c7e",
+          1065,
+          97
+        ],
+        "fa": [
+          "1ae8f2e90e70c8eb0301bd6de70ff9952be864c9b7c19bd20c2b9de007bffd6f",
+          1232,
+          103
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "Al Bayan",
+      "name": "Al Bayan Bold",
+      "samples": {
+        "ar": [
+          "eb8ea98cdda9f9a820228a42d88714702c70ee85bf5a6875a114d0dc3bca8347",
+          643,
+          101
+        ],
+        "az-ir": [
+          "4026f5c178a61fe9dcb654f8b6c79b8e71be1260e381c4c7ff9c5522f4424639",
+          1068,
+          99
+        ],
+        "fa": [
+          "d165ee9dca59d8cb8c6b9948fe3cf80554e0208b91160fc91258ddfd13e98cf5",
+          1232,
+          98
+        ]
+      },
+      "style": "normal",
+      "weight": 700
+    }
+  ],
+  "package": "apple.al-bayan",
+  "previewKey": "ea64cd9b253e713be023d6676f18878f9b5317639364645faecb01ec9a3f4410",
+  "schema": 1
+}

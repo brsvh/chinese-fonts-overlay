@@ -1,0 +1,45 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "he",
+      "family": "Raanana",
+      "name": "Raanana Bold",
+      "samples": {
+        "he": [
+          "a474d1b2826dc0df1357eb032b43d4287fdd8d04d5e8216c303d2acaa07b1470",
+          1232,
+          81
+        ],
+        "yi": [
+          "0a27a0da14744eae8168aac09b586c6a3bc44cf86ecc904ac645db23e2f2aea3",
+          1062,
+          91
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "he",
+      "family": "Raanana",
+      "name": "Raanana Regular",
+      "samples": {
+        "he": [
+          "7c3cbb8101dd7390d837654ccc4886f149aa035d3509c67cb3d787ad70dc5503",
+          1232,
+          81
+        ],
+        "yi": [
+          "feede8ff94d390499b950d7dd86f9210f8874d66426500774902eff07b915295",
+          1022,
+          89
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    }
+  ],
+  "package": "apple.raanana",
+  "previewKey": "c43c010fcb2935473efba2687dbddf38c0dbac2e0576d5176b7f848f1bbf6574",
+  "schema": 1
+}

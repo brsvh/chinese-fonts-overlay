@@ -1,0 +1,1555 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "ar",
+      "family": "SF Arabic",
+      "name": "SF Arabic Ultralight",
+      "samples": {
+        "ar": [
+          "b2230cf9a1be81d2c8e0576dce58f5f1d1dbc548d505e775d5c0242fc13e53e8",
+          734,
+          106
+        ],
+        "az-ir": [
+          "612e89630c2ce531deedad49af1eef7c44aefb9a78d25f99b6c22afa4beac789",
+          1232,
+          103
+        ],
+        "ckb": [
+          "c2731322c2433d26c5ea7702a132c361a7f7986a38c3460f5b0cc0571a38780e",
+          1232,
+          105
+        ],
+        "fa": [
+          "f40dba3c3073821692f44a5ea9fedaf8713e4579b7d93be8dbcc3efb9962048d",
+          1232,
+          88
+        ],
+        "ks": [
+          "d8b608f48c160f59069731e30ce8e6997e19d7c448905ca9822292782cabaa73",
+          1232,
+          108,
+          1
+        ],
+        "ku-iq": [
+          "c2731322c2433d26c5ea7702a132c361a7f7986a38c3460f5b0cc0571a38780e",
+          1232,
+          105
+        ],
+        "ku-ir": [
+          "c2731322c2433d26c5ea7702a132c361a7f7986a38c3460f5b0cc0571a38780e",
+          1232,
+          105
+        ],
+        "lah": [
+          "7fbda8e971e09ab09373cf152ae5b02c8f8d60410e41d370b7156c712b24b777",
+          1232,
+          108
+        ],
+        "ota": [
+          "d5b0c276702e283f7ef9ed5aae6e7abef782701f50f2841b1d1fe68597b4b1cc",
+          1232,
+          97
+        ],
+        "pa-pk": [
+          "7fbda8e971e09ab09373cf152ae5b02c8f8d60410e41d370b7156c712b24b777",
+          1232,
+          108,
+          1
+        ],
+        "ps-af": [
+          "0e37874df4b87a6d8c04dca6df7a56f7162266f0ef74f0d81da793cc13d94d1e",
+          1232,
+          104
+        ],
+        "ps-pk": [
+          "ae2b6b2f32b437183168fb4a04a0f6602fc6af3dc2da190a51d7ff12cc8b2239",
+          1232,
+          103
+        ],
+        "sd": [
+          "edca21c7e5344eacd3774087c2b12923474d47f4ef3ad4884d81ede477313b7e",
+          555,
+          102
+        ],
+        "ug": [
+          "eae0e1f2da0a7c7d3a57236a311fedba0b269c3615548e05365ec5c4e8be750f",
+          1232,
+          100
+        ],
+        "ur": [
+          "aef2f04785f19a63f2ce16b1ff4e807908dc7e6759cff54c388d123bac6e5125",
+          1150,
+          97
+        ]
+      },
+      "style": "normal",
+      "weight": 1
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "SF Arabic",
+      "name": "SF Arabic Thin",
+      "samples": {
+        "ar": [
+          "2e3b3d40b25cfbc0de9aa0545970982bf77d5661d38c03d9bea97b431a4804ab",
+          747,
+          105
+        ],
+        "az-ir": [
+          "a4631af04f775c38052343601ae7447ac2f19235e0617511c7860c330a859f19",
+          1232,
+          102
+        ],
+        "ckb": [
+          "396427631bdb4c50abefef2e61e9134eeb54ac02019514d895be7e3fc45efa77",
+          1231,
+          105
+        ],
+        "fa": [
+          "449745d6e193e481f54e91e54a474ec4548322d6e2ff0efccc15918b9b3fd96c",
+          1232,
+          86
+        ],
+        "ks": [
+          "7e357c08d7b1c353adcf6a47add16ff76776f57e0057e836c5efb14fc20d39ce",
+          1232,
+          107,
+          1
+        ],
+        "ku-iq": [
+          "396427631bdb4c50abefef2e61e9134eeb54ac02019514d895be7e3fc45efa77",
+          1231,
+          105
+        ],
+        "ku-ir": [
+          "396427631bdb4c50abefef2e61e9134eeb54ac02019514d895be7e3fc45efa77",
+          1231,
+          105
+        ],
+        "lah": [
+          "8d6295b19f5c07a16221bbee23a75540283d966de377527028184814323a7646",
+          1228,
+          107
+        ],
+        "ota": [
+          "b2bc1f33689c0841063b3866828ba266e685246f23c8615e6ab21eccfcffd3bd",
+          1232,
+          100
+        ],
+        "pa-pk": [
+          "8d6295b19f5c07a16221bbee23a75540283d966de377527028184814323a7646",
+          1228,
+          107,
+          1
+        ],
+        "ps-af": [
+          "32b4cf703ae9deffe89259c1fc8ffe35e367d833f4d3dcf2305c60ba1db6fa35",
+          1232,
+          103
+        ],
+        "ps-pk": [
+          "d9fdd6a743312b28f3347bf5b43f076f0333d6cca1cb5cf095b94a70634d791a",
+          1232,
+          102
+        ],
+        "sd": [
+          "51334fee5ac521cd68fa90e884395527bf118d7939b33118f02b03b31e6e136f",
+          565,
+          102
+        ],
+        "ug": [
+          "60d0ddfd7ba3f3a4fcb1acdd94bb02fe21bd1016ec21faee736e296a5f9f3299",
+          1232,
+          100
+        ],
+        "ur": [
+          "12f376b3077a468870945d88b4ec62f1fbae9335e50894a86659583c5932ddbb",
+          1167,
+          97
+        ]
+      },
+      "style": "normal",
+      "weight": 100.75
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "SF Arabic",
+      "name": "SF Arabic Light",
+      "samples": {
+        "ar": [
+          "6c0fce92d4b28175e4077ebf93eefa159eba296eddf8cf631a47815e577faa11",
+          773,
+          105
+        ],
+        "az-ir": [
+          "90e2fbdd3f3337a616dc1ed05a497296ec93495088cb4dc5c38b5ed28706f16d",
+          1232,
+          102
+        ],
+        "ckb": [
+          "822c03345a4440c4666ba6b05b23d32e29fe5a97fcbebe6edb4ebf1ba6e03810",
+          1232,
+          104
+        ],
+        "fa": [
+          "00028c789888cc9fdfd6041516047012bf108a39fe0a4123ffb84a02b7460da0",
+          1232,
+          85
+        ],
+        "ks": [
+          "951ee8d30e3c3d721b0ded7d14c0b17020ad133c808e9fdd55d987c081fe0af0",
+          1232,
+          106,
+          1
+        ],
+        "ku-iq": [
+          "822c03345a4440c4666ba6b05b23d32e29fe5a97fcbebe6edb4ebf1ba6e03810",
+          1232,
+          104
+        ],
+        "ku-ir": [
+          "822c03345a4440c4666ba6b05b23d32e29fe5a97fcbebe6edb4ebf1ba6e03810",
+          1232,
+          104
+        ],
+        "lah": [
+          "f7f47d459eec7c8d2cd5b166ea1b937e6ec46f2aadb78e55f93284ad07e67761",
+          1232,
+          106
+        ],
+        "ota": [
+          "ee474e77bac7055315aeee7df5b8ccdb29fde477ec1f4b1d8dca9aa22778596d",
+          1232,
+          98
+        ],
+        "pa-pk": [
+          "f7f47d459eec7c8d2cd5b166ea1b937e6ec46f2aadb78e55f93284ad07e67761",
+          1232,
+          106,
+          1
+        ],
+        "ps-af": [
+          "381ed5f5d7f7fbebe6c7d143efba283535344817cb91dc627e93ac49d00f5efe",
+          1232,
+          103
+        ],
+        "ps-pk": [
+          "94060196f68bab0fb63627c9f01c95671e7a93b975e02f1a1da1d07bb2eea097",
+          1232,
+          103
+        ],
+        "sd": [
+          "48462b13bf8f01089cb016995ed2b5dbc99262718019d4e7f6f3c9bedd43bbad",
+          586,
+          102
+        ],
+        "ug": [
+          "a48e726733e0f448095ab4ce92c5011f5f1f16ffc9c3514aa366fcf76a598252",
+          1232,
+          100
+        ],
+        "ur": [
+          "ed95a3b35fae1e10c828d73ee06d41a624682684012e0464cabf47036cfd9e69",
+          1210,
+          96
+        ]
+      },
+      "style": "normal",
+      "weight": 267
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "SF Arabic",
+      "name": "SF Arabic Regular",
+      "samples": {
+        "ar": [
+          "4d1ae155837e869602f48a64022646a1cc5595d744cc5439535551dc35fb1871",
+          786,
+          105
+        ],
+        "az-ir": [
+          "6dc5717637988ddf5d0e177a7c2f2582d7d2b9c2cf02e0fa33a21092c2e6c9a8",
+          1232,
+          102
+        ],
+        "ckb": [
+          "fd20243d2e2bae7ab346119d4dfadb1d554b00d9fdffd57df5fa34af62590a3e",
+          1232,
+          102
+        ],
+        "fa": [
+          "6589cc3104e2eb0ee49a729de095bdd0ef6528b106c75a7368be5c1b78ef70eb",
+          1232,
+          85
+        ],
+        "ks": [
+          "07b4a390a4660c5a918dba4cd3b7dccb50bac2f027cfdf6bfb9135a6442bc7fc",
+          1232,
+          106,
+          1
+        ],
+        "ku-iq": [
+          "fd20243d2e2bae7ab346119d4dfadb1d554b00d9fdffd57df5fa34af62590a3e",
+          1232,
+          102
+        ],
+        "ku-ir": [
+          "fd20243d2e2bae7ab346119d4dfadb1d554b00d9fdffd57df5fa34af62590a3e",
+          1232,
+          102
+        ],
+        "lah": [
+          "02eb382e9797cde1e683975f422ee575677a6dd47fb288af3438ce174e54295c",
+          1232,
+          106
+        ],
+        "ota": [
+          "08f9b1607d63da9c8c9209277e56b0ee5e3c02201c4c432e741cf804058a5ac6",
+          1232,
+          99
+        ],
+        "pa-pk": [
+          "02eb382e9797cde1e683975f422ee575677a6dd47fb288af3438ce174e54295c",
+          1232,
+          106,
+          1
+        ],
+        "ps-af": [
+          "c2d74d35415f246b14c0ea378abcf236701a2728de7803288a064cb42c33eb01",
+          1232,
+          104
+        ],
+        "ps-pk": [
+          "d2deeaf1ca64af453bd31e1b96cd3502e7ceed7960ff56d489a0323b518a3f03",
+          1232,
+          103
+        ],
+        "sd": [
+          "29c5c8bec5521b3405b5ff2ac4de338205876a09d139cd95640f210fcdb0454e",
+          600,
+          103
+        ],
+        "ug": [
+          "805aec4d7ff05db333d8b0ea4a7e5e7365bef1c0a4828608662acc617139e445",
+          1232,
+          100
+        ],
+        "ur": [
+          "0ed9f5b1fcf45440b3a1d7f271db75c0a4bf5c7ad916de30e777850ab8da7f04",
+          1226,
+          96
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "SF Arabic",
+      "name": "SF Arabic Medium",
+      "samples": {
+        "ar": [
+          "fa54398a6631d34f3778e5d99e48557a7c7e803fc8b4119111d9b810fe1e5bdf",
+          814,
+          105
+        ],
+        "az-ir": [
+          "419c8f7558fee58449aab41de81c76b69beec2b1d8cf1da1d97311add1346240",
+          1232,
+          100
+        ],
+        "ckb": [
+          "8078a263cf87ea19575ad5d42ac8a67d1da51ba009e88192397cad659f6fa295",
+          1232,
+          101
+        ],
+        "fa": [
+          "f0bd71828682080fba296cef13cc190e04f8af53299814532d85db35c606a9ce",
+          1232,
+          84
+        ],
+        "ks": [
+          "ffd33e749a6098cfcfd56bf26369844a813e018ee95e7ce34cbd0b67a53ecc4d",
+          1232,
+          104,
+          1
+        ],
+        "ku-iq": [
+          "8078a263cf87ea19575ad5d42ac8a67d1da51ba009e88192397cad659f6fa295",
+          1232,
+          101
+        ],
+        "ku-ir": [
+          "8078a263cf87ea19575ad5d42ac8a67d1da51ba009e88192397cad659f6fa295",
+          1232,
+          101
+        ],
+        "lah": [
+          "febe8714187c01bcc1058c49a315e2905ef794ffd0c0ddb7ab0739130884cd01",
+          1232,
+          104
+        ],
+        "ota": [
+          "38361ec5f6d0b386b3f9f439f91209d6c74ee5a30eab39dc0d013bc2080c42c0",
+          1232,
+          98
+        ],
+        "pa-pk": [
+          "febe8714187c01bcc1058c49a315e2905ef794ffd0c0ddb7ab0739130884cd01",
+          1232,
+          104,
+          1
+        ],
+        "ps-af": [
+          "97f720ebe6e885239c26e561276b97d2be02864cb52f0740e9d748643c5e0b1b",
+          1232,
+          102
+        ],
+        "ps-pk": [
+          "ad101c87495f095333dbaa7313f20363cb23d6c6bbad2fe9d23a64d510b5fd3b",
+          1232,
+          102
+        ],
+        "sd": [
+          "2f9002dda95f5b3a5c43c5045ef846f92bcdf33d5367f7807c9dc401774ed799",
+          619,
+          104
+        ],
+        "ug": [
+          "3e7b9f807c6211a92cc5165cc79d3b952a36ef977684f52fdda09cdfc4387478",
+          1232,
+          99
+        ],
+        "ur": [
+          "b57502abc66c001ede1ce10ecc02cf12d66cb0b0298bf8e8bc4e25d34b536eac",
+          1232,
+          95
+        ]
+      },
+      "style": "normal",
+      "weight": 511.1111145019531
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "SF Arabic",
+      "name": "SF Arabic Semibold",
+      "samples": {
+        "ar": [
+          "7cd6ff800ae740c41cc8bc45e0b38a407393c0fd8239d74cd3978127afcf76e1",
+          842,
+          106
+        ],
+        "az-ir": [
+          "d4084a2612c4b5fce85cd3e8255456f0dc929b5ce272b33dcf35cd5e38a320a1",
+          1232,
+          99
+        ],
+        "ckb": [
+          "5d9bdbe7b8b7555bd71973e59e8d7eed5432a3dc5a476986573029f8d5776009",
+          1232,
+          100
+        ],
+        "fa": [
+          "0d2711eb84322603bfdc808eff51474385dd752776dfb7560624f7c167b70988",
+          1232,
+          83
+        ],
+        "ks": [
+          "14dd99e13e33f203e7fd5cb6e7559b46fcd5b46aaa568737b9db0e4eec8adbd5",
+          1232,
+          103,
+          1
+        ],
+        "ku-iq": [
+          "5d9bdbe7b8b7555bd71973e59e8d7eed5432a3dc5a476986573029f8d5776009",
+          1232,
+          100
+        ],
+        "ku-ir": [
+          "5d9bdbe7b8b7555bd71973e59e8d7eed5432a3dc5a476986573029f8d5776009",
+          1232,
+          100
+        ],
+        "lah": [
+          "742a8eba237c37fd16bbe5e3a9b57de21a3d7ced5ec09ba3528cd2075ddc2d6b",
+          1232,
+          104
+        ],
+        "ota": [
+          "945a74f16d4fdc93cdfa0f91c50291a4b1f42f9fdd1537f2842b5f5bc92069eb",
+          1232,
+          98
+        ],
+        "pa-pk": [
+          "742a8eba237c37fd16bbe5e3a9b57de21a3d7ced5ec09ba3528cd2075ddc2d6b",
+          1232,
+          104,
+          1
+        ],
+        "ps-af": [
+          "490205e274f048f3096eb4ba70dcecf2e41acfc9c9a46a32e1be5671bbacaae1",
+          1232,
+          102
+        ],
+        "ps-pk": [
+          "787037e9473d97d00bdcbca2fb7406ef2ad9e0644492172a8b0e394b8d7ae221",
+          1232,
+          102
+        ],
+        "sd": [
+          "195ac2f50021f532b0fb7d7ad2df689d44775f10f35be20df0cdea98cd700f7f",
+          643,
+          105
+        ],
+        "ug": [
+          "283957399e1b312c644acdf4ffbf36d0ee27d94e397479ccc6774df69981978b",
+          1232,
+          98
+        ],
+        "ur": [
+          "826fa789982a4f491b2db52861cc5db2da7c6ee13a018f8a00e69a094ceb3c84",
+          1232,
+          93
+        ]
+      },
+      "style": "normal",
+      "weight": 622.2222290039062
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "SF Arabic",
+      "name": "SF Arabic Bold",
+      "samples": {
+        "ar": [
+          "2321d0a50267dc1c62011165ee4e1830fe98f700b8c36b55d0bff0a318b0b1bf",
+          854,
+          106
+        ],
+        "az-ir": [
+          "31179178f8971efd58a187e9fbf62e9e772632cd55e6342cbb752cbf80d2ce35",
+          1232,
+          99
+        ],
+        "ckb": [
+          "4ca08788526a08df0ff8cc6daa69e02e8060951428c19034d179aedac2bcf5a7",
+          1232,
+          100
+        ],
+        "fa": [
+          "6c1d23f4601237db44e0cd6deeee6ff8e3b029b64b9b4eb8fcd6f0bea31b1a6d",
+          1232,
+          83
+        ],
+        "ks": [
+          "a22b657623a63f783e0ab96cc3993896f281bb2e6ac92a4eaa806b3996c4e88e",
+          1232,
+          102,
+          1
+        ],
+        "ku-iq": [
+          "4ca08788526a08df0ff8cc6daa69e02e8060951428c19034d179aedac2bcf5a7",
+          1232,
+          100
+        ],
+        "ku-ir": [
+          "4ca08788526a08df0ff8cc6daa69e02e8060951428c19034d179aedac2bcf5a7",
+          1232,
+          100
+        ],
+        "lah": [
+          "4950c0b2bdfb9434748c9ee78cc6f0b342c852c527d86f3268dbbf7fc65788b8",
+          1232,
+          103
+        ],
+        "ota": [
+          "d8f971a33f57d7b2dfeb2c37dd5e883df49e997561a6b740b37cc7f743b6328e",
+          1232,
+          97
+        ],
+        "pa-pk": [
+          "4950c0b2bdfb9434748c9ee78cc6f0b342c852c527d86f3268dbbf7fc65788b8",
+          1232,
+          103,
+          1
+        ],
+        "ps-af": [
+          "9221dd9781ac0699b24705aef2b6ba4498d4fd92ebb8a1c55494d1181a25e0d6",
+          1232,
+          102
+        ],
+        "ps-pk": [
+          "80dfae56ec61eb6fa5164567e89338c853a3337f5190c9ec04aae5d22115cf44",
+          1232,
+          101
+        ],
+        "sd": [
+          "26683beefa284cefc8b4e28e155bee37c65f106ec36768b69af64e451380426c",
+          656,
+          106
+        ],
+        "ug": [
+          "3f92c6b6aa0fe76690d903da017c393986e3f7c21e351cafd12b7f114b89eacb",
+          1232,
+          99
+        ],
+        "ur": [
+          "ca29ae6091c4d590d86c795c622e9112b66363a20b7dc946cc4b056017234c3c",
+          1232,
+          93
+        ]
+      },
+      "style": "normal",
+      "weight": 711.1111145019531
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "SF Arabic",
+      "name": "SF Arabic Heavy",
+      "samples": {
+        "ar": [
+          "dd6005c49bd52562940cc3d89621527ddfc71aace6961c99b03ec50c3b0d979e",
+          890,
+          108
+        ],
+        "az-ir": [
+          "6894cc53b0e927a6e78462c345a86f2a8c988c458f1dfbcd82f9f238e509a286",
+          1232,
+          98
+        ],
+        "ckb": [
+          "1187750f4c457f0f937c9ed1ed273b4fa926ea695c2bdbe544ff4d374b7ac012",
+          1232,
+          99
+        ],
+        "fa": [
+          "918ab467b633808ae2b30fe43426807866faf1d1942062787fb2adb72f9b6286",
+          1232,
+          84
+        ],
+        "ks": [
+          "6d4899dac35efcaa39af20a428cedb8eb13928f301a5ea6d86c5a6f91429055f",
+          1232,
+          102,
+          1
+        ],
+        "ku-iq": [
+          "1187750f4c457f0f937c9ed1ed273b4fa926ea695c2bdbe544ff4d374b7ac012",
+          1232,
+          99
+        ],
+        "ku-ir": [
+          "1187750f4c457f0f937c9ed1ed273b4fa926ea695c2bdbe544ff4d374b7ac012",
+          1232,
+          99
+        ],
+        "lah": [
+          "8969eb1e310ef243c954bfb21e0d07f6018c0e349f310c52d3255046e45bbcdc",
+          1232,
+          102
+        ],
+        "ota": [
+          "8502b4b6a076fcbd199cd93671131158003315788f7144cdb9b6df24ec5e11b3",
+          1232,
+          98
+        ],
+        "pa-pk": [
+          "8969eb1e310ef243c954bfb21e0d07f6018c0e349f310c52d3255046e45bbcdc",
+          1232,
+          102,
+          1
+        ],
+        "ps-af": [
+          "efb019a2c2a5246e910fabf0e4af8dc4105c874229fdf78c03a57e2218b804c6",
+          1232,
+          101
+        ],
+        "ps-pk": [
+          "b91d91a56ddc2ed20a606517d1bcb03c5e99dcccf220731aac24a2a8365ac11f",
+          1232,
+          100
+        ],
+        "sd": [
+          "363d0aa1b68b3784202a53aa107c252dd8ba263708ded02a1c11abba51fa4d9d",
+          683,
+          108
+        ],
+        "ug": [
+          "ad65bd1bf5c8a95759a00ef95ba091cd304ca4510c926294023ff8089c584e13",
+          1232,
+          98
+        ],
+        "ur": [
+          "3ff6702294227ce5fa2df7af3fb78a2322ffeb11e4c9e2de07c21f9094d22d5e",
+          1232,
+          93
+        ]
+      },
+      "style": "normal",
+      "weight": 844.4444427490234
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "SF Arabic",
+      "name": "SF Arabic Black",
+      "samples": {
+        "ar": [
+          "5c0f7fe6470c10d58f38183e350073d081f45f79f0fba7b7dd68de40f16d2088",
+          928,
+          108
+        ],
+        "az-ir": [
+          "5515b145e33d522a8cc626e2af1eb1b720b47aa2a56e8c2fc99164a7c7a5f5c1",
+          1232,
+          97
+        ],
+        "ckb": [
+          "5eeafd48135567211bf927f0f8d6835991f9d1f5960133f3a4d99fa2d0628fe1",
+          1232,
+          98
+        ],
+        "fa": [
+          "13ab280a3f30ee434d95b978cc55a0baade140180289edb42ffb210a79957155",
+          1232,
+          83
+        ],
+        "ks": [
+          "55c2888a2d38727890c9e34e98fe2bb8170a816ffaa50c58a84a129a3f0e12ed",
+          1232,
+          101,
+          1
+        ],
+        "ku-iq": [
+          "5eeafd48135567211bf927f0f8d6835991f9d1f5960133f3a4d99fa2d0628fe1",
+          1232,
+          98
+        ],
+        "ku-ir": [
+          "5eeafd48135567211bf927f0f8d6835991f9d1f5960133f3a4d99fa2d0628fe1",
+          1232,
+          98
+        ],
+        "lah": [
+          "136eff2c7205c446182c8e84ecb3aee8abe31bc80cf1b32c1be95f0514851999",
+          1232,
+          102
+        ],
+        "ota": [
+          "f3f5fa37aed85c0075f2ce93bd2fb202ecfeb8f92cb9b52621620e33955f8b71",
+          1232,
+          98
+        ],
+        "pa-pk": [
+          "136eff2c7205c446182c8e84ecb3aee8abe31bc80cf1b32c1be95f0514851999",
+          1232,
+          102,
+          1
+        ],
+        "ps-af": [
+          "f5548a137a60681a487c83fc9e7d21b450b17c9be9b61c090aa460b08149415e",
+          1232,
+          99
+        ],
+        "ps-pk": [
+          "c01eae76fc8475954bcc115602b330d1c0401c50e0daf7865151b31b7789e070",
+          1232,
+          99
+        ],
+        "sd": [
+          "30682529ffbdea38892373eaaa16b2728756d127a46afa9a61f95d1a60704c26",
+          713,
+          110
+        ],
+        "ug": [
+          "c6df25a365f0cd76b5e5fe60ae415d920ffb6379442f256f6b5486173fb436d6",
+          1232,
+          96
+        ],
+        "ur": [
+          "b724c74ef2d18fa2fc326caf3df9dced2ac87ba1f2af7de69d973039cbdd1b29",
+          1232,
+          93
+        ]
+      },
+      "style": "normal",
+      "weight": 1000
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "SF Arabic Rounded",
+      "name": "SF Arabic Rounded Ultralight",
+      "samples": {
+        "ar": [
+          "f6d38a1e24fac4a0d721967be0923e69eef950176ff5560b974a6f99f5ed4a8f",
+          735,
+          106
+        ],
+        "az-ir": [
+          "1cbcb645b545a43eeeadcce0f9c04187ff24b6e197aa4be28499718ae8bc84c8",
+          1232,
+          103
+        ],
+        "ckb": [
+          "553c60df00a0ee86807e774de0daf5f7f6dad245fb8cc9e22ba592e7c0a02a22",
+          1232,
+          106
+        ],
+        "fa": [
+          "79d0bef6e5a68603a7ea5ae907c3ab1b18957dfc82f551d27fce141375a16172",
+          1232,
+          87
+        ],
+        "ks": [
+          "64a0d0eba6ffb0679ef385069da1e145e398fa9deb2651426e1c99dac5fe9269",
+          1232,
+          108,
+          1
+        ],
+        "ku-iq": [
+          "553c60df00a0ee86807e774de0daf5f7f6dad245fb8cc9e22ba592e7c0a02a22",
+          1232,
+          106
+        ],
+        "ku-ir": [
+          "553c60df00a0ee86807e774de0daf5f7f6dad245fb8cc9e22ba592e7c0a02a22",
+          1232,
+          106
+        ],
+        "lah": [
+          "8ffd36b94bb96a4fbd074cb0c5fc6d4d4f94aa4a743c8e2cb6f1a6cd750eab64",
+          1232,
+          108
+        ],
+        "ota": [
+          "24051f0e02470f43eb86c95d561f0ede4e1e806832a02f81a625377cb9a1f1bf",
+          1232,
+          96
+        ],
+        "pa-pk": [
+          "8ffd36b94bb96a4fbd074cb0c5fc6d4d4f94aa4a743c8e2cb6f1a6cd750eab64",
+          1232,
+          108,
+          1
+        ],
+        "ps-af": [
+          "e0e2ec0d3c0357997b2feec9b866789bceaac0da8be31b1bec99332c374ef895",
+          1232,
+          102
+        ],
+        "ps-pk": [
+          "c359c72d1a78a28df2a707793c35e029fea58e366aed214249ee56f00a5fa3c6",
+          1232,
+          101
+        ],
+        "sd": [
+          "a0dc1f417eb6603e0936d16eceaf0746c1c68862e928bf5834e7dca86b0a1fe8",
+          554,
+          102
+        ],
+        "ug": [
+          "0f068213438e8ee9a590d276346b1a72962489658f443b70455169440672ff8d",
+          1232,
+          100
+        ],
+        "ur": [
+          "000f9dd97aca9d0c99f7e2d7bf610695c644a434b75a8e4dcfc2a4f0513e7fe8",
+          1150,
+          97
+        ]
+      },
+      "style": "normal",
+      "weight": 1
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "SF Arabic Rounded",
+      "name": "SF Arabic Rounded Thin",
+      "samples": {
+        "ar": [
+          "3d95d61a2c241b6538bb655ae900e53672e1b6c9ed83095f88b12f8a770ff17e",
+          748,
+          106
+        ],
+        "az-ir": [
+          "46123aab41c6d0a33e11c6d1a8528dd039006ddbc32f24485ac9d7f538275820",
+          1232,
+          103
+        ],
+        "ckb": [
+          "774e86a21f55c7303ee80da4338385fb2d748538e259676ebff9bd034e141718",
+          1231,
+          105
+        ],
+        "fa": [
+          "fe01cdd68b66008d17273760c64b42e460e15b092219e0154d3a65a00f41b3a3",
+          1232,
+          86
+        ],
+        "ks": [
+          "3bf7d20b15bac3ca7ae745a142905325da9fcfb609b1de6564ee4ff646efea52",
+          1232,
+          108,
+          1
+        ],
+        "ku-iq": [
+          "774e86a21f55c7303ee80da4338385fb2d748538e259676ebff9bd034e141718",
+          1231,
+          105
+        ],
+        "ku-ir": [
+          "774e86a21f55c7303ee80da4338385fb2d748538e259676ebff9bd034e141718",
+          1231,
+          105
+        ],
+        "lah": [
+          "424223160490e0987374798c06d2eb0e30b05920f0b91fcb2f3948c4804babe7",
+          1228,
+          108
+        ],
+        "ota": [
+          "04211b18bf1010dbc301ae8fc094384698b59cc78ce2fdd3ce60631a7a9218e7",
+          1232,
+          98
+        ],
+        "pa-pk": [
+          "424223160490e0987374798c06d2eb0e30b05920f0b91fcb2f3948c4804babe7",
+          1228,
+          108,
+          1
+        ],
+        "ps-af": [
+          "7abfdfd74bdbeb204e0fc6998cee310b19e78cc3b910aba41c098565045e24b2",
+          1232,
+          103
+        ],
+        "ps-pk": [
+          "cee069ba5678e660d417dcaaa500180478e8d4f835d8f90bb0ca63a403209ab0",
+          1232,
+          102
+        ],
+        "sd": [
+          "5e81a3cb94f4dafcd0a729ea2b2ca32c1c8fda972cc8c0baada7684cc986b330",
+          563,
+          102
+        ],
+        "ug": [
+          "bb4a5d43262f716bd6b7efe25e59b3436891195a4163356c2ac8f8ece58d94c9",
+          1232,
+          100
+        ],
+        "ur": [
+          "5b73463047e6cc71c8b709e2981f57f03b3a3cb332d0aff8d24d5aeca566dfd1",
+          1167,
+          96
+        ]
+      },
+      "style": "normal",
+      "weight": 100.75
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "SF Arabic Rounded",
+      "name": "SF Arabic Rounded Light",
+      "samples": {
+        "ar": [
+          "14fdeedf6e96f06152fc7967d0750e50d646c8d85199f8fae3603839af4841ad",
+          773,
+          104
+        ],
+        "az-ir": [
+          "e7b799cc52667b49e4726e8ac20a4ea6f270d4e2e9f6648cedea7fef364213ad",
+          1232,
+          101
+        ],
+        "ckb": [
+          "8013d194bc0bca323438f7e3313bbb248908944e9b2618c4d7d2b3e29ff46a9b",
+          1232,
+          104
+        ],
+        "fa": [
+          "d6643ccbff5f4688b74c0e33d071abd99eabf02dd984a2b2efb5fb793d41ffae",
+          1232,
+          85
+        ],
+        "ks": [
+          "b15fd03b8252fcf8e2835b8288a0acdefc7157c5e3832fcc1af1d05cf4534972",
+          1232,
+          106,
+          1
+        ],
+        "ku-iq": [
+          "8013d194bc0bca323438f7e3313bbb248908944e9b2618c4d7d2b3e29ff46a9b",
+          1232,
+          104
+        ],
+        "ku-ir": [
+          "8013d194bc0bca323438f7e3313bbb248908944e9b2618c4d7d2b3e29ff46a9b",
+          1232,
+          104
+        ],
+        "lah": [
+          "bf965d50241b2364135e9fdaafc3567db9940e288ae091f11709cc7fdf2cc311",
+          1232,
+          106
+        ],
+        "ota": [
+          "768881c7dab83e0c487e8e8589d60b811b6f755233797f5e23c843a3c747191f",
+          1232,
+          98
+        ],
+        "pa-pk": [
+          "bf965d50241b2364135e9fdaafc3567db9940e288ae091f11709cc7fdf2cc311",
+          1232,
+          106,
+          1
+        ],
+        "ps-af": [
+          "9d1e4929d81027f540b50b76f47231c64e943c3132c53c8ce2768f80963ee079",
+          1232,
+          101
+        ],
+        "ps-pk": [
+          "e4b91f393b60753425cd34f4414fd15e77b916cff3e16f32c6edee1b440e0c3e",
+          1232,
+          101
+        ],
+        "sd": [
+          "146b177d56671e9c4237c5b0467d60d55b832ee9e1d882a6ab4c6f7883966675",
+          585,
+          102
+        ],
+        "ug": [
+          "470ffe71c98cccbf2b291e0cc96ee6a555fd71ffaac368d9cacdfff4b2f2fe9a",
+          1232,
+          100
+        ],
+        "ur": [
+          "be92a95651733c820717ab0424637a3b7ef32b5f219ff7a697474ed04738ea33",
+          1210,
+          96
+        ]
+      },
+      "style": "normal",
+      "weight": 267
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "SF Arabic Rounded",
+      "name": "SF Arabic Rounded Regular",
+      "samples": {
+        "ar": [
+          "bd262340e0d2eb70d2accdb41c930064d5398c753195d5f7d2e7296b7b7347d3",
+          786,
+          105
+        ],
+        "az-ir": [
+          "3507d8f3d582e5dd5841de33cb0fa426ef2a76301bc334272fafbc999a937576",
+          1232,
+          102
+        ],
+        "ckb": [
+          "eeeb29a4ff8245fe4047d3726b770875ddba81ec665703635a64c1d49405eef3",
+          1232,
+          103
+        ],
+        "fa": [
+          "737723f4c143a4c853fddc3ed93c028607b258e0561fe879333862d89fa7a9a8",
+          1232,
+          83
+        ],
+        "ks": [
+          "c4ebf7f8135e8d3af37c91475033a9a648a7dad11a079f8f80d615a859857337",
+          1232,
+          107,
+          1
+        ],
+        "ku-iq": [
+          "eeeb29a4ff8245fe4047d3726b770875ddba81ec665703635a64c1d49405eef3",
+          1232,
+          103
+        ],
+        "ku-ir": [
+          "eeeb29a4ff8245fe4047d3726b770875ddba81ec665703635a64c1d49405eef3",
+          1232,
+          103
+        ],
+        "lah": [
+          "bae9bd1cdf6d9634c6eab0e86d8eba5d0680f5a5c63f4d04f3764edc88f8a90a",
+          1232,
+          107
+        ],
+        "ota": [
+          "36116451a7b2a6ecc27dcfdce24331bb5a925d213168e3cdd0a99daf846a473f",
+          1232,
+          99
+        ],
+        "pa-pk": [
+          "bae9bd1cdf6d9634c6eab0e86d8eba5d0680f5a5c63f4d04f3764edc88f8a90a",
+          1232,
+          107,
+          1
+        ],
+        "ps-af": [
+          "22bf8a37bc1aa805977cef9d677a9475fa55259a3d815169f8e51e30441c5536",
+          1232,
+          102
+        ],
+        "ps-pk": [
+          "1ac41fb6d81343c4484b0e61d0c145d86b859f97e74e471c5c69719068df34b5",
+          1232,
+          102
+        ],
+        "sd": [
+          "f5bc2a549946ff524d9a0b3d6c56a7a0165985e327bdd12bebc3f68118f2085c",
+          599,
+          103
+        ],
+        "ug": [
+          "e2fb396e33da5e0fe34550d8b6c69f8c9661143b0c68000c7e1128701ba3c4b5",
+          1232,
+          100
+        ],
+        "ur": [
+          "b9c47249db68252233011c4d55c0466b4395ccf9ead5cc0cd2bbd274b6ca34d2",
+          1227,
+          96
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "SF Arabic Rounded",
+      "name": "SF Arabic Rounded Medium",
+      "samples": {
+        "ar": [
+          "3ab779a01454757993e49e64ea5c1be5a2abf94f43e80d61d29c8b10ec0ac049",
+          815,
+          105
+        ],
+        "az-ir": [
+          "fd6635eafca46cdc9ef85c891f2052d56b8f9c123456da31997f376754d6406f",
+          1232,
+          99
+        ],
+        "ckb": [
+          "33a890a780f9eb5fd6b78cf6d3da4938f1901c6b92600ea3e3c3e844fa3813df",
+          1232,
+          102
+        ],
+        "fa": [
+          "7e6ab4baa1df364ffdc078cb8d4e1eebba558698c47497edd7604b941eb6c411",
+          1232,
+          83
+        ],
+        "ks": [
+          "e3825389b85675491697035c9ef3bd56ed5c17a5828f56842d801847d1142eaf",
+          1232,
+          104,
+          1
+        ],
+        "ku-iq": [
+          "33a890a780f9eb5fd6b78cf6d3da4938f1901c6b92600ea3e3c3e844fa3813df",
+          1232,
+          102
+        ],
+        "ku-ir": [
+          "33a890a780f9eb5fd6b78cf6d3da4938f1901c6b92600ea3e3c3e844fa3813df",
+          1232,
+          102
+        ],
+        "lah": [
+          "efce9375684a885c3e3b3385c2b14bd4385dde37765829d6a5d91a57383e2b77",
+          1232,
+          105
+        ],
+        "ota": [
+          "a13a898800867b2a6dcf32bdf29f978ac0e890bc9b65c907abad7a18db66d1bb",
+          1232,
+          98
+        ],
+        "pa-pk": [
+          "efce9375684a885c3e3b3385c2b14bd4385dde37765829d6a5d91a57383e2b77",
+          1232,
+          105,
+          1
+        ],
+        "ps-af": [
+          "c0d22dc1818b5c1c5975a5ef6cf9a5047e3055d69d757271e3645bec904055ec",
+          1232,
+          101
+        ],
+        "ps-pk": [
+          "f4638a45c7a5c1c027bb955932f7741090a6711337f3b952190aa51f1ca98e5f",
+          1232,
+          101
+        ],
+        "sd": [
+          "c8e7a2e90c75664fbe3ec3d8857e30303e6e6fd173f854b5648a902b9dfa06c4",
+          618,
+          103
+        ],
+        "ug": [
+          "25af56ad1d38a0ebdde6b4f867dbc3ee25a436d4ec8226cb02042feaa5751d2a",
+          1232,
+          98
+        ],
+        "ur": [
+          "59ecd1dcb01e2c18d913bb923231312a3723b904140f6193ad43ca67b682c9a8",
+          1232,
+          95
+        ]
+      },
+      "style": "normal",
+      "weight": 511.1111145019531
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "SF Arabic Rounded",
+      "name": "SF Arabic Rounded Semibold",
+      "samples": {
+        "ar": [
+          "efba71c907e83f74940b04a7136a89db434bd321e7b33a6901c9ffd09f437b4d",
+          842,
+          106
+        ],
+        "az-ir": [
+          "6aa19628b6e85ef5f3290a77d8f79adc60b13745e35aea27e731074e3c5f2ed2",
+          1232,
+          99
+        ],
+        "ckb": [
+          "8c63f022cf88aaa231e7a2f2a4c691a08f21455a9a5ff0476c7f4173b1259be1",
+          1232,
+          100
+        ],
+        "fa": [
+          "302f8b644a3ec279394de2c11b94b68e378002325eacf103debd158bbc26d9f0",
+          1232,
+          83
+        ],
+        "ks": [
+          "4f24bed213150abf4ddd77b0bb0514a068491b509c4c181abbd020f0427e81f3",
+          1232,
+          104,
+          1
+        ],
+        "ku-iq": [
+          "8c63f022cf88aaa231e7a2f2a4c691a08f21455a9a5ff0476c7f4173b1259be1",
+          1232,
+          100
+        ],
+        "ku-ir": [
+          "8c63f022cf88aaa231e7a2f2a4c691a08f21455a9a5ff0476c7f4173b1259be1",
+          1232,
+          100
+        ],
+        "lah": [
+          "88754e797acf265fb6f3b25a84d65ae9bdded49f235dd31793f5604d5bb71f6d",
+          1232,
+          105
+        ],
+        "ota": [
+          "ce7b1459ed5f67122712423ccee251b1bdfc439526daa0b08139cdb21bd0b665",
+          1232,
+          98
+        ],
+        "pa-pk": [
+          "88754e797acf265fb6f3b25a84d65ae9bdded49f235dd31793f5604d5bb71f6d",
+          1232,
+          105,
+          1
+        ],
+        "ps-af": [
+          "d92e6adb793aae23f78af0e78c2df08ef8fb81c408d4b3d9e7bb04b118aa83de",
+          1232,
+          100
+        ],
+        "ps-pk": [
+          "3ad9dc9657d3bb7c003b400e3689cbced5bc47263f10bdf995ce66976d10236e",
+          1232,
+          100
+        ],
+        "sd": [
+          "54d3e459e41f61015fe17d96b9df7283cee03dd48309bc2885daf240d811d076",
+          642,
+          105
+        ],
+        "ug": [
+          "e4fb88111f84390a20c5ff50a6b2d40abab3ef63d1eeeb353e3f2e138b79e250",
+          1232,
+          98
+        ],
+        "ur": [
+          "0f16a26b334676e135af9b2cc77ec348ad46f69e05fe8d6e415f88d160cbcadc",
+          1232,
+          93
+        ]
+      },
+      "style": "normal",
+      "weight": 622.2222290039062
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "SF Arabic Rounded",
+      "name": "SF Arabic Rounded Bold",
+      "samples": {
+        "ar": [
+          "b5996b57f819da2bf9dd5f8e52ad64c5f3cebb0a61cec6442cc957ee8cf1d8f4",
+          855,
+          107
+        ],
+        "az-ir": [
+          "bcf573465e86a6f580cf035dfaedf766a74c44e29ae08d59893dde90b1c805ff",
+          1232,
+          100
+        ],
+        "ckb": [
+          "a59f438f086046a12aaf9f8c3674d3c97b9eccd4f0f59ec2a30d51d698f557c4",
+          1232,
+          101
+        ],
+        "fa": [
+          "be83c13b59c0814c10ea965e66333aa1932f00964d620f0cdbd7c914d22b6920",
+          1232,
+          83
+        ],
+        "ks": [
+          "9fea8ac40c738e0047e8e5adc9fd08706555a4989d7f89bc5e6644a561c5b9e2",
+          1232,
+          104,
+          1
+        ],
+        "ku-iq": [
+          "a59f438f086046a12aaf9f8c3674d3c97b9eccd4f0f59ec2a30d51d698f557c4",
+          1232,
+          101
+        ],
+        "ku-ir": [
+          "a59f438f086046a12aaf9f8c3674d3c97b9eccd4f0f59ec2a30d51d698f557c4",
+          1232,
+          101
+        ],
+        "lah": [
+          "96eac2cd0d1aee13d45dd1bf5769ec411c0ae7c1a9b716517024ca9493abe61c",
+          1232,
+          105
+        ],
+        "ota": [
+          "38318e2b8c2904356502a4e8f3082f20c06688029ea75aec2207602d56f3fe85",
+          1232,
+          97
+        ],
+        "pa-pk": [
+          "96eac2cd0d1aee13d45dd1bf5769ec411c0ae7c1a9b716517024ca9493abe61c",
+          1232,
+          105,
+          1
+        ],
+        "ps-af": [
+          "ed183a77683b612afa007a8a582e48c921d0263b6a062c40f2dbfc1b9878b3bc",
+          1232,
+          101
+        ],
+        "ps-pk": [
+          "b21bda1d41a0326e4edfadafb877faa9cba727b8b45c7ce75ede82470238143e",
+          1232,
+          100
+        ],
+        "sd": [
+          "be7aec38ed2f2458ee1ae93068d8d4bb073b473a188a516f8c9845139087f0ce",
+          655,
+          105
+        ],
+        "ug": [
+          "7ddd1ed950d2aac411154d70d135e1780714164ac6784750dfba6174d0037045",
+          1232,
+          98
+        ],
+        "ur": [
+          "87584d8ed24852cd6582043269c067532a84e89ec75d3698035cd8582ea2d9f5",
+          1232,
+          93
+        ]
+      },
+      "style": "normal",
+      "weight": 711.1111145019531
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "SF Arabic Rounded",
+      "name": "SF Arabic Rounded Heavy",
+      "samples": {
+        "ar": [
+          "81d8d5aec3eff317d0181b30ee6ca77ccdc41fdafca9f6e9f87a14f3c9c9f714",
+          890,
+          108
+        ],
+        "az-ir": [
+          "507beffa92353935b8090f56dca3bb6439f37cdda6d81e66fa87728fef4197ab",
+          1232,
+          99
+        ],
+        "ckb": [
+          "d1cb50a409b08249163454cf75416163d5113b7286b60cbf51f846aa83b98e34",
+          1232,
+          100
+        ],
+        "fa": [
+          "e9dcf3387b10c3c0765e9a42a99193fa6fa5bb0314f88543b0bd04d38e430313",
+          1232,
+          83
+        ],
+        "ks": [
+          "5e6966ca92940f3ccedbe1932a398ec301278855bd0bc29c94b4a9c23a9ed86a",
+          1232,
+          103,
+          1
+        ],
+        "ku-iq": [
+          "d1cb50a409b08249163454cf75416163d5113b7286b60cbf51f846aa83b98e34",
+          1232,
+          100
+        ],
+        "ku-ir": [
+          "d1cb50a409b08249163454cf75416163d5113b7286b60cbf51f846aa83b98e34",
+          1232,
+          100
+        ],
+        "lah": [
+          "ec1b50a992f2790d9bbbe92f6f38f1fe77e2f6123d32b1741a7220cb43ae2457",
+          1232,
+          104
+        ],
+        "ota": [
+          "c3cb6fb047d3dc81666e021e820ce52018f5aaf937866f919da30f0661c499d3",
+          1232,
+          97
+        ],
+        "pa-pk": [
+          "ec1b50a992f2790d9bbbe92f6f38f1fe77e2f6123d32b1741a7220cb43ae2457",
+          1232,
+          104,
+          1
+        ],
+        "ps-af": [
+          "c7e0ee8aafa8c7690c791abc909124d6c6e6637beb6152d5abc6406edd7afc44",
+          1232,
+          101
+        ],
+        "ps-pk": [
+          "0c212497a520f3a4b2ee5110cf5d22f25bfc1dc34a7b3d1dcbe652999475f614",
+          1232,
+          100
+        ],
+        "sd": [
+          "a95dc8b163b74bebee6c4e752a83992dd7d7f758ae63cc474a50e50291bbf92c",
+          681,
+          106
+        ],
+        "ug": [
+          "66d42c79c5990c96134a55d3189c5b38cc02bc44e88828c1bc02a5859943e9a7",
+          1232,
+          98
+        ],
+        "ur": [
+          "1123952c4f441c7083c7187f693c09fbc0c7d617621db8baa5b32af88dd07d44",
+          1232,
+          92
+        ]
+      },
+      "style": "normal",
+      "weight": 844.4444427490234
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "SF Arabic Rounded",
+      "name": "SF Arabic Rounded Black",
+      "samples": {
+        "ar": [
+          "593e8cf4f88ceece6c49afd0a4e716856359f9d56f64d5be8653d92ef6ff7721",
+          929,
+          108
+        ],
+        "az-ir": [
+          "09ade9dfa0d2ae4c89d8bc5727f120aabb359b39b272c9e1ce0313e9c6b6c724",
+          1232,
+          97
+        ],
+        "ckb": [
+          "ccf11035c00ee65f937811486e361fbf6e18f4d860441a7fd159a13aff9a82df",
+          1232,
+          99
+        ],
+        "fa": [
+          "b7fee5456536579301b364cf6bc2b25834f5952d14072ab37cb42f5d01dbe632",
+          1232,
+          83
+        ],
+        "ks": [
+          "0ae29da7c7bc4e23426da02f82ed67b620f27b7d17264e5241d9806ed0861668",
+          1232,
+          103,
+          1
+        ],
+        "ku-iq": [
+          "ccf11035c00ee65f937811486e361fbf6e18f4d860441a7fd159a13aff9a82df",
+          1232,
+          99
+        ],
+        "ku-ir": [
+          "ccf11035c00ee65f937811486e361fbf6e18f4d860441a7fd159a13aff9a82df",
+          1232,
+          99
+        ],
+        "lah": [
+          "17f7e5882bc25f3aa87baa5023b9f8fe1b52fcca69c2e1e58f02f85ceff96e58",
+          1232,
+          104
+        ],
+        "ota": [
+          "9efd385035b62c194eec5befc69b0ec7f4f14d8b1b4a113ed082649b4e37117a",
+          1232,
+          98
+        ],
+        "pa-pk": [
+          "17f7e5882bc25f3aa87baa5023b9f8fe1b52fcca69c2e1e58f02f85ceff96e58",
+          1232,
+          104,
+          1
+        ],
+        "ps-af": [
+          "bb92e274f37791c8a02aba5d4b1a2629280b63e4ce98abf90e2287be5a699df2",
+          1232,
+          98
+        ],
+        "ps-pk": [
+          "d9b59181b02e526a8714d8e475bce033ef3f90509bf4af3cce5febcddee992ad",
+          1232,
+          98
+        ],
+        "sd": [
+          "78f39f9bf57e48b547ca21ebf8d1a357d564cb4f182d3ee5ac49e03e9b9dde47",
+          711,
+          108
+        ],
+        "ug": [
+          "57a657d287262d50dda175affbfec6c797d0538872d229bcea3755fa7cdca1f1",
+          1232,
+          96
+        ],
+        "ur": [
+          "47ba5a4067817c6294e326402835bf5ce6176d88ea8df066b27c33ac0fad9464",
+          1232,
+          92
+        ]
+      },
+      "style": "normal",
+      "weight": 1000
+    }
+  ],
+  "package": "apple.sf-arabic",
+  "previewKey": "634e3032c8be4064885db5f3fbb88d833637e7c8c1688030e5dfa0184f4fd45e",
+  "schema": 1
+}

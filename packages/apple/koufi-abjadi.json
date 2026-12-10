@@ -1,0 +1,36 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "unknown",
+      "family": ".Koufi Abjadi PUA",
+      "name": ".Koufi Abjadi PUA Regular",
+      "samples": {
+        "unknown": [
+          "0a7236c1c0c29a0afcaee8d401b35ac3665f2ea0393c4fb66155da483fd7ec05",
+          292,
+          67,
+          12
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "Koufi Abjadi",
+      "name": "Koufi Abjadi Regular",
+      "samples": {
+        "ar": [
+          "08f601c4409e4f411fd12011dcb0afa5565d1668fd133351038bce27b0af71a3",
+          609,
+          97
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    }
+  ],
+  "package": "apple.koufi-abjadi",
+  "previewKey": "1fdd03db0b47bcdf0a4eb6a6063692e2edffde9dc294a1fa555be3b1393d4678",
+  "schema": 1
+}

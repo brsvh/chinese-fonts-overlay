@@ -1,0 +1,36 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "unknown",
+      "family": ".AlRafidain AlFanni PUA",
+      "name": ".AlRafidain AlFanni PUA Regular",
+      "samples": {
+        "unknown": [
+          "5ea3bcf62b3778cf9da09247f77b2ce553e951929193277110e6bdff7285f254",
+          137,
+          73,
+          12
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "Al Rafidain Al Fanni",
+      "name": "Al Rafidain Al Fanni Regular",
+      "samples": {
+        "ar": [
+          "6c9f8ea3dc9fe7bceb17a0eb91c26aae039eb12f534fabca66664c0a468cc408",
+          202,
+          103
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    }
+  ],
+  "package": "apple.al-rafidain-al-fanni",
+  "previewKey": "76333c140440e9ba4535085f5e132c851de571f9518154c3190640015c8bb625",
+  "schema": 1
+}

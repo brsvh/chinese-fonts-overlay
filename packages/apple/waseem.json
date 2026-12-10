@@ -1,0 +1,35 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "ar",
+      "family": "Waseem",
+      "name": "Waseem Light",
+      "samples": {
+        "ar": [
+          "b749ce08b0688032329c6a7504f2cd48ffc6ebffe6a615a068caa07e3ebaa296",
+          563,
+          96
+        ]
+      },
+      "style": "normal",
+      "weight": 300
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "Waseem",
+      "name": "Waseem Regular",
+      "samples": {
+        "ar": [
+          "811cf75526842369ba8b742b77e6cdd37e7de4f7d6d127d3644cf218871b279c",
+          569,
+          100
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    }
+  ],
+  "package": "apple.waseem",
+  "previewKey": "38fbc93a9484dfa42a6e342b3e654756407e5833f4d02f0ec9bd4e0265044e52",
+  "schema": 1
+}

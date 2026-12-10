@@ -1,0 +1,36 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "unknown",
+      "family": ".Sana PUA",
+      "name": ".Sana PUA Regular",
+      "samples": {
+        "unknown": [
+          "e1c332090cfe04d5b1d00babf09c0946a4278ff8426f8850a0cee7fccb988c6f",
+          255,
+          65,
+          12
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "Sana",
+      "name": "Sana Regular",
+      "samples": {
+        "ar": [
+          "c004970730bd476fa0cf244428750a5b3c0ada5744cab9391d20738c4be4025b",
+          644,
+          107
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    }
+  ],
+  "package": "apple.sana",
+  "previewKey": "da6ef6c2f22504766b1fd252e3126031ba755a0b9a9925d0415ba067147a9f9b",
+  "schema": 1
+}

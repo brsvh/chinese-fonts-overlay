@@ -1,0 +1,178 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "kn",
+      "family": "Noto Serif Kannada",
+      "name": "Noto Serif Kannada Thin",
+      "samples": {
+        "kn": [
+          "cfc308c2686edf32266959efe689a66929618d62380a5c81358691a90e125cde",
+          1232,
+          96
+        ],
+        "tcy": [
+          "2e6a7f32603ca5010b849665f370e6ea3d606766114d7ba922338d4ecc754c6c",
+          1232,
+          78
+        ]
+      },
+      "style": "normal",
+      "weight": 100
+    },
+    {
+      "defaultLanguage": "kn",
+      "family": "Noto Serif Kannada",
+      "name": "Noto Serif Kannada ExtraLight",
+      "samples": {
+        "kn": [
+          "1a5c8f60daf41152f9e4115e287483c768ef78382f067d1beb5dda39b3a9de93",
+          1232,
+          97
+        ],
+        "tcy": [
+          "425acecaf059145370c21310eb2f25cd777c7522c6ee74b89644c51cd4ec7d0b",
+          1232,
+          78
+        ]
+      },
+      "style": "normal",
+      "weight": 200
+    },
+    {
+      "defaultLanguage": "kn",
+      "family": "Noto Serif Kannada",
+      "name": "Noto Serif Kannada Light",
+      "samples": {
+        "kn": [
+          "4d3a7e2002a7392904ac26c64dc1f204b577939bb444c5360cb0949c6a5e403a",
+          1232,
+          96
+        ],
+        "tcy": [
+          "1f8ba53f5ed3948a2f2de18d908df156a7248b5daf124ce69091a730574bbaf6",
+          1232,
+          79
+        ]
+      },
+      "style": "normal",
+      "weight": 300
+    },
+    {
+      "defaultLanguage": "kn",
+      "family": "Noto Serif Kannada",
+      "name": "Noto Serif Kannada Regular",
+      "samples": {
+        "kn": [
+          "484e3385a94bd7bcd9dfdf07a4240ed002bd2c3e87fb7893f1107ba9e71fb13b",
+          1232,
+          96
+        ],
+        "tcy": [
+          "00864fdacedd3451204942542ab9afb65971c330c462610a2dea5052b067539d",
+          1232,
+          81
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "kn",
+      "family": "Noto Serif Kannada",
+      "name": "Noto Serif Kannada Medium",
+      "samples": {
+        "kn": [
+          "4369cdf5ed3df7acb502acb10b9670d8d9f14b8b7cfe3ebf7f997344ad9d39ee",
+          1232,
+          96
+        ],
+        "tcy": [
+          "5475fcf5d41688512f38ad4633477bc711f5abbc8aaa1f9005694acac745ac13",
+          1232,
+          80
+        ]
+      },
+      "style": "normal",
+      "weight": 500
+    },
+    {
+      "defaultLanguage": "kn",
+      "family": "Noto Serif Kannada",
+      "name": "Noto Serif Kannada SemiBold",
+      "samples": {
+        "kn": [
+          "3d8da1934600dcf7fda4d4c534812362055c488851908dc8002dbd58dc53cada",
+          1232,
+          95
+        ],
+        "tcy": [
+          "97805e37d69e9d6e4b25b413afd487a1711631a3281e2c94e6ed1839ca7e3c1c",
+          1232,
+          80
+        ]
+      },
+      "style": "normal",
+      "weight": 600
+    },
+    {
+      "defaultLanguage": "kn",
+      "family": "Noto Serif Kannada",
+      "name": "Noto Serif Kannada Bold",
+      "samples": {
+        "kn": [
+          "755424343b09ec73b74f1295911db5bb04ee5ed98ffa309c1762bf1c447db84f",
+          1232,
+          95
+        ],
+        "tcy": [
+          "3a47a6929a7f3149b91790ac1a8689a0e3fbfa026980716ee1e8ee37a5b65d13",
+          1232,
+          80
+        ]
+      },
+      "style": "normal",
+      "weight": 700
+    },
+    {
+      "defaultLanguage": "kn",
+      "family": "Noto Serif Kannada",
+      "name": "Noto Serif Kannada ExtraBold",
+      "samples": {
+        "kn": [
+          "33f79dbcbe9c01c3ef751ffe9e28d57f7e58721acf9c665ca7b8e76f43593d1b",
+          1232,
+          94
+        ],
+        "tcy": [
+          "5a004dc174ca01f9be9e8c0f0cf9677fabe6f84612b7fba90e4007d2d630e4bd",
+          1232,
+          80
+        ]
+      },
+      "style": "normal",
+      "weight": 800
+    },
+    {
+      "defaultLanguage": "kn",
+      "family": "Noto Serif Kannada",
+      "name": "Noto Serif Kannada Black",
+      "samples": {
+        "kn": [
+          "666bc9b09765ea61dfd2cb1518114c9ee919671debf573c3ff0d2e344aa398e3",
+          1232,
+          94
+        ],
+        "tcy": [
+          "ea6accdbfd71dae85a33fb6ef82cc8efe97df22b6b01c02afff41dd150574ca2",
+          1232,
+          79
+        ]
+      },
+      "style": "normal",
+      "weight": 900
+    }
+  ],
+  "package": "apple.noto-serif-kannada",
+  "previewKey": "fd70cbb98b638c693603150f7d89f0a873b43301d4e0d7f6d24db9f1ec44671b",
+  "schema": 1
+}

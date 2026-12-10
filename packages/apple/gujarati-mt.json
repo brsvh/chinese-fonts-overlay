@@ -1,0 +1,35 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "gu",
+      "family": "Gujarati MT",
+      "name": "Gujarati MT Regular",
+      "samples": {
+        "gu": [
+          "46a2623b2bbb7eb9a4489ac1719bf0a2ee719f4da775d9819b26ead11adae84c",
+          983,
+          107
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "gu",
+      "family": "Gujarati MT",
+      "name": "Gujarati MT Bold",
+      "samples": {
+        "gu": [
+          "7933a84ee921e30423652b28104cfca7eb82d761e2bd5c7bcabdbdd21e3db7e4",
+          985,
+          109
+        ]
+      },
+      "style": "normal",
+      "weight": 700
+    }
+  ],
+  "package": "apple.gujarati-mt",
+  "previewKey": "278aac28834fde7755bd0e38181fcbaef177d3112c80f547fc290dc0a251ae0b",
+  "schema": 1
+}

@@ -1,0 +1,36 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "unknown",
+      "family": ".Yaziji PUA",
+      "name": ".Yaziji PUA Regular",
+      "samples": {
+        "unknown": [
+          "8cf14d59b787cdb0cc4c83296da6d3a448803db98ee127dcfe68b0a5debd08fe",
+          242,
+          67,
+          12
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "Yaziji",
+      "name": "Yaziji Regular",
+      "samples": {
+        "ar": [
+          "56d5e2440c6ccf7edcea4d7f84b369b29eb46bff02f6344b3192bcc1aef9b1cd",
+          645,
+          107
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    }
+  ],
+  "package": "apple.yaziji",
+  "previewKey": "58396d8f69e6a41d69b620d73ee1e5388e29e313a109df088a4d888c7783cb35",
+  "schema": 1
+}

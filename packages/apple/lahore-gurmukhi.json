@@ -1,0 +1,77 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "pa",
+      "family": "Lahore Gurmukhi",
+      "name": "Lahore Gurmukhi Light",
+      "samples": {
+        "pa": [
+          "9caacae3a488d58dff3c412f5c03aba3ab2d2f2106a91ded1d6d6dbafbb20830",
+          1133,
+          112
+        ]
+      },
+      "style": "normal",
+      "weight": 300
+    },
+    {
+      "defaultLanguage": "pa",
+      "family": "Lahore Gurmukhi",
+      "name": "Lahore Gurmukhi Regular",
+      "samples": {
+        "pa": [
+          "c607a733e1229fe81fa42cfa6f81e610785c51c546d3043bd973cb03a5b87729",
+          1164,
+          113
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "pa",
+      "family": "Lahore Gurmukhi",
+      "name": "Lahore Gurmukhi Medium",
+      "samples": {
+        "pa": [
+          "4b2b871e3da75fc9e1fa5d8eea6267bcb6823b45d3f004dc904ac2ba91fbd49f",
+          1183,
+          112
+        ]
+      },
+      "style": "normal",
+      "weight": 500
+    },
+    {
+      "defaultLanguage": "pa",
+      "family": "Lahore Gurmukhi",
+      "name": "Lahore Gurmukhi SemiBold",
+      "samples": {
+        "pa": [
+          "3d1cdd56b3dd83526e85d474a935cab89a5a79f74f753529dcf9cf128d491424",
+          1223,
+          114
+        ]
+      },
+      "style": "normal",
+      "weight": 600
+    },
+    {
+      "defaultLanguage": "pa",
+      "family": "Lahore Gurmukhi",
+      "name": "Lahore Gurmukhi Bold",
+      "samples": {
+        "pa": [
+          "3ecb449bc1d827e5b2d0f69ffbfa58bb552aa902d2222d8437c3bb82908fd3f0",
+          1232,
+          113
+        ]
+      },
+      "style": "normal",
+      "weight": 700
+    }
+  ],
+  "package": "apple.lahore-gurmukhi",
+  "previewKey": "e63af99be7af8e905a3c6bc9d2ebe09b68c1f4fbd0dacf1e145db105b32ede96",
+  "schema": 1
+}

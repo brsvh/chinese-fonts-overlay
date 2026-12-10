@@ -1,0 +1,36 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "unknown",
+      "family": ".Al Rafidain PUA",
+      "name": ".Al Rafidain PUA Regular",
+      "samples": {
+        "unknown": [
+          "c92f247d4a5efaa57ac164e8459b9febac736356eefaf6b93895e2b9a6b791e3",
+          137,
+          73,
+          12
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "Al Rafidain",
+      "name": "Al Rafidain Regular",
+      "samples": {
+        "ar": [
+          "e2418a547440bc23fc0a8b74c8c150ff1050623a62feb7e8e1c3f37168abf453",
+          198,
+          91
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    }
+  ],
+  "package": "apple.al-rafidain",
+  "previewKey": "ab36925b2f2d1129d27e4ed5e15c2adfc98c1edcf2f25c60b3b6581c85f20b3a",
+  "schema": 1
+}

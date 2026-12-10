@@ -1,0 +1,39 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": null,
+      "family": ".KufiStandardGK PUA",
+      "name": ".KufiStandardGK PUA Regular",
+      "samples": {},
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "KufiStandardGK",
+      "name": "KufiStandardGK Regular",
+      "samples": {
+        "ar": [
+          "00bde1c6746a9d188d52536d6e336c540d9d6f280991ee3502fda1d30c4c3384",
+          809,
+          97
+        ],
+        "az-ir": [
+          "aef77e9ca41ce4ad22138473287062c8a9fa1e495419a1530e43d6642697b69c",
+          1203,
+          95
+        ],
+        "fa": [
+          "54a1eb77f1349fac5d72d86ec4c920c487d3311c2b3df1e258be454a6b181852",
+          1232,
+          89
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    }
+  ],
+  "package": "apple.kufistandardgk",
+  "previewKey": "c619e25d5a2173f75d0778e4475bfaf00dcae47ba4a524116aecea6ee3781a8e",
+  "schema": 1
+}

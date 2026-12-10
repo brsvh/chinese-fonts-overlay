@@ -1,0 +1,36 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "unknown",
+      "family": ".Laimoon PUA",
+      "name": ".Laimoon PUA Regular",
+      "samples": {
+        "unknown": [
+          "86aa1339d64f83b60447cea42be2f5251bdecf4b1aee3cbd479e712af0639d2f",
+          283,
+          72,
+          12
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "Laimoon",
+      "name": "Laimoon Regular",
+      "samples": {
+        "ar": [
+          "a1b6472ee62a5eea2de4639ade4f4f77de41343ca46bc85c154b1e0dbecfa775",
+          760,
+          100
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    }
+  ],
+  "package": "apple.laimoon",
+  "previewKey": "32d8ce2a6adfc9257c1f084e124347c25ea16c9d5cd6cb83c27381470a0d2b78",
+  "schema": 1
+}

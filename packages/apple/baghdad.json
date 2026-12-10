@@ -1,0 +1,39 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": null,
+      "family": ".Baghdad PUA",
+      "name": ".Baghdad PUA Regular",
+      "samples": {},
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "Baghdad",
+      "name": "Baghdad Regular",
+      "samples": {
+        "ar": [
+          "0bd46e7af18dfff7edd2223d3fafd907ff04d1ac0c932542b7fb9379f1470a84",
+          638,
+          108
+        ],
+        "az-ir": [
+          "28c77b9ec9e814b609e431693fc755e9c6334bf5626240de39f43c226c0b7f32",
+          1114,
+          109
+        ],
+        "fa": [
+          "93e79d25a26ea900c6483b963d6d7d18416a85ec7c4f4bb6d5cc58e2d7fd4854",
+          1232,
+          100
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    }
+  ],
+  "package": "apple.baghdad",
+  "previewKey": "9998ef109449bcc547184bbec2de8e04e34edfcb477e4cbe636caf4a7eb3f8d2",
+  "schema": 1
+}

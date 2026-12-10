@@ -1,0 +1,36 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "unknown",
+      "family": ".Algiers PUA",
+      "name": ".Algiers PUA Regular",
+      "samples": {
+        "unknown": [
+          "137a085b516d27b2e4bf7ec59e948cd1903697ef8a07e0b5811b99ee5446e80c",
+          263,
+          63,
+          12
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "Algiers",
+      "name": "Algiers Regular",
+      "samples": {
+        "ar": [
+          "afd99e6f0c7b03a03a65c4be090d49e390b4f5479e57e13ce915e16cbdb4a310",
+          648,
+          95
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    }
+  ],
+  "package": "apple.algiers",
+  "previewKey": "8deb42ba2ecec51557847e3542714fde1337e6ca7f7b2791df43ac1564a22f6d",
+  "schema": 1
+}

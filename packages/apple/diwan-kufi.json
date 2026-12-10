@@ -1,0 +1,29 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": null,
+      "family": ".Diwan Kufi PUA",
+      "name": ".Diwan Kufi PUA Regular",
+      "samples": {},
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "Diwan Kufi",
+      "name": "Diwan Kufi Regular",
+      "samples": {
+        "ar": [
+          "f6659b5456cf243d5b0eace120df750fc7a9facea0d29f13dd72f197370deb86",
+          789,
+          134
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    }
+  ],
+  "package": "apple.diwan-kufi",
+  "previewKey": "f86dde57101c2ea62199776cb22e88e3566c52389e1d27e296f80b9a3675e370",
+  "schema": 1
+}

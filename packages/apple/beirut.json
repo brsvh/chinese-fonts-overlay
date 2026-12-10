@@ -1,0 +1,36 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "unknown",
+      "family": ".Beirut PUA",
+      "name": ".Beirut PUA Regular",
+      "samples": {
+        "unknown": [
+          "bdf5d56d593e2e0dfa303a3e58057b7b5ae424f5ff24952a5fe2a09b161c7492",
+          266,
+          64,
+          12
+        ]
+      },
+      "style": "normal",
+      "weight": 700
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "Beirut",
+      "name": "Beirut Regular",
+      "samples": {
+        "ar": [
+          "a7e359e980283c8083dad8b21dc95f229cbce7c6ee6954c58051e58267136424",
+          664,
+          94
+        ]
+      },
+      "style": "normal",
+      "weight": 700
+    }
+  ],
+  "package": "apple.beirut",
+  "previewKey": "e4848b52bdf92c24df19c2a3f345251269f4b784f1a467e4e1a2ff0eb42d98ee",
+  "schema": 1
+}

@@ -1,0 +1,36 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "unknown",
+      "family": ".Al Tarikh PUA",
+      "name": ".Al Tarikh PUA Regular",
+      "samples": {
+        "unknown": [
+          "470f80d95781b415523c997c95a5524720b9b2d647675dc63b9050c4f53f3cd4",
+          292,
+          67,
+          12
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "Al Tarikh",
+      "name": "Al Tarikh Regular",
+      "samples": {
+        "ar": [
+          "4ebd71011c38263b6b3dd90176fb9d6f9e0dc75df2385bccebe3c562a1445607",
+          592,
+          103
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    }
+  ],
+  "package": "apple.al-tarikh",
+  "previewKey": "2302730ee658ee5de02efa2daefa9d245f7b549ad2d387bf6db8bc99fd40fffe",
+  "schema": 1
+}

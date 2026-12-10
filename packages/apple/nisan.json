@@ -1,0 +1,36 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "unknown",
+      "family": ".Nisan PUA",
+      "name": ".Nisan PUA Regular",
+      "samples": {
+        "unknown": [
+          "0f6345b078d0811ec8dfc747cf290786dcbf604262ac9196d20ebfd21d4c3301",
+          298,
+          69,
+          12
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "Nisan",
+      "name": "Nisan Regular",
+      "samples": {
+        "ar": [
+          "2276fedf384b846b992d4a03059ac9db82aeb42ddeb43ea25435cc7f28a5d4e9",
+          550,
+          103
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    }
+  ],
+  "package": "apple.nisan",
+  "previewKey": "ef1709508e0d0b3ffc0b9e0fe4de9dac036c73a8b7e168c8ecb31d15ee477ddc",
+  "schema": 1
+}

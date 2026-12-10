@@ -1,0 +1,94 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "unknown",
+      "family": ".Muna PUA",
+      "name": ".Muna PUA Regular",
+      "samples": {
+        "unknown": [
+          "6ad38651fcf3cb0ebc7069eb6428b4605cde0d70042a10fb15ea65380e3711cc",
+          301,
+          67,
+          12
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "unknown",
+      "family": ".Muna PUA",
+      "name": ".Muna PUA Bold",
+      "samples": {
+        "unknown": [
+          "c839ba992fe15ced0d3e71d317ed6192609eacc3dc6e4e7a02fde3b745907597",
+          282,
+          65,
+          12
+        ]
+      },
+      "style": "normal",
+      "weight": 700
+    },
+    {
+      "defaultLanguage": "unknown",
+      "family": ".Muna PUA",
+      "name": ".Muna PUA Black",
+      "samples": {
+        "unknown": [
+          "9020e8f6a6e4e08fb1d7a95ccb0fb42e4ad4fe67130ff07da50b9fd0ad1c2964",
+          327,
+          71,
+          12
+        ]
+      },
+      "style": "normal",
+      "weight": 900
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "Muna",
+      "name": "Muna Regular",
+      "samples": {
+        "ar": [
+          "58b04fd9c225ae932c5ff384b9a2346a5bd462d4462a58c818835dcaaae45327",
+          670,
+          95
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "Muna",
+      "name": "Muna Bold",
+      "samples": {
+        "ar": [
+          "9d0f2d5b253f17904fcec4f5970cea36acf169c6958e44c8b20a7aecb672ca6d",
+          674,
+          89
+        ]
+      },
+      "style": "normal",
+      "weight": 700
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "Muna",
+      "name": "Muna Black",
+      "samples": {
+        "ar": [
+          "ac12113e7adee4dc7810ee2b08393c84115bcddb68275d2245d5ea8f3e021515",
+          751,
+          99
+        ]
+      },
+      "style": "normal",
+      "weight": 900
+    }
+  ],
+  "package": "apple.muna",
+  "previewKey": "66c40d0241d98c69a5e4136b5505b98462af2a6ff4f23da918d29e7e5d824598",
+  "schema": 1
+}

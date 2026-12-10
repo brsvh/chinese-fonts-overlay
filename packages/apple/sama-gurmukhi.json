@@ -1,0 +1,91 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "pa",
+      "family": "Sama Gurmukhi",
+      "name": "Sama Gurmukhi Book",
+      "samples": {
+        "pa": [
+          "5d52c92b0ba83dd51b4bb33c2125add3da051a10ce64b23b6a3bba7ec10bf16c",
+          1232,
+          113
+        ]
+      },
+      "style": "normal",
+      "weight": 350
+    },
+    {
+      "defaultLanguage": "pa",
+      "family": "Sama Gurmukhi",
+      "name": "Sama Gurmukhi Regular",
+      "samples": {
+        "pa": [
+          "89370c48af85dc5ac52d6d50ad2dc77d50b9e8dd444cd70c6ec3661f14999e18",
+          1232,
+          113
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "pa",
+      "family": "Sama Gurmukhi",
+      "name": "Sama Gurmukhi Medium",
+      "samples": {
+        "pa": [
+          "adb4771c20c676708a1d05be73745fab75c14902f4469f37db4f9ce7c2d3fd12",
+          1232,
+          116
+        ]
+      },
+      "style": "normal",
+      "weight": 500
+    },
+    {
+      "defaultLanguage": "pa",
+      "family": "Sama Gurmukhi",
+      "name": "Sama Gurmukhi SemiBold",
+      "samples": {
+        "pa": [
+          "9dff8d612327cf81917a93630189ea4de943601b8cad5649dab21fa1e78c816c",
+          1232,
+          114
+        ]
+      },
+      "style": "normal",
+      "weight": 600
+    },
+    {
+      "defaultLanguage": "pa",
+      "family": "Sama Gurmukhi",
+      "name": "Sama Gurmukhi Bold",
+      "samples": {
+        "pa": [
+          "236ca609e9906297749f33e43549df8a4ec272ad9f8660934e3ae1e900fdda5f",
+          1232,
+          115
+        ]
+      },
+      "style": "normal",
+      "weight": 700
+    },
+    {
+      "defaultLanguage": "pa",
+      "family": "Sama Gurmukhi",
+      "name": "Sama Gurmukhi ExtraBold",
+      "samples": {
+        "pa": [
+          "31933f5b7c2a6f72ea3b0dc287f5c1ae7f460f5f85c294c5f8f203a299ebbc1d",
+          1232,
+          119
+        ]
+      },
+      "style": "normal",
+      "weight": 800
+    }
+  ],
+  "package": "apple.sama-gurmukhi",
+  "previewKey": "3a0cae406cb58967bdcd239f642e0c702a0b2af79084155584044053021ae671",
+  "schema": 1
+}

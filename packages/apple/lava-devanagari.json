@@ -1,0 +1,1723 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "en",
+      "family": "Lava Devanagari",
+      "name": "Lava Devanagari Regular",
+      "samples": {
+        "aa": [
+          "3d48d5d9d1aa6b1e0442cf8020ad779b37e05f7a25bdf118fda7f29fe8b28559",
+          567,
+          88
+        ],
+        "agr": [
+          "ea5fd4b0b70e94266ccd27923cb5bd49b9571e61d8cc60100184abca979a8a0e",
+          1232,
+          89
+        ],
+        "an": [
+          "4b06c452ba31d6ae0a2f04d1207098afff90be3985dd92f64d727b1427fc3b99",
+          820,
+          89
+        ],
+        "ay": [
+          "753c423d135837628dd34ceecb1a00dba421a553fb25fef64358f865014fcc3d",
+          460,
+          89
+        ],
+        "ayc": [
+          "da77c497b7b07663e27d41981a4200117896461fd0ad0286b423321b9d1eda7c",
+          1232,
+          87
+        ],
+        "bem": [
+          "c9409d01935c929bb33232b2e434fb5dec4c6d580ad1b23f808859275c001a68",
+          1232,
+          88
+        ],
+        "bi": [
+          "371da4fb3fd17dc5ebc64f26c9000996fdc0588a45757dcda9fd673e7dd8e439",
+          1232,
+          93
+        ],
+        "br": [
+          "a767aa00bc599ec2a9c6cbfa289fe3531f3cab5d31deed758f13aa109e694c28",
+          739,
+          89
+        ],
+        "ch": [
+          "7483b18464b7fb6f2263a19680475b1454085ee6b3eae3bdcd69e96a5fab061e",
+          1232,
+          88
+        ],
+        "co": [
+          "52d2461c12172b1d52cd49e0dd59d53bef5e917be6c0f26be9ce3639e4699c14",
+          1232,
+          94
+        ],
+        "da": [
+          "3dcd452c699b0ca1cda497811a6824c7a273a15c76f9e7b221933cac644dce66",
+          1232,
+          62
+        ],
+        "de": [
+          "694aaef025cbbb717b0979a9e8cb911f60b8a45e36ee0d412356e4cc229be90a",
+          1232,
+          72
+        ],
+        "en": [
+          "66256348f1feaa2e37f308a5a83ace029ccd383c911f00a6dc5534e3fb61d27c",
+          1035,
+          96
+        ],
+        "es": [
+          "3bb100b4a0dc0b377b17567a5c64571e369da5d3d56cb5d6c5eaf7ecc079210e",
+          1232,
+          78
+        ],
+        "et": [
+          "7a7fe38d40692f598ad946b915591c3fc8f524ff42d13b29098f4584715b8b97",
+          1158,
+          96
+        ],
+        "eu": [
+          "53d17a7e50a9e0e2d2db7ab6908249579c7caa7c1624d1cb578b133044f4b635",
+          1231,
+          96
+        ],
+        "fi": [
+          "adf28bc0d9c1d3f8e461a459177028d7df72a4d09fbba6f04d4c132a727219d8",
+          1232,
+          82
+        ],
+        "fil": [
+          "18198e6b4e8c6e0c2ac8014c3b60ab67e09fbf5195cab5e7c48de37c7b720c2b",
+          1232,
+          85
+        ],
+        "fj": [
+          "c9409d01935c929bb33232b2e434fb5dec4c6d580ad1b23f808859275c001a68",
+          1232,
+          88
+        ],
+        "fo": [
+          "9e03d899b6bb06eded4df6828c615aed319841250f7fbd468b7f509c3981294f",
+          964,
+          101
+        ],
+        "fr": [
+          "5e275f0cf358197aedabab31d741a4bfa99c85d954fde2f487f12f276adf08bc",
+          1232,
+          72
+        ],
+        "fur": [
+          "6f4be3682e0f1b51b363b42d3399770c76a347879d7539a81a203125bd5f320a",
+          795,
+          88
+        ],
+        "fy": [
+          "1635e66cb829188115e2331ea320a89c1dd100e25195746a638406013ebf2d06",
+          1232,
+          84
+        ],
+        "gd": [
+          "61a017ad6ad53e7d86f12fe93668596fc0b150beb28a157a0d3c26f85f727a47",
+          1232,
+          86
+        ],
+        "gl": [
+          "bcc82d1b49c21fe545c3f0083b6ed453d8980452ce83df41b2ba5dcc932f9754",
+          1183,
+          95
+        ],
+        "gv": [
+          "7e5cae0b40efd79907786967b3cf7c9eb2447df0f49efb4b821bbf2432596bb0",
+          1232,
+          83
+        ],
+        "ho": [
+          "c9409d01935c929bb33232b2e434fb5dec4c6d580ad1b23f808859275c001a68",
+          1232,
+          88
+        ],
+        "ht": [
+          "a26767b41463d9d9e887b00eb162b1d7015960fe319124a4acca8fee156458d5",
+          1232,
+          90
+        ],
+        "ia": [
+          "c9409d01935c929bb33232b2e434fb5dec4c6d580ad1b23f808859275c001a68",
+          1232,
+          88
+        ],
+        "id": [
+          "815ac2706d7fa73340549f2ce932993196da1a711644a8fd0cbed209d403eeca",
+          1232,
+          90
+        ],
+        "ie": [
+          "e812a4ccf6d4e322d3a321a5626502a4c9bba849c41787dd223c7a4d0256a472",
+          681,
+          101
+        ],
+        "io": [
+          "c9409d01935c929bb33232b2e434fb5dec4c6d580ad1b23f808859275c001a68",
+          1232,
+          88
+        ],
+        "is": [
+          "98191f34c7ff09ff5bda6dd6730e25ed0c9fd9a28c95547e8471c338367d6b19",
+          1232,
+          84
+        ],
+        "it": [
+          "8961b358bbae488aa2e403499ffa7fba7b3c0583fb9257518d9f89c5897f4264",
+          1232,
+          81
+        ],
+        "kj": [
+          "c9409d01935c929bb33232b2e434fb5dec4c6d580ad1b23f808859275c001a68",
+          1232,
+          88
+        ],
+        "kwm": [
+          "c9409d01935c929bb33232b2e434fb5dec4c6d580ad1b23f808859275c001a68",
+          1232,
+          88
+        ],
+        "lb": [
+          "647ae7bd8db96346682c7b78370dfedc0f7098d2f3e099f53f9cedbf70606bfc",
+          1232,
+          85
+        ],
+        "li": [
+          "81489932f0ac52e79fcb2ea66474398786d180cd56125a940286eafbe6003fb6",
+          594,
+          88
+        ],
+        "lij": [
+          "1622d34809064c8d1e32e489c0f4a502bfb681b7a1144bba4fcce79bc0cc2c0a",
+          1232,
+          97
+        ],
+        "mfe": [
+          "52d2461c12172b1d52cd49e0dd59d53bef5e917be6c0f26be9ce3639e4699c14",
+          1232,
+          94
+        ],
+        "mg": [
+          "1b438b78385105c1e7d51be4f4102d8f74252201aeeb7c6a64c0da0b6c0271e6",
+          1232,
+          90
+        ],
+        "mjw": [
+          "28c2235a5603db22ea1763fbbbd242135e351e41a2656b24bc6e295b32fe56cf",
+          1135,
+          102
+        ],
+        "ms": [
+          "f31b6e7e74f5a86bb53fc0352315ba0f6fcada00c020c06b9fb2b284293cc444",
+          1232,
+          80
+        ],
+        "nb": [
+          "d1a3c5dc27bdd21e77add7b6d44e36b4625fd1af1f38ae4cfee9cbf0e4fa0afd",
+          1232,
+          73
+        ],
+        "nds": [
+          "5a878817bdb15c0c79e2358c4ff7765e7fdfe96136779221c5a8a39e9ba25ec6",
+          1232,
+          93
+        ],
+        "ne": [
+          "429881d45f0da5acfadaaf34736d26442a2ab9c444cac41471c82002860b4cf7",
+          816,
+          120
+        ],
+        "ng": [
+          "c9409d01935c929bb33232b2e434fb5dec4c6d580ad1b23f808859275c001a68",
+          1232,
+          88
+        ],
+        "nl": [
+          "299363cf65465d0c95af2bf76cff52322e3999cd8b84ee18726e6ccf6561a49e",
+          1232,
+          88
+        ],
+        "nn": [
+          "df46795f31f48d293fda1bc2dcb6c2c495fbeff168dec6de67bbfc888eb9e579",
+          1008,
+          96
+        ],
+        "no": [
+          "d1a3c5dc27bdd21e77add7b6d44e36b4625fd1af1f38ae4cfee9cbf0e4fa0afd",
+          1232,
+          73
+        ],
+        "nr": [
+          "c9409d01935c929bb33232b2e434fb5dec4c6d580ad1b23f808859275c001a68",
+          1232,
+          88
+        ],
+        "nso": [
+          "51b9a4da0fe4844bc5ad1409e85145fb898fb4dc56ad46ad7a755af98d803581",
+          1232,
+          94
+        ],
+        "oc": [
+          "8dd72870137e1f12672c8f3d30b5f680dea9bbbba069879a4622521bb3a7af39",
+          1133,
+          96
+        ],
+        "om": [
+          "c9409d01935c929bb33232b2e434fb5dec4c6d580ad1b23f808859275c001a68",
+          1232,
+          88
+        ],
+        "pap-an": [
+          "bec74cd7251a1b834d82c4db8efaf9628210160203e524a75455281fccecb5ce",
+          1180,
+          89
+        ],
+        "pap-aw": [
+          "262c49cddbaeb6ea0b680248fe0ce0425078da8ef04d07c4e7a7862fa6cf9f07",
+          1232,
+          89
+        ],
+        "pt": [
+          "15ca72d17e7f81fc50dc04c537c4755ebafebf2b1350378a00668cac0e456d77",
+          1232,
+          69
+        ],
+        "rm": [
+          "1360a464672cd86594d3b4f1d22d3e1f9d29bf2711635e3ff51c15223bd0ccf7",
+          758,
+          88
+        ],
+        "rn": [
+          "c9409d01935c929bb33232b2e434fb5dec4c6d580ad1b23f808859275c001a68",
+          1232,
+          88
+        ],
+        "rw": [
+          "c9409d01935c929bb33232b2e434fb5dec4c6d580ad1b23f808859275c001a68",
+          1232,
+          88
+        ],
+        "sc": [
+          "5df17d1306dee3a7aae37a07d346030ff623cbff2fe3613f4d72ea59a28675bc",
+          567,
+          88
+        ],
+        "sg": [
+          "5d957563f30de1db0e8a944834e3c634418e7469d4a29fc29fc44e2c1663ad44",
+          1122,
+          88
+        ],
+        "sma": [
+          "20562f6cacb172a93d1b73314fa214aaf81ee9d5a41e3715f27dbf98e7f1196d",
+          444,
+          93
+        ],
+        "smj": [
+          "8ab3ec0443c76e95df4bc628ab611569c9ed13229437f88fb400e5eac32ac065",
+          482,
+          93
+        ],
+        "sn": [
+          "c9409d01935c929bb33232b2e434fb5dec4c6d580ad1b23f808859275c001a68",
+          1232,
+          88
+        ],
+        "sq": [
+          "e041b1b0ebbe4095737c464d53c4c58840f71167e67249655e8a44ff89916e84",
+          1232,
+          95
+        ],
+        "ss": [
+          "c9409d01935c929bb33232b2e434fb5dec4c6d580ad1b23f808859275c001a68",
+          1232,
+          88
+        ],
+        "st": [
+          "c9409d01935c929bb33232b2e434fb5dec4c6d580ad1b23f808859275c001a68",
+          1232,
+          88
+        ],
+        "sv": [
+          "33a2b73aad2da2bbd2a248cb576d030103f63287f5e801bda5aaf0f4d6a0a22a",
+          1232,
+          82
+        ],
+        "sw": [
+          "c9409d01935c929bb33232b2e434fb5dec4c6d580ad1b23f808859275c001a68",
+          1232,
+          88
+        ],
+        "tn": [
+          "51b9a4da0fe4844bc5ad1409e85145fb898fb4dc56ad46ad7a755af98d803581",
+          1232,
+          94
+        ],
+        "tpi": [
+          "28c2235a5603db22ea1763fbbbd242135e351e41a2656b24bc6e295b32fe56cf",
+          1135,
+          102
+        ],
+        "ts": [
+          "c9409d01935c929bb33232b2e434fb5dec4c6d580ad1b23f808859275c001a68",
+          1232,
+          88
+        ],
+        "unm": [
+          "28c2235a5603db22ea1763fbbbd242135e351e41a2656b24bc6e295b32fe56cf",
+          1135,
+          102
+        ],
+        "uz": [
+          "c9409d01935c929bb33232b2e434fb5dec4c6d580ad1b23f808859275c001a68",
+          1232,
+          88
+        ],
+        "vo": [
+          "338e06afd9faeebc3dfa5be9106a3ac493780ae02143f049ee50edaac459a271",
+          1232,
+          95
+        ],
+        "vot": [
+          "78e2d45598f0a651f69b5f0b40eb8a8d8b0942ead390412e27630749d3b363d2",
+          587,
+          89
+        ],
+        "wa": [
+          "a7da9d0be27dd4abeb2c627c3d426ad8c96cca6faa9ba1c4f008b14673007b23",
+          1232,
+          90
+        ],
+        "wae": [
+          "5a878817bdb15c0c79e2358c4ff7765e7fdfe96136779221c5a8a39e9ba25ec6",
+          1232,
+          93
+        ],
+        "xh": [
+          "c9409d01935c929bb33232b2e434fb5dec4c6d580ad1b23f808859275c001a68",
+          1232,
+          88
+        ],
+        "yap": [
+          "98b7e63ddc96a03a22b87489073f327f97eefeb57a56841cb7331d3f8d7b014b",
+          1232,
+          93
+        ],
+        "yuw": [
+          "28c2235a5603db22ea1763fbbbd242135e351e41a2656b24bc6e295b32fe56cf",
+          1135,
+          102
+        ],
+        "za": [
+          "c9409d01935c929bb33232b2e434fb5dec4c6d580ad1b23f808859275c001a68",
+          1232,
+          88
+        ],
+        "zu": [
+          "c9409d01935c929bb33232b2e434fb5dec4c6d580ad1b23f808859275c001a68",
+          1232,
+          88
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "en",
+      "family": "Lava Devanagari",
+      "name": "Lava Devanagari Medium",
+      "samples": {
+        "aa": [
+          "2cb7b50485a242758fca3ce38bcbea8d3a5a824ff8e407f0529164b6624a832d",
+          576,
+          88
+        ],
+        "agr": [
+          "771828f7aea79370801ab9727d971b384e11304ac2b235f685e3c75d02f8ee39",
+          1232,
+          88
+        ],
+        "an": [
+          "e1173664d57ab6d4589e40af668d36bd4af4de7a77d0e2a36ce476eaf6981570",
+          832,
+          89
+        ],
+        "ay": [
+          "ffa5d858e1b3b8397ce2ee4062aa6f1873efa47e78f686e88d5bcf5d02d1e37c",
+          468,
+          88
+        ],
+        "ayc": [
+          "d29f76d349594b887dbfcf9e9e7cbcfdfe41623baa67918117eac2ba80206f7d",
+          1232,
+          86
+        ],
+        "bem": [
+          "eb55e4c44c772d234362114e22c426b5a52823315d53c37de257126c9065fa73",
+          1232,
+          87
+        ],
+        "bi": [
+          "bc47c5dc40b3c3a4353507ed9bb9891fae82f4442bc97a551e88b0be66464dd0",
+          1232,
+          91
+        ],
+        "br": [
+          "191979f0bfd525553d7a24633bef3cb88737c835e6390534cb13370fa90f1dca",
+          749,
+          89
+        ],
+        "ch": [
+          "497c5a08fe3e4b27d70869009e97191f6833d579446a8513a15e89a9edb01bb7",
+          1232,
+          85
+        ],
+        "co": [
+          "f9bf5b783a61bf14713014b14e3d7effb58d19464c6760dc16392d9ff56dcd55",
+          1232,
+          94
+        ],
+        "da": [
+          "87019c275b7b8013d23eff4a92c00e6746113a10c47285862307069b1deb1331",
+          1232,
+          61
+        ],
+        "de": [
+          "d3e9632bdff75a3d75c9d2f816000ceb8eabc5611914ec00cf1af7efe9341829",
+          1232,
+          70
+        ],
+        "en": [
+          "2354e4f0f6127841cc5521758f5d7137b2d6275c88626873ee9355179969949c",
+          1076,
+          96
+        ],
+        "es": [
+          "028274da1dabd2ea848707bfa9056cff84b566f9c1965c2c8c2755319efe1363",
+          1232,
+          77
+        ],
+        "et": [
+          "4be02dd882527cc395cb835a96da6b1950554d53456f9e6ae437d5c188ab7906",
+          1202,
+          96
+        ],
+        "eu": [
+          "a19d6bedd4d2ab7dec78b1fd412f901558bfaf556d1585f814c1ee68f417abca",
+          1232,
+          94
+        ],
+        "fi": [
+          "87e5981fbe7a93c0b59af5b719a11481154cb2dd041c72c41272d4d4e8156569",
+          1232,
+          80
+        ],
+        "fil": [
+          "b9e1b3bc6c3958eb258ad23a4eec4f8ca09f2dd530731e8d3e9111a24e5dca9f",
+          1232,
+          83
+        ],
+        "fj": [
+          "eb55e4c44c772d234362114e22c426b5a52823315d53c37de257126c9065fa73",
+          1232,
+          87
+        ],
+        "fo": [
+          "171059f7dba48c551bb88b8ce5e0e30cd25198d68b564eed791ad5f77bcf906d",
+          980,
+          101
+        ],
+        "fr": [
+          "1e6d685b8290b54fd41121415eb7182c09d6dfe321b34fe6927403f76ab2eff0",
+          1232,
+          71
+        ],
+        "fur": [
+          "6e64a2dba7fc23d7af56cdfb88d9045424fefbde5bdaab15ca4976fc4b43c55a",
+          806,
+          88
+        ],
+        "fy": [
+          "ec28c48687b0c8e15253721eaa60509aec11c90d9991ebaed42abef183e2396f",
+          1232,
+          84
+        ],
+        "gd": [
+          "56805d2e24d41ea5c5bee60d08a1d11245cca9242590f1e515f6b37c2dfa68eb",
+          1232,
+          84
+        ],
+        "gl": [
+          "1cb1fd200c66df0b5582e6661991aaea1e543838605855072b746f44fb1c8fee",
+          1229,
+          95
+        ],
+        "gv": [
+          "bff9f226717a4fc4e20260d84032a360dc4242f148d47b26aa3b566eeba6d8d4",
+          1232,
+          81
+        ],
+        "ho": [
+          "eb55e4c44c772d234362114e22c426b5a52823315d53c37de257126c9065fa73",
+          1232,
+          87
+        ],
+        "ht": [
+          "d9901a77a35742d433fb6285dc55d07d36cfe3c8e0460d376dd334571533b580",
+          1232,
+          89
+        ],
+        "ia": [
+          "eb55e4c44c772d234362114e22c426b5a52823315d53c37de257126c9065fa73",
+          1232,
+          87
+        ],
+        "id": [
+          "2e54356fa5a49f438d9b26407af6ca9fc39e88494e161a4a95144f6aa1c01fe6",
+          1232,
+          89
+        ],
+        "ie": [
+          "f91a7e19aba1584bad268b291f4c6870794b6c67bac8f5900b223706fc17c20f",
+          691,
+          101
+        ],
+        "io": [
+          "eb55e4c44c772d234362114e22c426b5a52823315d53c37de257126c9065fa73",
+          1232,
+          87
+        ],
+        "is": [
+          "8b747bd043dc9f726588311794bb6123d389143ced69aa559d0e61ba7e6619d9",
+          1232,
+          82
+        ],
+        "it": [
+          "e02732ac660375807532f74fb56fd0623aab1d5e3c2c24f147add28b65d45aee",
+          1232,
+          80
+        ],
+        "kj": [
+          "eb55e4c44c772d234362114e22c426b5a52823315d53c37de257126c9065fa73",
+          1232,
+          87
+        ],
+        "kwm": [
+          "eb55e4c44c772d234362114e22c426b5a52823315d53c37de257126c9065fa73",
+          1232,
+          87
+        ],
+        "lb": [
+          "017d4a2a9e3b4828519c5c8a5834beef3efc00f2a3872206f6e549e4c3d70b96",
+          1232,
+          85
+        ],
+        "li": [
+          "8dc716fc436d92409ca0499bab73debce2b48015b653608b13ca3ca4f9661e2d",
+          603,
+          89
+        ],
+        "lij": [
+          "189a586cfd86952380836ae454e239331254c6fc72d4df5e19a6144395dd391e",
+          1232,
+          97
+        ],
+        "mfe": [
+          "f9bf5b783a61bf14713014b14e3d7effb58d19464c6760dc16392d9ff56dcd55",
+          1232,
+          94
+        ],
+        "mg": [
+          "17b8ee06189c2898040c4ee1c878295e74e5d495255f0a532ebb44ce32256dac",
+          1232,
+          89
+        ],
+        "mjw": [
+          "e833655baa7c950b6b38b03cf7e7811c6ed4aa3fcb49e6baddbd33d7a6a50ff5",
+          1154,
+          102
+        ],
+        "ms": [
+          "409395dc30ee52a02cb807259d7d98422b7ec4fc44c458df811ac224f11bf3b1",
+          1232,
+          78
+        ],
+        "nb": [
+          "2c18cac5afc8f4f07325e7c84f4a6d7c3bbbdcb036ad6ddf683618345e48b37e",
+          1232,
+          72
+        ],
+        "nds": [
+          "99564a97c8e785d5f48291716ebe63cffdf737583b51e2961a0ead516bd19fbe",
+          1232,
+          93
+        ],
+        "ne": [
+          "551b9e477c9be44c265b2f14a1d3e3bd223f3f0083f183fb3735bec2b59d18d8",
+          826,
+          124
+        ],
+        "ng": [
+          "eb55e4c44c772d234362114e22c426b5a52823315d53c37de257126c9065fa73",
+          1232,
+          87
+        ],
+        "nl": [
+          "d730c0afc68978f1e6ae70d65f1337698313e35ada405cb95b8f7273bfef8f34",
+          1232,
+          86
+        ],
+        "nn": [
+          "089569652cbaa790c3fff63f93cf0a7f97f1675c73ad0bb89f845962b205c1f4",
+          1042,
+          96
+        ],
+        "no": [
+          "2c18cac5afc8f4f07325e7c84f4a6d7c3bbbdcb036ad6ddf683618345e48b37e",
+          1232,
+          72
+        ],
+        "nr": [
+          "eb55e4c44c772d234362114e22c426b5a52823315d53c37de257126c9065fa73",
+          1232,
+          87
+        ],
+        "nso": [
+          "ba2a0cabc2f69093ce1a476436e85c0944dac7edf8391e50b2424dfeffee1a0d",
+          1232,
+          92
+        ],
+        "oc": [
+          "fafe2dd7bee2edc49355f86b35ac08aa1193c646fa04c777994af66bb3255f5f",
+          1175,
+          96
+        ],
+        "om": [
+          "eb55e4c44c772d234362114e22c426b5a52823315d53c37de257126c9065fa73",
+          1232,
+          87
+        ],
+        "pap-an": [
+          "92f5ded2c6c6e8697d0b401978b511de73db696c907841835c149c3a101e2453",
+          1196,
+          89
+        ],
+        "pap-aw": [
+          "d1aa67ab1597e8f555b94a0f6977459c4db02d5f1c7d3f0c19dfbb74b45e4090",
+          1232,
+          88
+        ],
+        "pt": [
+          "4cfe3b1b5a015022930762b779220ca8585d33f9bc752dbb799cfd49cba3a0dd",
+          1232,
+          67
+        ],
+        "rm": [
+          "48e80e73721f1d1e7e4382cb096523813dbe582c356fdf39d171548cc63ce5c1",
+          771,
+          88
+        ],
+        "rn": [
+          "eb55e4c44c772d234362114e22c426b5a52823315d53c37de257126c9065fa73",
+          1232,
+          87
+        ],
+        "rw": [
+          "eb55e4c44c772d234362114e22c426b5a52823315d53c37de257126c9065fa73",
+          1232,
+          87
+        ],
+        "sc": [
+          "9ad4745b3bc60d7eed07e1ed3297337ffc3b5153d368eb1bf97f285c24c10a65",
+          576,
+          88
+        ],
+        "sg": [
+          "b99de50168f7fc83e15905c0a4753269b100103cd817536fd7f0eb18c9c14e45",
+          1138,
+          89
+        ],
+        "sma": [
+          "db4fae80a0a6d38fd7ff81a676b07b9ba3163f64546427311800684ce75b14dd",
+          451,
+          93
+        ],
+        "smj": [
+          "5a88094dd998c14b13cf5586536aa0cd5489b9199b949bf28d47461ec8e8c489",
+          488,
+          92
+        ],
+        "sn": [
+          "eb55e4c44c772d234362114e22c426b5a52823315d53c37de257126c9065fa73",
+          1232,
+          87
+        ],
+        "sq": [
+          "03a46bbd738342c8a0f4eb5d9bb102c6e7dca066361136d3717122b875c1124b",
+          1232,
+          93
+        ],
+        "ss": [
+          "eb55e4c44c772d234362114e22c426b5a52823315d53c37de257126c9065fa73",
+          1232,
+          87
+        ],
+        "st": [
+          "eb55e4c44c772d234362114e22c426b5a52823315d53c37de257126c9065fa73",
+          1232,
+          87
+        ],
+        "sv": [
+          "b6076bed7eba0f5e727c738c82d0166ae8670cd3ebcd6f10d50e9f994514edf5",
+          1232,
+          80
+        ],
+        "sw": [
+          "eb55e4c44c772d234362114e22c426b5a52823315d53c37de257126c9065fa73",
+          1232,
+          87
+        ],
+        "tn": [
+          "ba2a0cabc2f69093ce1a476436e85c0944dac7edf8391e50b2424dfeffee1a0d",
+          1232,
+          92
+        ],
+        "tpi": [
+          "e833655baa7c950b6b38b03cf7e7811c6ed4aa3fcb49e6baddbd33d7a6a50ff5",
+          1154,
+          102
+        ],
+        "ts": [
+          "eb55e4c44c772d234362114e22c426b5a52823315d53c37de257126c9065fa73",
+          1232,
+          87
+        ],
+        "unm": [
+          "e833655baa7c950b6b38b03cf7e7811c6ed4aa3fcb49e6baddbd33d7a6a50ff5",
+          1154,
+          102
+        ],
+        "uz": [
+          "eb55e4c44c772d234362114e22c426b5a52823315d53c37de257126c9065fa73",
+          1232,
+          87
+        ],
+        "vo": [
+          "e996fefe53ea13382da85fb3ff5177c5ad819dca55917ad1a870c6c5d8e4e97c",
+          1232,
+          94
+        ],
+        "vot": [
+          "26a76fd34b0cae13971b0b609dbbd6dc01b1c5c37261e05fa44cd55c32f8e8fd",
+          594,
+          89
+        ],
+        "wa": [
+          "f6b55e9c07a1e7400dd6d301b6c5f591f7f1b0826d8ff8c086c87304edd6ef44",
+          1232,
+          88
+        ],
+        "wae": [
+          "99564a97c8e785d5f48291716ebe63cffdf737583b51e2961a0ead516bd19fbe",
+          1232,
+          93
+        ],
+        "xh": [
+          "eb55e4c44c772d234362114e22c426b5a52823315d53c37de257126c9065fa73",
+          1232,
+          87
+        ],
+        "yap": [
+          "2c893f6d5c80e123436fdf930734fa5c26c86c6bfbdea7fbbfe217deef758752",
+          1232,
+          93
+        ],
+        "yuw": [
+          "e833655baa7c950b6b38b03cf7e7811c6ed4aa3fcb49e6baddbd33d7a6a50ff5",
+          1154,
+          102
+        ],
+        "za": [
+          "eb55e4c44c772d234362114e22c426b5a52823315d53c37de257126c9065fa73",
+          1232,
+          87
+        ],
+        "zu": [
+          "eb55e4c44c772d234362114e22c426b5a52823315d53c37de257126c9065fa73",
+          1232,
+          87
+        ]
+      },
+      "style": "normal",
+      "weight": 500
+    },
+    {
+      "defaultLanguage": "en",
+      "family": "Lava Devanagari",
+      "name": "Lava Devanagari Bold",
+      "samples": {
+        "aa": [
+          "2ee1aa011c4a3159941622f04c9ad118f82e258be1d8753a37bda6cd8d71a16f",
+          577,
+          90
+        ],
+        "agr": [
+          "988504d31ce8cf9c75890151783a9a88e62db3a319f7edae843b71b9d527f657",
+          1232,
+          88
+        ],
+        "an": [
+          "9b128ab387e93dc16cd02a125b928ba9bb4bda0e79ffd958c2e964130390e01b",
+          832,
+          90
+        ],
+        "ay": [
+          "32b9c4ee484b5a7c4647c5e9409822fa0427c3f04d3d60cf4652bb111fc07fa4",
+          468,
+          90
+        ],
+        "ayc": [
+          "3adc2221b0b4a4420c236ed66126a39bcfc362240772ba0ea0325d3f351b564c",
+          1232,
+          85
+        ],
+        "bem": [
+          "f609aee8f1b7d57d469f24e99fa3bfa78551c8f032579fa0872ac3a7c9682329",
+          1232,
+          87
+        ],
+        "bi": [
+          "7f59bdffc3af0a31694481f5c7071836fd9fdf4cc1ffa3a0caf54fe1e122e232",
+          1232,
+          89
+        ],
+        "br": [
+          "2e2ffc69f3fd7d1588e70fe911993c99c8b1a8e087a5bb1a86202110c573f520",
+          750,
+          90
+        ],
+        "ch": [
+          "e5b355619a26a8e2f1884f5177de70c2350bc0701be0b4284a5b40b4a9c11247",
+          1232,
+          83
+        ],
+        "co": [
+          "dfc6bc20df0ab265a8941e415dc0b8fd7f65b8aa6f0a55afb7eab3c52b4176d2",
+          1232,
+          95
+        ],
+        "da": [
+          "10b8726e31c388d8c7de043ff1c1a483d318ac3bb4239f670ba8b6fcab5622c0",
+          1232,
+          60
+        ],
+        "de": [
+          "c4264874f939b2d5ac48eef3bbc3e796e993ec22e6111e99accad278d1793368",
+          1232,
+          69
+        ],
+        "en": [
+          "36594f3fd3b16c93945d87872c7ebc493b75b25566c14e1c41c3a787df98fdf4",
+          1110,
+          96
+        ],
+        "es": [
+          "6426d071c8ff86af32fb91c078b3712c464238ba0a689e24a128d0bf6ce68332",
+          1232,
+          75
+        ],
+        "et": [
+          "320769189e507e5ee45944d6eaba9d38d76ec9f117d3a935ce9d1fa93a65efee",
+          1232,
+          96
+        ],
+        "eu": [
+          "d7cceb959e69d42ef8aa4e1e1d833f3b372a9cc5e4bce7c0162e6e42429f0151",
+          1232,
+          92
+        ],
+        "fi": [
+          "b1743255b959aeaeaaca72983f9842812989cfa44824b16ae48ae80ef7d5817b",
+          1232,
+          78
+        ],
+        "fil": [
+          "ac79a0d77f8b431d401752f2951dd2f982aba58bd027c09e593a94d4951a3aef",
+          1232,
+          85
+        ],
+        "fj": [
+          "f609aee8f1b7d57d469f24e99fa3bfa78551c8f032579fa0872ac3a7c9682329",
+          1232,
+          87
+        ],
+        "fo": [
+          "01dc1b9b68d6ae17dce20709df8f0dda020e94af3a3af216411a06c6a7be45d4",
+          983,
+          102
+        ],
+        "fr": [
+          "cf763a53b98f8c9bf2e7e94d02e91ba7f21b8a99be70b2a68cc7207843d67b01",
+          1232,
+          69
+        ],
+        "fur": [
+          "30bd464619ec04f2aa096903dbae16f551b2ae7437369888aa7c962325ac6621",
+          809,
+          89
+        ],
+        "fy": [
+          "64079dad540331e53f4bcce8475c425c5faa4575991cdba2b2026d31c4813c72",
+          1232,
+          86
+        ],
+        "gd": [
+          "4e2908bb4c2feeb5c530a3f77606feb8a0c6f85757105e32ed53cd0bcd03ac9c",
+          1232,
+          82
+        ],
+        "gl": [
+          "37bc427cc889841190c77d7d36c4647c7216a296aaf8097d2510f1b5e2e4d7ea",
+          1232,
+          93
+        ],
+        "gv": [
+          "ab97bc9efc6d293f190e284bbb23a002c534b1ad885768b3ed315320b46bb4eb",
+          1232,
+          79
+        ],
+        "ho": [
+          "f609aee8f1b7d57d469f24e99fa3bfa78551c8f032579fa0872ac3a7c9682329",
+          1232,
+          87
+        ],
+        "ht": [
+          "b6422035e4b7e7b6901fc38f833bab39dc2cfbdd80a4b416e34ae88116a84418",
+          1232,
+          89
+        ],
+        "ia": [
+          "f609aee8f1b7d57d469f24e99fa3bfa78551c8f032579fa0872ac3a7c9682329",
+          1232,
+          87
+        ],
+        "id": [
+          "35746f0aafa6c96f0326e0fb8ec1ed9491fe4f8e3858e68e866ac99a8002d775",
+          1232,
+          88
+        ],
+        "ie": [
+          "cd0daedefa4d1f569393ce80589706826157c6359824c8b832de161281c7ee47",
+          693,
+          102
+        ],
+        "io": [
+          "f609aee8f1b7d57d469f24e99fa3bfa78551c8f032579fa0872ac3a7c9682329",
+          1232,
+          87
+        ],
+        "is": [
+          "926059873f3203d73a3b9e2e8529087bfb2bf3e5152fbf72bc3d2a1f8503090f",
+          1232,
+          81
+        ],
+        "it": [
+          "efa0efff5947a2115d61c6eb81a883b2d48ecef8a23d4fbe5239486ac483f5f6",
+          1232,
+          78
+        ],
+        "kj": [
+          "f609aee8f1b7d57d469f24e99fa3bfa78551c8f032579fa0872ac3a7c9682329",
+          1232,
+          87
+        ],
+        "kwm": [
+          "f609aee8f1b7d57d469f24e99fa3bfa78551c8f032579fa0872ac3a7c9682329",
+          1232,
+          87
+        ],
+        "lb": [
+          "b6bcdecd1fb0dec490092a91d4562e294cd671be97fc5eebc4aabc6077adf86a",
+          1232,
+          86
+        ],
+        "li": [
+          "2b2f554e4ede4b571b1e6e28721e21107d88b4deb080e61b1d7d186c1a2278af",
+          606,
+          91
+        ],
+        "lij": [
+          "ecd10f4bd0e99a2fffb977bc582da6e9a13902cc9350a3f0df8613ba17569936",
+          1232,
+          98
+        ],
+        "mfe": [
+          "dfc6bc20df0ab265a8941e415dc0b8fd7f65b8aa6f0a55afb7eab3c52b4176d2",
+          1232,
+          95
+        ],
+        "mg": [
+          "56841e148f7df40fe054ee4812c817cbd1d46043bd02d246b85675bec19d4f5d",
+          1232,
+          90
+        ],
+        "mjw": [
+          "e0b683cd592c1c2b3f8868507ff138a3b7d6e3705d1d5f7044ac740ba9c723d6",
+          1154,
+          104
+        ],
+        "ms": [
+          "ec48cf10b2359156c2830098056731abf92a2a4cc9d0746d714c871160a6b485",
+          1232,
+          76
+        ],
+        "nb": [
+          "57e741deb42888bac39dc3057bb5cdea0a2364438c88c6fefe9d2db830f1dfec",
+          1232,
+          70
+        ],
+        "nds": [
+          "b065f0f7e6c269c582c6b5d566c40e2cf89375ae4ab97d8da0cd2a3c00856c23",
+          1232,
+          94
+        ],
+        "ne": [
+          "1ee58186f6f12c8b48a886c85aab24ef8a9bb8bb78c5a28771a3c184a3e66ad5",
+          836,
+          128
+        ],
+        "ng": [
+          "f609aee8f1b7d57d469f24e99fa3bfa78551c8f032579fa0872ac3a7c9682329",
+          1232,
+          87
+        ],
+        "nl": [
+          "9e8cf8974e6cd4897ea48fbbbe3bc873db25459d7f2d8b4e3134ddde2a70587f",
+          1232,
+          84
+        ],
+        "nn": [
+          "af28b08101e3ef2f0d2128083f70baab317d8865021eccfbebeebf627a479608",
+          1079,
+          96
+        ],
+        "no": [
+          "57e741deb42888bac39dc3057bb5cdea0a2364438c88c6fefe9d2db830f1dfec",
+          1232,
+          70
+        ],
+        "nr": [
+          "f609aee8f1b7d57d469f24e99fa3bfa78551c8f032579fa0872ac3a7c9682329",
+          1232,
+          87
+        ],
+        "nso": [
+          "c741dd40e2635ebc7671c23d8bdc9cf946cb51ff2805bd37e3b0ff13f6fa3f91",
+          1232,
+          93
+        ],
+        "oc": [
+          "c2e28a969e16a97e3e94cb26b2d453ed5fbd6f02e8671e65734a1f01fdbd8057",
+          1225,
+          96
+        ],
+        "om": [
+          "f609aee8f1b7d57d469f24e99fa3bfa78551c8f032579fa0872ac3a7c9682329",
+          1232,
+          87
+        ],
+        "pap-an": [
+          "c99d990f01e43dad6be31031c5fe1226ec9365a9193e90037489bc51c98881b3",
+          1196,
+          90
+        ],
+        "pap-aw": [
+          "06afb058d224f25ed08ae51b4eeffb8d06fc564ef065fbe3fdc9027394809718",
+          1232,
+          88
+        ],
+        "pt": [
+          "0d067ccabfef68ecb6dd96522cd7f13c43baf383314f086db599a0318d7440ad",
+          1232,
+          66
+        ],
+        "rm": [
+          "1aaeb9363e3f977f88c2e6464ff219fc3ce4448f471c25fb176cd1006c96742a",
+          771,
+          89
+        ],
+        "rn": [
+          "f609aee8f1b7d57d469f24e99fa3bfa78551c8f032579fa0872ac3a7c9682329",
+          1232,
+          87
+        ],
+        "rw": [
+          "f609aee8f1b7d57d469f24e99fa3bfa78551c8f032579fa0872ac3a7c9682329",
+          1232,
+          87
+        ],
+        "sc": [
+          "6d36a1cea24509c0ee7d62a957fc0ba682c452f8b99bdfc1b2e277aea273241e",
+          577,
+          89
+        ],
+        "sg": [
+          "9154f376ae5970ebf177327d856a7e323693eb7ff216077091b7fd03e8591478",
+          1139,
+          91
+        ],
+        "sma": [
+          "91f359e282979c0e05d08e8ea4b45dfbefe7e244f91e0e7339814793094e7274",
+          454,
+          92
+        ],
+        "smj": [
+          "2278a2bc8b636acfcd88e4e716660c6eec28214cc66e30102d81e858f353edfb",
+          491,
+          92
+        ],
+        "sn": [
+          "f609aee8f1b7d57d469f24e99fa3bfa78551c8f032579fa0872ac3a7c9682329",
+          1232,
+          87
+        ],
+        "sq": [
+          "24bb2df89559420532a767cd0d4ca827ce633d3d9e34b4818bdcc1ac6f1e7577",
+          1232,
+          91
+        ],
+        "ss": [
+          "f609aee8f1b7d57d469f24e99fa3bfa78551c8f032579fa0872ac3a7c9682329",
+          1232,
+          87
+        ],
+        "st": [
+          "f609aee8f1b7d57d469f24e99fa3bfa78551c8f032579fa0872ac3a7c9682329",
+          1232,
+          87
+        ],
+        "sv": [
+          "aba8be37fcb6c686f6f095de04b035f38f70990ee2265956b02f6550bf287090",
+          1232,
+          78
+        ],
+        "sw": [
+          "f609aee8f1b7d57d469f24e99fa3bfa78551c8f032579fa0872ac3a7c9682329",
+          1232,
+          87
+        ],
+        "tn": [
+          "c741dd40e2635ebc7671c23d8bdc9cf946cb51ff2805bd37e3b0ff13f6fa3f91",
+          1232,
+          93
+        ],
+        "tpi": [
+          "e0b683cd592c1c2b3f8868507ff138a3b7d6e3705d1d5f7044ac740ba9c723d6",
+          1154,
+          104
+        ],
+        "ts": [
+          "f609aee8f1b7d57d469f24e99fa3bfa78551c8f032579fa0872ac3a7c9682329",
+          1232,
+          87
+        ],
+        "unm": [
+          "e0b683cd592c1c2b3f8868507ff138a3b7d6e3705d1d5f7044ac740ba9c723d6",
+          1154,
+          104
+        ],
+        "uz": [
+          "f609aee8f1b7d57d469f24e99fa3bfa78551c8f032579fa0872ac3a7c9682329",
+          1232,
+          87
+        ],
+        "vo": [
+          "197ca4d073d373f9f0de154cce500e328e841cf1c98ab34e7628fbf27f96a7c1",
+          1232,
+          95
+        ],
+        "vot": [
+          "cd0e86722b071f83bc1668ccf87d772b97e4d1a83d879f1f41350d2c6965196b",
+          597,
+          91
+        ],
+        "wa": [
+          "c3afcaaa9ee8b1293523739be793a2ce98910ec23d9f869dcf802d6b3f2d6f77",
+          1232,
+          86
+        ],
+        "wae": [
+          "b065f0f7e6c269c582c6b5d566c40e2cf89375ae4ab97d8da0cd2a3c00856c23",
+          1232,
+          94
+        ],
+        "xh": [
+          "f609aee8f1b7d57d469f24e99fa3bfa78551c8f032579fa0872ac3a7c9682329",
+          1232,
+          87
+        ],
+        "yap": [
+          "e7eb415ba8cde758976f949184429237a88b0e879cec04e4787f37a688ca6143",
+          1232,
+          94
+        ],
+        "yuw": [
+          "e0b683cd592c1c2b3f8868507ff138a3b7d6e3705d1d5f7044ac740ba9c723d6",
+          1154,
+          104
+        ],
+        "za": [
+          "f609aee8f1b7d57d469f24e99fa3bfa78551c8f032579fa0872ac3a7c9682329",
+          1232,
+          87
+        ],
+        "zu": [
+          "f609aee8f1b7d57d469f24e99fa3bfa78551c8f032579fa0872ac3a7c9682329",
+          1232,
+          87
+        ]
+      },
+      "style": "normal",
+      "weight": 700
+    },
+    {
+      "defaultLanguage": "en",
+      "family": "Lava Devanagari",
+      "name": "Lava Devanagari Heavy",
+      "samples": {
+        "aa": [
+          "62d3570323afb9f31d388f265ca876146b304344745b02e023c84df6193eab1d",
+          592,
+          88
+        ],
+        "agr": [
+          "4e2bfb134a634da313e4cf0ac4bb4c424338304fe828e3ea744d6cc5433846a4",
+          1232,
+          87
+        ],
+        "an": [
+          "ebb82dc1fe68eb6489537c7d609c4a95d2fd95cc1dd2fff7eb11c03ef49c9a81",
+          853,
+          91
+        ],
+        "ay": [
+          "6e89a73a7ad1b75987c156a9e66b2623250392ad10ec460dc5dbcd832321bd43",
+          481,
+          91
+        ],
+        "ayc": [
+          "d327489b511e959616a4c711e28ce1e8042168c57769b8f5c7d0cf96ac6ae634",
+          1232,
+          84
+        ],
+        "bem": [
+          "9205365bf2203d770f90a47bb1f34c84f6b6a9d3af1c1bb98d45147e1fe4c72a",
+          1232,
+          86
+        ],
+        "bi": [
+          "7d4c3f4b67265b85efb6c0a4ab7f4e900ccf71eb40d330f1265d87f84439de85",
+          1232,
+          86
+        ],
+        "br": [
+          "e94ccd40999159e35a075f0449ae6a990f9301c2232d565cb57a648e42b16dcb",
+          768,
+          91
+        ],
+        "ch": [
+          "eaf2d752f6548159c3db7473ce2ee9e901e151a6a0b629ae59ddc5850a48cdfb",
+          1232,
+          81
+        ],
+        "co": [
+          "77075e0d93936b8a4c606f89b5f6dc87f3ed04f8af9edd42af859da95a9a1014",
+          1232,
+          94
+        ],
+        "da": [
+          "d11aec237eed9dd07baf2cc06d1a082e03f1791e4141c61a177b214e93800189",
+          1232,
+          58
+        ],
+        "de": [
+          "27b57bc9fdc9520d202955a00ba3c503fd5e4a429c9b4b29c40e9c35488b6908",
+          1232,
+          67
+        ],
+        "en": [
+          "b2a667d3a08e5dc5af9c845a30dd580e91d9175f81faff3225f63979bf468dfe",
+          1167,
+          96
+        ],
+        "es": [
+          "a52f06c8e66c363b9ed8b85bbb52885b68c8a7379f762e9f7dd1f85cce829f02",
+          1232,
+          73
+        ],
+        "et": [
+          "648e1a6211f92f9d323b95cf303f36c25acd1ef005f2fc502e9be5753d604b5e",
+          1232,
+          92
+        ],
+        "eu": [
+          "8f054f70517c2e153b27c336a918dfb61f93b10fd58c2429b97c8de527975ac0",
+          1232,
+          88
+        ],
+        "fi": [
+          "1d12c521d1a1871ef72bbc8063d639a4259d3b0892cb0a9be0c90ee60366b933",
+          1232,
+          76
+        ],
+        "fil": [
+          "7f8f45ba8d45738e3538c285b31293caf8f7a8f8e93752683050dd166af24f69",
+          1232,
+          83
+        ],
+        "fj": [
+          "9205365bf2203d770f90a47bb1f34c84f6b6a9d3af1c1bb98d45147e1fe4c72a",
+          1232,
+          86
+        ],
+        "fo": [
+          "e14209627ef0e0041ea4fad9289e05d84eb6b3ea92ff11352a0145a2bb178ab5",
+          1008,
+          102
+        ],
+        "fr": [
+          "b6c7e87d2d040f36a8e93e51679859a240d6abc08046a9ad5edec92d921699eb",
+          1232,
+          68
+        ],
+        "fur": [
+          "3daff0b9e9b3e049a501fd5a9481f5c89f5a8d3d21f80916fe86262b105a8907",
+          830,
+          89
+        ],
+        "fy": [
+          "b39b7c04067d985773ec96497550288eabe5b737daee43806c8fc574f5b5da85",
+          1232,
+          85
+        ],
+        "gd": [
+          "66136012910b63a1d3fef64ef85c32eba5865110af9f114d4b86257e24f38a21",
+          1232,
+          80
+        ],
+        "gl": [
+          "ba201c8a236f37037ecf8b91bae349811074b38cdaf937ea8150e307b5993a8d",
+          1232,
+          90
+        ],
+        "gv": [
+          "fa544849be45ec76b8ef44998c6173a587187eb0d9c2ad6b082ddb86669e2284",
+          1232,
+          77
+        ],
+        "ho": [
+          "9205365bf2203d770f90a47bb1f34c84f6b6a9d3af1c1bb98d45147e1fe4c72a",
+          1232,
+          86
+        ],
+        "ht": [
+          "e2b89e72343f8b76cba0649b5e30ae2f8ce26b9db8293df62ab5729b75392c80",
+          1232,
+          88
+        ],
+        "ia": [
+          "9205365bf2203d770f90a47bb1f34c84f6b6a9d3af1c1bb98d45147e1fe4c72a",
+          1232,
+          86
+        ],
+        "id": [
+          "3a58050fda428264a27730b95059f0df5c2c6af4106635624923e94bf13cc19d",
+          1232,
+          87
+        ],
+        "ie": [
+          "04e373c6ee4c9ab4ba0eb532e94ef8f011e7e818593b89c33f73edc43b6a9825",
+          712,
+          102
+        ],
+        "io": [
+          "9205365bf2203d770f90a47bb1f34c84f6b6a9d3af1c1bb98d45147e1fe4c72a",
+          1232,
+          86
+        ],
+        "is": [
+          "9c64912bf74ed5daf03d44951fd81c59a22862d186e2472c22159cc75b3cebf9",
+          1232,
+          78
+        ],
+        "it": [
+          "ff6ce00a20d23e86075174c64f4de21bb0142c5fb6a0e11f01ba2592888809c9",
+          1232,
+          76
+        ],
+        "kj": [
+          "9205365bf2203d770f90a47bb1f34c84f6b6a9d3af1c1bb98d45147e1fe4c72a",
+          1232,
+          86
+        ],
+        "kwm": [
+          "9205365bf2203d770f90a47bb1f34c84f6b6a9d3af1c1bb98d45147e1fe4c72a",
+          1232,
+          86
+        ],
+        "lb": [
+          "afed31eed443d156a110fb6f44de9bb087e027f69ca4f3553d62c1e80cd77813",
+          1232,
+          85
+        ],
+        "li": [
+          "8245f022c235ed6dc4474a8e9eb55073d148e744473388c0fc34e2420a671f44",
+          620,
+          91
+        ],
+        "lij": [
+          "f263499b8e6aaa52c1880d1ccea6a140d224618f0745e1556440aac8d7a25c13",
+          1232,
+          97
+        ],
+        "mfe": [
+          "77075e0d93936b8a4c606f89b5f6dc87f3ed04f8af9edd42af859da95a9a1014",
+          1232,
+          94
+        ],
+        "mg": [
+          "0bbb79e726dac453402055818405af2cba57f6c27c99cfbb851ef8f0332c0e72",
+          1232,
+          88
+        ],
+        "mjw": [
+          "f281dcd85ee5bd46f8d92d221f2214b0ae0e81fd7c16709ce72466900abf87b2",
+          1181,
+          104
+        ],
+        "ms": [
+          "239063c4c0c12821c6652e8cfbbae0618090d87859dcdd909b5f847ee05907da",
+          1232,
+          74
+        ],
+        "nb": [
+          "3b87912f0f3fa4c49a3e0d80809c003700204d30872e2644c77c698f75fffec3",
+          1232,
+          68
+        ],
+        "nds": [
+          "cd30312ef37bf41c076e91df0a5807d4c329dafba42e31928da9cd1df9b03c67",
+          1232,
+          92
+        ],
+        "ne": [
+          "301d589527479f26db67f766ba22a6ac6bd8136eb519a31bc2046782293aed90",
+          853,
+          132
+        ],
+        "ng": [
+          "9205365bf2203d770f90a47bb1f34c84f6b6a9d3af1c1bb98d45147e1fe4c72a",
+          1232,
+          86
+        ],
+        "nl": [
+          "eaceca3d0fd16105f6cbb6530708854c14572d3d02cab07cb4b91858a99c2c76",
+          1232,
+          82
+        ],
+        "nn": [
+          "e15500018c0df4e60157a3bfeef66fd74db9f18829dff1483d3c6a2d6495bd95",
+          1130,
+          96
+        ],
+        "no": [
+          "3b87912f0f3fa4c49a3e0d80809c003700204d30872e2644c77c698f75fffec3",
+          1232,
+          68
+        ],
+        "nr": [
+          "9205365bf2203d770f90a47bb1f34c84f6b6a9d3af1c1bb98d45147e1fe4c72a",
+          1232,
+          86
+        ],
+        "nso": [
+          "be3a85ab9a0cccf442023c91009387f22f42780688d4a0fbb7fac1b453808a7d",
+          1232,
+          92
+        ],
+        "oc": [
+          "f22bdc6da7dffd4d68123741d18f51dcf100d439ab75e461145a1ceb6bcda95b",
+          1232,
+          93
+        ],
+        "om": [
+          "9205365bf2203d770f90a47bb1f34c84f6b6a9d3af1c1bb98d45147e1fe4c72a",
+          1232,
+          86
+        ],
+        "pap-an": [
+          "018f24d729d681cddd08fc250a3a3e82b670ecb1ab222cd09cfb29e9c483c8c2",
+          1225,
+          91
+        ],
+        "pap-aw": [
+          "ac5bf3f35609079606f8f6471da82cc7b43a1309b6e8f6ab4061d86cd55f7559",
+          1232,
+          87
+        ],
+        "pt": [
+          "661fb45706b234db54fe2891b9f2be455b91e4f41c15e76d4d62e9c520e2638a",
+          1232,
+          64
+        ],
+        "rm": [
+          "8bde8c6924aa22851ee1ac68d9f1ab767f7cee87eed014c84531486e36eae2cd",
+          792,
+          89
+        ],
+        "rn": [
+          "9205365bf2203d770f90a47bb1f34c84f6b6a9d3af1c1bb98d45147e1fe4c72a",
+          1232,
+          86
+        ],
+        "rw": [
+          "9205365bf2203d770f90a47bb1f34c84f6b6a9d3af1c1bb98d45147e1fe4c72a",
+          1232,
+          86
+        ],
+        "sc": [
+          "7586cbea3883663d412c3b9db9d9a0f8a198e8b7bd0b84eff0bb9036c27cb3ac",
+          592,
+          89
+        ],
+        "sg": [
+          "eee8fa1311413ec9fa93ec6d6f44ba55408e4997a615e04509e64d42c901e4f2",
+          1168,
+          91
+        ],
+        "sma": [
+          "1b383d6078f6caefbf285406cfc1a79fb70c0e5ab3bf0ff386965e6f4fea4599",
+          466,
+          92
+        ],
+        "smj": [
+          "ad34138f8528af0239ca07590f5367eb3b02be7ba13d93a0ef6c33a5095459a0",
+          504,
+          91
+        ],
+        "sn": [
+          "9205365bf2203d770f90a47bb1f34c84f6b6a9d3af1c1bb98d45147e1fe4c72a",
+          1232,
+          86
+        ],
+        "sq": [
+          "05f8d582bf7a38075cfabb1bc6c438a33f3cfeeceb8b7204171d97b2442e8cf8",
+          1232,
+          88
+        ],
+        "ss": [
+          "9205365bf2203d770f90a47bb1f34c84f6b6a9d3af1c1bb98d45147e1fe4c72a",
+          1232,
+          86
+        ],
+        "st": [
+          "9205365bf2203d770f90a47bb1f34c84f6b6a9d3af1c1bb98d45147e1fe4c72a",
+          1232,
+          86
+        ],
+        "sv": [
+          "2d6bb77d530c76514814ebba8d9f5bff9a766d0ef57fb27ee040e9ec3bc4ee9b",
+          1232,
+          76
+        ],
+        "sw": [
+          "9205365bf2203d770f90a47bb1f34c84f6b6a9d3af1c1bb98d45147e1fe4c72a",
+          1232,
+          86
+        ],
+        "tn": [
+          "be3a85ab9a0cccf442023c91009387f22f42780688d4a0fbb7fac1b453808a7d",
+          1232,
+          92
+        ],
+        "tpi": [
+          "f281dcd85ee5bd46f8d92d221f2214b0ae0e81fd7c16709ce72466900abf87b2",
+          1181,
+          104
+        ],
+        "ts": [
+          "9205365bf2203d770f90a47bb1f34c84f6b6a9d3af1c1bb98d45147e1fe4c72a",
+          1232,
+          86
+        ],
+        "unm": [
+          "f281dcd85ee5bd46f8d92d221f2214b0ae0e81fd7c16709ce72466900abf87b2",
+          1181,
+          104
+        ],
+        "uz": [
+          "9205365bf2203d770f90a47bb1f34c84f6b6a9d3af1c1bb98d45147e1fe4c72a",
+          1232,
+          86
+        ],
+        "vo": [
+          "f9e4781db19b3a2be8bdae1ff26f3d4b829a28e278b3215cf5c5c2c9280ee018",
+          1232,
+          94
+        ],
+        "vot": [
+          "5c1df8c72c195620fc5178279db1ba5b35725c0e67e72c424d50cefc59dafe31",
+          612,
+          91
+        ],
+        "wa": [
+          "4858bc5d0824efdc04cc2fb55281aaa783ceea7741a5d1a30255a97568c003ee",
+          1232,
+          83
+        ],
+        "wae": [
+          "cd30312ef37bf41c076e91df0a5807d4c329dafba42e31928da9cd1df9b03c67",
+          1232,
+          92
+        ],
+        "xh": [
+          "9205365bf2203d770f90a47bb1f34c84f6b6a9d3af1c1bb98d45147e1fe4c72a",
+          1232,
+          86
+        ],
+        "yap": [
+          "8450dc2c7cdde7fcb513d66ff714f3980d042160072ee08ab86adbe66318f0ab",
+          1232,
+          93
+        ],
+        "yuw": [
+          "f281dcd85ee5bd46f8d92d221f2214b0ae0e81fd7c16709ce72466900abf87b2",
+          1181,
+          104
+        ],
+        "za": [
+          "9205365bf2203d770f90a47bb1f34c84f6b6a9d3af1c1bb98d45147e1fe4c72a",
+          1232,
+          86
+        ],
+        "zu": [
+          "9205365bf2203d770f90a47bb1f34c84f6b6a9d3af1c1bb98d45147e1fe4c72a",
+          1232,
+          86
+        ]
+      },
+      "style": "normal",
+      "weight": 900
+    }
+  ],
+  "package": "apple.lava-devanagari",
+  "previewKey": "7da323388e5f82c8a0843801db1d1e1351fb7424f2fa4ab9ef951df5adb8ba88",
+  "schema": 1
+}

@@ -1,0 +1,35 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "gu",
+      "family": "Kohinoor Gujarati",
+      "name": "Kohinoor Gujarati Medium",
+      "samples": {
+        "gu": [
+          "e22c471e039e2ef2cb2c91bc1cb28d30cda17536a26025cc75ddeb1661a56fbb",
+          991,
+          116
+        ]
+      },
+      "style": "normal",
+      "weight": 500
+    },
+    {
+      "defaultLanguage": "gu",
+      "family": "Kohinoor Gujarati",
+      "name": "Kohinoor Gujarati Semibold",
+      "samples": {
+        "gu": [
+          "c3476a4a8289d5adf5de58b765cdaa0781029120bc374aa37da23e992526a579",
+          1000,
+          117
+        ]
+      },
+      "style": "normal",
+      "weight": 600
+    }
+  ],
+  "package": "apple.kohinoor-gujarati",
+  "previewKey": "859592dbd5b58bf48ed564b4629f74755345b42aa1115f93d256d8958544d1f4",
+  "schema": 1
+}

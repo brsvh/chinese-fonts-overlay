@@ -1,0 +1,39 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": null,
+      "family": ".Nadeem PUA",
+      "name": ".Nadeem PUA Regular",
+      "samples": {},
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "Nadeem",
+      "name": "Nadeem Regular",
+      "samples": {
+        "ar": [
+          "6945848cbff4a1672bf769fa88658d91fc330cf42f4c6d8406ae8fe166957a1f",
+          654,
+          100
+        ],
+        "az-ir": [
+          "2e77e496008ffa38d8baef75d19dba4508e63500b8e1105559aa9fd67a3432a7",
+          1121,
+          94
+        ],
+        "fa": [
+          "35117ebe8b11262aacdb0ea933c2a8411916d158e1537375681fb4cf7b63c3dd",
+          1232,
+          96
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    }
+  ],
+  "package": "apple.nadeem",
+  "previewKey": "49de0caf181f022dbc10f71f85a889228820f38c721d2bd71223b926068b82a3",
+  "schema": 1
+}

@@ -1,0 +1,39 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": null,
+      "family": ".DecoType Naskh PUA",
+      "name": ".DecoType Naskh PUA Regular",
+      "samples": {},
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "ar",
+      "family": "DecoType Naskh",
+      "name": "DecoType Naskh Regular",
+      "samples": {
+        "ar": [
+          "cd358b92a22a0662a260f9ffa93d17c421a03dc7c420fb5b289009e724ce74cf",
+          494,
+          113
+        ],
+        "az-ir": [
+          "63c3ed5ab9eb9362a54307f5320d1e679e2091737e2e8b7e993e4e814c659a33",
+          895,
+          120
+        ],
+        "fa": [
+          "8ee4ac06a4b56948acad21e99a3d2b7ae54f88ec8a1c2a1ed528fe35807f1ec6",
+          1232,
+          122
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    }
+  ],
+  "package": "apple.decotype-naskh",
+  "previewKey": "512b06ae222bd6bc1cd1fc14ce5466d50969a381aa4b05dc8c45f31a50710236",
+  "schema": 1
+}

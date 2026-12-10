@@ -1,0 +1,83 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "he",
+      "family": "New Peninim MT",
+      "name": "New Peninim MT Bold",
+      "samples": {
+        "he": [
+          "b7db862887aea4cf8ada7aa7175e4e09fa34a51486d0b6759804b9967644cd21",
+          1232,
+          82
+        ],
+        "yi": [
+          "66117522c300e2de86f32ecdccb38875c00526df1c20c6b954888dbe5e68f268",
+          962,
+          90
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "he",
+      "family": "New Peninim MT",
+      "name": "New Peninim MT Bold Inclined",
+      "samples": {
+        "he": [
+          "bf03d60f12a620f4b82c93970424efe6f0e258274c05a14c943c4e8d22f274b8",
+          1232,
+          84
+        ],
+        "yi": [
+          "f5098d15e3f57004d0a4379d951df0c320ad32af15826728c1bf62a16461b44f",
+          939,
+          90
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "he",
+      "family": "New Peninim MT",
+      "name": "New Peninim MT Inclined",
+      "samples": {
+        "he": [
+          "a2f1fd3b610c3f6f112705991c0b09e770be8fc81d09853abc388261fed10337",
+          1225,
+          85
+        ],
+        "yi": [
+          "9ae4d07a6ece60dcd79eaf5f5f921dc09afd75dc10f3043ccb717b2857788536",
+          876,
+          91
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "he",
+      "family": "New Peninim MT",
+      "name": "New Peninim MT Regular",
+      "samples": {
+        "he": [
+          "7edd02f779b8bafd067d630b2c0a8aad1ed70b457db14afd6ab03c2f59eb176d",
+          1232,
+          85
+        ],
+        "yi": [
+          "3b923e506cad7c37eec4377075fe40cc335ca217408f2f824b67e3d244a639e9",
+          901,
+          91
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    }
+  ],
+  "package": "apple.new-peninim-mt",
+  "previewKey": "d963aa1b0574092a45259113210c18b1fc24e185a03b310643ea9755a2309419",
+  "schema": 1
+}

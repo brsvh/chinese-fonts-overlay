@@ -1,0 +1,91 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "ml",
+      "family": "Sama Malayalam",
+      "name": "Sama Malayalam Book",
+      "samples": {
+        "ml": [
+          "82ea73d460fc783d3cf55bcfb5ecedd672e899317154db00a4895ce429e0cb05",
+          1232,
+          87
+        ]
+      },
+      "style": "normal",
+      "weight": 350
+    },
+    {
+      "defaultLanguage": "ml",
+      "family": "Sama Malayalam",
+      "name": "Sama Malayalam Regular",
+      "samples": {
+        "ml": [
+          "448808b917d76a05ead3b2d2c5d4ef462c94cb3afac45845fc0d55e22f43b1c2",
+          1232,
+          88
+        ]
+      },
+      "style": "normal",
+      "weight": 400
+    },
+    {
+      "defaultLanguage": "ml",
+      "family": "Sama Malayalam",
+      "name": "Sama Malayalam Medium",
+      "samples": {
+        "ml": [
+          "e9217a057572bfc48b45b13aa3bd4fa92c76bdb3c4a0d0388d45c5d65621209e",
+          1232,
+          88
+        ]
+      },
+      "style": "normal",
+      "weight": 500
+    },
+    {
+      "defaultLanguage": "ml",
+      "family": "Sama Malayalam",
+      "name": "Sama Malayalam SemiBold",
+      "samples": {
+        "ml": [
+          "c0208998cc73f2ec0643fef751638de4f5363022409653a28302ee184d2434bf",
+          1232,
+          88
+        ]
+      },
+      "style": "normal",
+      "weight": 600
+    },
+    {
+      "defaultLanguage": "ml",
+      "family": "Sama Malayalam",
+      "name": "Sama Malayalam Bold",
+      "samples": {
+        "ml": [
+          "fabda72c73c6753feebb3a3e31818a9a482df8387cc04de2ac95732ec05d0882",
+          1232,
+          88
+        ]
+      },
+      "style": "normal",
+      "weight": 700
+    },
+    {
+      "defaultLanguage": "ml",
+      "family": "Sama Malayalam",
+      "name": "Sama Malayalam Extrabold",
+      "samples": {
+        "ml": [
+          "e53c044cf4475894837e9c02f2818705f8866f5e9c5e12d32989e4a33dcc4287",
+          1232,
+          89
+        ]
+      },
+      "style": "normal",
+      "weight": 800
+    }
+  ],
+  "package": "apple.sama-malayalam",
+  "previewKey": "855bab2d80e9f74eedd8770f205fb14149cea7be3fa47b5c095fd13cb0ddbb89",
+  "schema": 1
+}
