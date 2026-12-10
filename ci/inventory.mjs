@@ -262,6 +262,7 @@ export function applyPolicy(inventory, graph) {
     (item) => item.redistributable !== true,
   );
   const windows = forbidden(inventory.packages, (item) => item.windows);
+  const apple = forbidden(inventory.packages, (item) => item.apple === true);
   const packages = {};
 
   for (const name of Object.keys(inventory.packages).sort()) {
@@ -269,15 +270,18 @@ export function applyPolicy(inventory, graph) {
     const item = inventory.packages[name];
     const dependencies = closure(item.drvPath, graph);
     const windowsPackage = intersections(dependencies, windows).length > 0;
+    const applePackage = intersections(dependencies, apple).length > 0;
     const restrictions = intersections(dependencies, denied);
     const cacheable =
       item.redistributable === true &&
       !windowsPackage &&
+      !applePackage &&
       restrictions.length === 0;
 
     packages[name] = {
       ...item,
       windows: windowsPackage,
+      apple: applePackage,
       cacheable,
       deniedDependencies: restrictions,
       buildKey: digest({
@@ -286,6 +290,7 @@ export function applyPolicy(inventory, graph) {
         drvPath: item.drvPath,
         outputs: item.outputs,
         windows: windowsPackage,
+        ...(applePackage ? { apple: true } : {}),
         redistributable: item.redistributable === true,
         cacheable,
       }),
@@ -300,7 +305,9 @@ export function applyPolicy(inventory, graph) {
     ...inventory,
     policy,
     packages,
-    forbiddenPaths: [...new Set([...denied.paths, ...windows.paths])].sort(),
+    forbiddenPaths: [
+      ...new Set([...denied.paths, ...windows.paths, ...apple.paths]),
+    ].sort(),
   };
 }
 

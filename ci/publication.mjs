@@ -205,7 +205,9 @@ async function publishCache(outputs, denied, cache, netrc, guard) {
 }
 
 function eligibleCache(item) {
-  return item?.cacheable === true && item.windows === false;
+  return (
+    item?.cacheable === true && item.windows === false && item.apple !== true
+  );
 }
 
 function cacheCandidates(baseline, inventory, pending) {

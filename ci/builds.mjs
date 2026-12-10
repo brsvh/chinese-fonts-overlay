@@ -151,7 +151,7 @@ function planBuilds(base, current, receipts) {
       continue;
     }
 
-    if (item.windows) {
+    if (item.windows || item.apple) {
       skipped++;
       continue;
     }
@@ -344,6 +344,7 @@ export function buildShard(root, plan, shardId, directory, event, audit) {
       const expected = plan.packages[name];
       ensure(
         !item.windows &&
+          !item.apple &&
           item.cacheable === shard.cacheable &&
           item.buildKey === expected.buildKey,
         'Re-evaluated build policy differs: ' + name,

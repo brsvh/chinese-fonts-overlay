@@ -30,14 +30,18 @@ let
   repository = "brsvh/chinese-fonts-overlay";
 
   baseFontPkgs = import packageNixpkgs {
-    inherit system;
+    inherit
+      system
+      ;
 
     config = { };
     overlays = [ ];
   };
 
   fontPkgs = import packageNixpkgs {
-    inherit system;
+    inherit
+      system
+      ;
 
     config = {
       allowUnfree = true;
@@ -87,6 +91,7 @@ let
     name: _:
     inventory.packages.${name}.redistributable
     && !inventory.packages.${name}.windows
+    && !inventory.packages.${name}.apple
   ) packages;
 
   previewCandidates = filterAttrs (
@@ -152,13 +157,19 @@ let
                   ;
               }
               // optionalAttrs (name != null) {
-                inherit name;
+                inherit
+                  name
+                  ;
               }
               // optionalAttrs (tag != null) {
-                inherit tag;
+                inherit
+                  tag
+                  ;
               }
               // optionalAttrs (vendor != null) {
-                inherit vendor;
+                inherit
+                  vendor
+                  ;
               }
             )
           );
@@ -337,7 +348,10 @@ in
                     outputs = {
                       effects = {
                         publishFont = makeEffect {
-                          inherit rev tag;
+                          inherit
+                            rev
+                            tag
+                            ;
 
                           action = "publishFont";
                           name = packageName;
@@ -354,7 +368,10 @@ in
                     outputs = {
                       effects = {
                         publishPreview = makeEffect {
-                          inherit rev tag;
+                          inherit
+                            rev
+                            tag
+                            ;
 
                           action = "publishPreview";
                           name = packageName;
@@ -375,7 +392,10 @@ in
                 outputs = {
                   effects = {
                     publishPreview = makeEffect {
-                      inherit rev tag;
+                      inherit
+                        rev
+                        tag
+                        ;
 
                       action = "publishPreview";
                       vendor = vendorName;
@@ -395,7 +415,10 @@ in
                 outputs = {
                   effects = {
                     gcPreviews = makeEffect {
-                      inherit rev tag;
+                      inherit
+                        rev
+                        tag
+                        ;
 
                       action = "gcPreviews";
                     };
@@ -417,7 +440,9 @@ in
                   outputs = {
                     effects = {
                       plan = makeEffect {
-                        inherit rev;
+                        inherit
+                          rev
+                          ;
 
                         action = "plan";
                       };

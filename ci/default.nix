@@ -26,7 +26,9 @@ let
       basePkgs
     else
       import flake.inputs.nixpkgs {
-        inherit system;
+        inherit
+          system
+          ;
 
         config = { };
         overlays = [ ];
@@ -37,7 +39,9 @@ let
       pkgs
     else
       import flake.inputs.nixpkgs {
-        inherit system;
+        inherit
+          system
+          ;
 
         config = {
           allowUnfree = true;
@@ -63,6 +67,7 @@ let
     mapAttrsToList
     nameValuePair
     optional
+    optionalAttrs
     pipe
     readDir
     splitString
@@ -77,7 +82,9 @@ let
   catalog =
     import (projectRoot + /packages/font-catalog.nix)
       {
-        inherit projectRoot;
+        inherit
+          projectRoot
+          ;
 
         pkgs = fontPkgs;
       };
@@ -111,9 +118,15 @@ let
       catalogEntry = catalogById.${id} or null;
     in
     nameValuePair id {
-      inherit vendor;
+      inherit
+        vendor
+        ;
 
-      inherit (package) pname;
+      inherit (package)
+        pname
+        ;
+
+      apple = vendor == "apple";
 
       attrPath = [
         "${vendor}Packages"
@@ -225,11 +238,23 @@ else if mode == "languages" then
         let
           package = inventory.packages.${entry.id};
         in
-        nameValuePair entry.attribute {
-          inherit (entry) languages;
+        nameValuePair entry.attribute (
+          {
+            inherit (entry)
+              languages
+              ;
 
-          inherit (package) drvPath windows;
-        }
+            inherit (package)
+              drvPath
+              windows
+              ;
+          }
+          // optionalAttrs package.apple {
+            inherit (package)
+              apple
+              ;
+          }
+        )
       ) catalog.packages
     );
 

@@ -21,7 +21,8 @@ export function checkLanguages(root, directory, event) {
   const current = evaluate(root, 'languages');
   const scannerChanged = previous.scanner !== current.scanner;
   const selected = [];
-  const skipped = [];
+  const skippedWindows = [];
+  const skippedApple = [];
 
   for (const [attribute, item] of Object.entries(current.packages)) {
     const prior = Object.hasOwn(previous.packages, attribute)
@@ -32,14 +33,28 @@ export function checkLanguages(root, directory, event) {
       continue;
     }
 
-    (item.windows ? skipped : selected).push(attribute);
+    if (item.windows) {
+      skippedWindows.push(attribute);
+    } else if (item.apple) {
+      skippedApple.push(attribute);
+    } else {
+      selected.push(attribute);
+    }
   }
 
   console.log('Language coverage checks: ' + selected.length + ' package(s).');
-  if (skipped.length) {
+
+  if (skippedWindows.length) {
     console.log(
       'Not scanned automatically (requires local Windows sources): ' +
-        skipped.join(', '),
+        skippedWindows.join(', '),
+    );
+  }
+
+  if (skippedApple.length) {
+    console.log(
+      'Not scanned automatically (requires local Apple sources): ' +
+        skippedApple.join(', '),
     );
   }
 
@@ -49,9 +64,14 @@ export function checkLanguages(root, directory, event) {
       'Language coverage: ' +
         selected.length +
         ' package(s) selected.\n\n' +
-        (skipped.length
+        (skippedWindows.length
           ? 'Not scanned; requires local Windows sources:\n\n' +
-            skipped.map((name) => '- `' + name + '`').join('\n') +
+            skippedWindows.map((name) => '- `' + name + '`').join('\n') +
+            '\n\n'
+          : '') +
+        (skippedApple.length
+          ? 'Not scanned; requires local Apple sources:\n\n' +
+            skippedApple.map((name) => '- `' + name + '`').join('\n') +
             '\n'
           : ''),
     );
