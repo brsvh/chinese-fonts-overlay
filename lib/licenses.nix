@@ -50,6 +50,22 @@
     url = "https://www.yuque.com/alimama_ai-font/vfse9w/msvuh9i9895org09";
   };
 
+  apple-fonts-license = {
+    free = false;
+    fullName = "Apple Fonts License Agreement";
+    redistributable = false;
+    shortName = "apple-fonts-license";
+    url = "https://developer.apple.com/fonts/";
+  };
+
+  apple-macos-sla = {
+    free = false;
+    fullName = "Software License Agreement for macOS";
+    redistributable = false;
+    shortName = "apple-macos-sla";
+    url = "https://www.apple.com/legal/sla/docs/macOSTahoe.pdf";
+  };
+
   babelstone-free-non-resale-license = {
     free = false;
     fullName = "BabelStone Free Non-Resale Font Terms";

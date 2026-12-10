@@ -55,6 +55,7 @@ let
   vendors = {
     alibaba = "Alibaba Design（阿里巴巴）";
     alimama = "Alimama（阿里妈妈）";
+    apple = "Apple（苹果）";
     ayaka14732 = "ayaka14732（繁媛字體）";
     babelstone = "BabelStone";
     buttaiwan = "ZiHi（字嗨）";
