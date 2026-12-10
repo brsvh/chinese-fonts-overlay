@@ -12,7 +12,9 @@
     }:
     let
       fontPkgs = import packageNixpkgs {
-        inherit system;
+        inherit
+          system
+          ;
 
         config = {
           allowUnfree = true;

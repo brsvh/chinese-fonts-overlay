@@ -6,7 +6,9 @@ let
   system = builtins.getEnv "FONT_MANUAL_SYSTEM";
 
   pkgs = import flake.inputs.nixpkgs {
-    inherit system;
+    inherit
+      system
+      ;
 
     config = {
       allowUnfree = true;
@@ -37,7 +39,9 @@ let
   catalog =
     import (root + "/packages/font-catalog.nix")
       {
-        inherit pkgs;
+        inherit
+          pkgs
+          ;
 
         projectRoot = /. + root;
       };
@@ -76,7 +80,9 @@ let
       info = package.chinese-fonts-overlay-pages or { };
     in
     {
-      inherit attribute;
+      inherit
+        attribute
+        ;
 
       composed = package ? fontMembers;
       description = package.meta.description or "";

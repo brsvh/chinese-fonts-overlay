@@ -57,7 +57,9 @@ let
   fontSrcs = mapAttrs (
     name: hash:
     fetchurl {
-      inherit hash;
+      inherit
+        hash
+        ;
 
       url = "${baseUrl}/STATIC_OTF/${name}";
     }

@@ -642,7 +642,9 @@ in
     ```nix
     (evalFlakeModule
       {
-        inherit inputs;
+        inherit
+          inputs
+          ;
       }
       {
         systems = [
@@ -729,7 +731,9 @@ in
     outputs = inputs@{ self, ... }:
       mkFlake
         {
-          inherit inputs;
+          inherit
+            inputs
+            ;
         }
         {
           private = {

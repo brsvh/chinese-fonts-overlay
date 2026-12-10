@@ -31,7 +31,9 @@ let
   fontSrcs = mapAttrs (
     name: hash:
     fetchurl {
-      inherit hash;
+      inherit
+        hash
+        ;
 
       url = "${baseUrl}/${name}";
     }

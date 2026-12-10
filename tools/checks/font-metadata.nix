@@ -29,7 +29,9 @@ let
   fontCatalog =
     import (projectRoot + /packages/font-catalog.nix)
       {
-        inherit projectRoot;
+        inherit
+          projectRoot
+          ;
 
         pkgs = fontPkgs;
       };
@@ -71,7 +73,9 @@ let
         package:
         map
           (tag: {
-            inherit tag;
+            inherit
+              tag
+              ;
 
             inherit (package)
               attribute

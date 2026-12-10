@@ -34,14 +34,18 @@ in
         ;
 
       baseFontPkgs = import packageNixpkgs {
-        inherit system;
+        inherit
+          system
+          ;
 
         config = { };
         overlays = [ ];
       };
 
       fontPkgs = import packageNixpkgs {
-        inherit system;
+        inherit
+          system
+          ;
 
         config = {
           allowUnfree = true;
@@ -95,7 +99,9 @@ in
         );
 
       ci = import (projectRoot + /ci) {
-        inherit pkgs;
+        inherit
+          pkgs
+          ;
       };
 
       updateFontLanguages =
@@ -114,7 +120,9 @@ in
       _module = {
         args = {
           pkgs = import nixpkgs {
-            inherit system;
+            inherit
+              system
+              ;
 
             config = {
               allowUnfree = true;

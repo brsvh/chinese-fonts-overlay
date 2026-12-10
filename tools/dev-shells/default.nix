@@ -127,7 +127,9 @@ let
       file = writeText output (
         toINIWithGlobalSection { } {
           globalSection = {
-            inherit (data) root;
+            inherit (data)
+              root
+              ;
           };
 
           sections = removeAttrs data [
@@ -235,7 +237,9 @@ let
             '';
 
             formatWithBiome = includes: {
-              inherit includes;
+              inherit
+                includes
+                ;
 
               command = biomeScript;
             };
@@ -418,6 +422,8 @@ mkShell {
   );
 
   passthru = {
-    inherit files;
+    inherit
+      files
+      ;
   };
 }

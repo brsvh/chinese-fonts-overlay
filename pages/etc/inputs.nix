@@ -34,7 +34,9 @@ let
   fullCatalog =
     import (root + "/packages/font-catalog.nix")
       {
-        inherit pkgs;
+        inherit
+          pkgs
+          ;
 
         projectRoot = /. + root;
       };
@@ -74,5 +76,8 @@ let
   );
 in
 pkgs.writeText "font-site-inputs.json" (toJSON {
-  inherit catalog fontInputs;
+  inherit
+    catalog
+    fontInputs
+    ;
 })
