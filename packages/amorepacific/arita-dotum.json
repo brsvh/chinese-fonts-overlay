@@ -1,0 +1,802 @@
+{
+  "faces": [
+    {
+      "defaultLanguage": "ko",
+      "family": "Arita Dotum KR",
+      "name": "Arita Dotum KR Thin",
+      "samples": {
+        "bem": [
+          "9bf8e15cd126b31ec059edc41809034b536f0e670a3784692b888ae200b6228e",
+          1232,
+          90
+        ],
+        "bg": [
+          "1a0dddca13896dbef6bcb609ae574969fc34b0863688a598642b56a5a87438c0",
+          1232,
+          65
+        ],
+        "fj": [
+          "9bf8e15cd126b31ec059edc41809034b536f0e670a3784692b888ae200b6228e",
+          1232,
+          90
+        ],
+        "ho": [
+          "9bf8e15cd126b31ec059edc41809034b536f0e670a3784692b888ae200b6228e",
+          1232,
+          90
+        ],
+        "ia": [
+          "9bf8e15cd126b31ec059edc41809034b536f0e670a3784692b888ae200b6228e",
+          1232,
+          90
+        ],
+        "io": [
+          "9bf8e15cd126b31ec059edc41809034b536f0e670a3784692b888ae200b6228e",
+          1232,
+          90
+        ],
+        "kj": [
+          "9bf8e15cd126b31ec059edc41809034b536f0e670a3784692b888ae200b6228e",
+          1232,
+          90
+        ],
+        "ko": [
+          "33594536a73a3d1b34de629d67eb8bf3c6aebfabf869b72dac03987b422c2cbe",
+          1232,
+          84
+        ],
+        "kum": [
+          "682d7d9d758c5ffbfac1659ca1155082458cba8f9fd76cb06ffbccdc067ecfeb",
+          1232,
+          80
+        ],
+        "kwm": [
+          "9bf8e15cd126b31ec059edc41809034b536f0e670a3784692b888ae200b6228e",
+          1232,
+          90
+        ],
+        "lg": [
+          "d73de62cff17ff8d6a5f8975bc973bb0f2c745b14bef07d1d360b86b3311702e",
+          1232,
+          90
+        ],
+        "mhr": [
+          "682d7d9d758c5ffbfac1659ca1155082458cba8f9fd76cb06ffbccdc067ecfeb",
+          1232,
+          80
+        ],
+        "ms": [
+          "a2bbaee8b0b13de06fa89d7b324166f7b70ce17d098d42a9943954a1e268b809",
+          1232,
+          80
+        ],
+        "ng": [
+          "9bf8e15cd126b31ec059edc41809034b536f0e670a3784692b888ae200b6228e",
+          1232,
+          90
+        ],
+        "nr": [
+          "9bf8e15cd126b31ec059edc41809034b536f0e670a3784692b888ae200b6228e",
+          1232,
+          90
+        ],
+        "om": [
+          "9bf8e15cd126b31ec059edc41809034b536f0e670a3784692b888ae200b6228e",
+          1232,
+          90
+        ],
+        "os": [
+          "682d7d9d758c5ffbfac1659ca1155082458cba8f9fd76cb06ffbccdc067ecfeb",
+          1232,
+          80
+        ],
+        "rn": [
+          "9bf8e15cd126b31ec059edc41809034b536f0e670a3784692b888ae200b6228e",
+          1232,
+          90
+        ],
+        "ru": [
+          "d0daef89789a944015d56b0b13bb27cb703e3ff3649bf3c0d723289e00b728ae",
+          1232,
+          71
+        ],
+        "rw": [
+          "9bf8e15cd126b31ec059edc41809034b536f0e670a3784692b888ae200b6228e",
+          1232,
+          90
+        ],
+        "sel": [
+          "682d7d9d758c5ffbfac1659ca1155082458cba8f9fd76cb06ffbccdc067ecfeb",
+          1232,
+          80
+        ],
+        "sn": [
+          "9bf8e15cd126b31ec059edc41809034b536f0e670a3784692b888ae200b6228e",
+          1232,
+          90
+        ],
+        "ss": [
+          "9bf8e15cd126b31ec059edc41809034b536f0e670a3784692b888ae200b6228e",
+          1232,
+          90
+        ],
+        "st": [
+          "9bf8e15cd126b31ec059edc41809034b536f0e670a3784692b888ae200b6228e",
+          1232,
+          90
+        ],
+        "sw": [
+          "9bf8e15cd126b31ec059edc41809034b536f0e670a3784692b888ae200b6228e",
+          1232,
+          90
+        ],
+        "ts": [
+          "9bf8e15cd126b31ec059edc41809034b536f0e670a3784692b888ae200b6228e",
+          1232,
+          90
+        ],
+        "uz": [
+          "9bf8e15cd126b31ec059edc41809034b536f0e670a3784692b888ae200b6228e",
+          1232,
+          90
+        ],
+        "xh": [
+          "9bf8e15cd126b31ec059edc41809034b536f0e670a3784692b888ae200b6228e",
+          1232,
+          90
+        ],
+        "za": [
+          "9bf8e15cd126b31ec059edc41809034b536f0e670a3784692b888ae200b6228e",
+          1232,
+          90
+        ],
+        "zu": [
+          "9bf8e15cd126b31ec059edc41809034b536f0e670a3784692b888ae200b6228e",
+          1232,
+          90
+        ]
+      },
+      "style": "normal",
+      "weight": 250
+    },
+    {
+      "defaultLanguage": "ko",
+      "family": "Arita Dotum KR",
+      "name": "Arita Dotum KR Light",
+      "samples": {
+        "bem": [
+          "862e33355cfabd21eb96855222f5e9ad0c7f54549674528c49a4b4e0199a349b",
+          1232,
+          90
+        ],
+        "bg": [
+          "ef2374c95f5e19b48d31f179884d6c01a73bc27c98d7de8c1c02f772b83ca8ec",
+          1232,
+          64
+        ],
+        "fj": [
+          "862e33355cfabd21eb96855222f5e9ad0c7f54549674528c49a4b4e0199a349b",
+          1232,
+          90
+        ],
+        "ho": [
+          "862e33355cfabd21eb96855222f5e9ad0c7f54549674528c49a4b4e0199a349b",
+          1232,
+          90
+        ],
+        "ia": [
+          "862e33355cfabd21eb96855222f5e9ad0c7f54549674528c49a4b4e0199a349b",
+          1232,
+          90
+        ],
+        "io": [
+          "862e33355cfabd21eb96855222f5e9ad0c7f54549674528c49a4b4e0199a349b",
+          1232,
+          90
+        ],
+        "kj": [
+          "862e33355cfabd21eb96855222f5e9ad0c7f54549674528c49a4b4e0199a349b",
+          1232,
+          90
+        ],
+        "ko": [
+          "767a86f2ab8206e64b5339a3907d2199dcce7984c7d7f99635768eb06d2ef27b",
+          1232,
+          84
+        ],
+        "kum": [
+          "de6d3dc717c49aaef48d75c8b2e26908e08b04149679cd14d0df4ca6fa0b7dd6",
+          1232,
+          81
+        ],
+        "kwm": [
+          "862e33355cfabd21eb96855222f5e9ad0c7f54549674528c49a4b4e0199a349b",
+          1232,
+          90
+        ],
+        "lg": [
+          "9dad473cc22532ca39d77745a43b685dd57bb493ce3ff6fed2f0dc78c254dbad",
+          1232,
+          90
+        ],
+        "mhr": [
+          "de6d3dc717c49aaef48d75c8b2e26908e08b04149679cd14d0df4ca6fa0b7dd6",
+          1232,
+          81
+        ],
+        "ms": [
+          "3ccd594efedd6c4b1785e7898ac6c87cc551bd81e5aaa3105542e52abe70b980",
+          1232,
+          80
+        ],
+        "ng": [
+          "862e33355cfabd21eb96855222f5e9ad0c7f54549674528c49a4b4e0199a349b",
+          1232,
+          90
+        ],
+        "nr": [
+          "862e33355cfabd21eb96855222f5e9ad0c7f54549674528c49a4b4e0199a349b",
+          1232,
+          90
+        ],
+        "om": [
+          "862e33355cfabd21eb96855222f5e9ad0c7f54549674528c49a4b4e0199a349b",
+          1232,
+          90
+        ],
+        "os": [
+          "de6d3dc717c49aaef48d75c8b2e26908e08b04149679cd14d0df4ca6fa0b7dd6",
+          1232,
+          81
+        ],
+        "rn": [
+          "862e33355cfabd21eb96855222f5e9ad0c7f54549674528c49a4b4e0199a349b",
+          1232,
+          90
+        ],
+        "ru": [
+          "d6269f26f3dc801e282f93d56863eda8a076ead7499de11f59f8a4aadbb31fea",
+          1232,
+          70
+        ],
+        "rw": [
+          "862e33355cfabd21eb96855222f5e9ad0c7f54549674528c49a4b4e0199a349b",
+          1232,
+          90
+        ],
+        "sel": [
+          "de6d3dc717c49aaef48d75c8b2e26908e08b04149679cd14d0df4ca6fa0b7dd6",
+          1232,
+          81
+        ],
+        "sn": [
+          "862e33355cfabd21eb96855222f5e9ad0c7f54549674528c49a4b4e0199a349b",
+          1232,
+          90
+        ],
+        "ss": [
+          "862e33355cfabd21eb96855222f5e9ad0c7f54549674528c49a4b4e0199a349b",
+          1232,
+          90
+        ],
+        "st": [
+          "862e33355cfabd21eb96855222f5e9ad0c7f54549674528c49a4b4e0199a349b",
+          1232,
+          90
+        ],
+        "sw": [
+          "862e33355cfabd21eb96855222f5e9ad0c7f54549674528c49a4b4e0199a349b",
+          1232,
+          90
+        ],
+        "ts": [
+          "862e33355cfabd21eb96855222f5e9ad0c7f54549674528c49a4b4e0199a349b",
+          1232,
+          90
+        ],
+        "uz": [
+          "862e33355cfabd21eb96855222f5e9ad0c7f54549674528c49a4b4e0199a349b",
+          1232,
+          90
+        ],
+        "xh": [
+          "862e33355cfabd21eb96855222f5e9ad0c7f54549674528c49a4b4e0199a349b",
+          1232,
+          90
+        ],
+        "za": [
+          "862e33355cfabd21eb96855222f5e9ad0c7f54549674528c49a4b4e0199a349b",
+          1232,
+          90
+        ],
+        "zu": [
+          "862e33355cfabd21eb96855222f5e9ad0c7f54549674528c49a4b4e0199a349b",
+          1232,
+          90
+        ]
+      },
+      "style": "normal",
+      "weight": 300
+    },
+    {
+      "defaultLanguage": "ko",
+      "family": "Arita Dotum KR",
+      "name": "Arita Dotum KR Medium",
+      "samples": {
+        "bem": [
+          "923dea0b5acf66c1759282708c22008db6fff63d9cd74941211ad5fd37515d30",
+          1232,
+          89
+        ],
+        "bg": [
+          "8aee1eb6522868d95d2b74335b449f5171a0c805958f49e20bc9ad4d6c8c31fb",
+          1232,
+          64
+        ],
+        "fj": [
+          "923dea0b5acf66c1759282708c22008db6fff63d9cd74941211ad5fd37515d30",
+          1232,
+          89
+        ],
+        "ho": [
+          "923dea0b5acf66c1759282708c22008db6fff63d9cd74941211ad5fd37515d30",
+          1232,
+          89
+        ],
+        "ia": [
+          "923dea0b5acf66c1759282708c22008db6fff63d9cd74941211ad5fd37515d30",
+          1232,
+          89
+        ],
+        "io": [
+          "923dea0b5acf66c1759282708c22008db6fff63d9cd74941211ad5fd37515d30",
+          1232,
+          89
+        ],
+        "kj": [
+          "923dea0b5acf66c1759282708c22008db6fff63d9cd74941211ad5fd37515d30",
+          1232,
+          89
+        ],
+        "ko": [
+          "7f325d8cc2a542982b18b3b380dfe830e2e5fb416435f834709f110dbc369e6d",
+          1232,
+          84
+        ],
+        "kum": [
+          "4a14c6a0455fc8ff3bc1d573e7b7b34e1f8e384903956bc72d802d668a665255",
+          1232,
+          80
+        ],
+        "kwm": [
+          "923dea0b5acf66c1759282708c22008db6fff63d9cd74941211ad5fd37515d30",
+          1232,
+          89
+        ],
+        "lg": [
+          "7b63ea0fbc66ae8400c0917b66158818505c11d783576b849de29fb35f28b383",
+          1232,
+          89
+        ],
+        "mhr": [
+          "4a14c6a0455fc8ff3bc1d573e7b7b34e1f8e384903956bc72d802d668a665255",
+          1232,
+          80
+        ],
+        "ms": [
+          "2832f30195391ce621148bac1ca9b5b9ad4a088921838c4561bc719d6eee16b5",
+          1232,
+          80
+        ],
+        "ng": [
+          "923dea0b5acf66c1759282708c22008db6fff63d9cd74941211ad5fd37515d30",
+          1232,
+          89
+        ],
+        "nr": [
+          "923dea0b5acf66c1759282708c22008db6fff63d9cd74941211ad5fd37515d30",
+          1232,
+          89
+        ],
+        "om": [
+          "923dea0b5acf66c1759282708c22008db6fff63d9cd74941211ad5fd37515d30",
+          1232,
+          89
+        ],
+        "os": [
+          "4a14c6a0455fc8ff3bc1d573e7b7b34e1f8e384903956bc72d802d668a665255",
+          1232,
+          80
+        ],
+        "rn": [
+          "923dea0b5acf66c1759282708c22008db6fff63d9cd74941211ad5fd37515d30",
+          1232,
+          89
+        ],
+        "ru": [
+          "57dd95557bf4299b9601ecc90982c3bfa83f02295105959eb73102fc53ce366a",
+          1232,
+          70
+        ],
+        "rw": [
+          "923dea0b5acf66c1759282708c22008db6fff63d9cd74941211ad5fd37515d30",
+          1232,
+          89
+        ],
+        "sel": [
+          "4a14c6a0455fc8ff3bc1d573e7b7b34e1f8e384903956bc72d802d668a665255",
+          1232,
+          80
+        ],
+        "sn": [
+          "923dea0b5acf66c1759282708c22008db6fff63d9cd74941211ad5fd37515d30",
+          1232,
+          89
+        ],
+        "ss": [
+          "923dea0b5acf66c1759282708c22008db6fff63d9cd74941211ad5fd37515d30",
+          1232,
+          89
+        ],
+        "st": [
+          "923dea0b5acf66c1759282708c22008db6fff63d9cd74941211ad5fd37515d30",
+          1232,
+          89
+        ],
+        "sw": [
+          "923dea0b5acf66c1759282708c22008db6fff63d9cd74941211ad5fd37515d30",
+          1232,
+          89
+        ],
+        "ts": [
+          "923dea0b5acf66c1759282708c22008db6fff63d9cd74941211ad5fd37515d30",
+          1232,
+          89
+        ],
+        "uz": [
+          "923dea0b5acf66c1759282708c22008db6fff63d9cd74941211ad5fd37515d30",
+          1232,
+          89
+        ],
+        "xh": [
+          "923dea0b5acf66c1759282708c22008db6fff63d9cd74941211ad5fd37515d30",
+          1232,
+          89
+        ],
+        "za": [
+          "923dea0b5acf66c1759282708c22008db6fff63d9cd74941211ad5fd37515d30",
+          1232,
+          89
+        ],
+        "zu": [
+          "923dea0b5acf66c1759282708c22008db6fff63d9cd74941211ad5fd37515d30",
+          1232,
+          89
+        ]
+      },
+      "style": "normal",
+      "weight": 500
+    },
+    {
+      "defaultLanguage": "ko",
+      "family": "Arita Dotum KR",
+      "name": "Arita Dotum KR SemiBold",
+      "samples": {
+        "bem": [
+          "e20b9878dcc1e88173e2354508ff603823c3ea990ef5a4df3eea06e4e38efb52",
+          1232,
+          88
+        ],
+        "bg": [
+          "ec63dd99a315eaa722ead6d329b8ec3ae8e21fa62bf30ac5c1a330d4f2de1aba",
+          1232,
+          64
+        ],
+        "fj": [
+          "e20b9878dcc1e88173e2354508ff603823c3ea990ef5a4df3eea06e4e38efb52",
+          1232,
+          88
+        ],
+        "ho": [
+          "e20b9878dcc1e88173e2354508ff603823c3ea990ef5a4df3eea06e4e38efb52",
+          1232,
+          88
+        ],
+        "ia": [
+          "e20b9878dcc1e88173e2354508ff603823c3ea990ef5a4df3eea06e4e38efb52",
+          1232,
+          88
+        ],
+        "io": [
+          "e20b9878dcc1e88173e2354508ff603823c3ea990ef5a4df3eea06e4e38efb52",
+          1232,
+          88
+        ],
+        "kj": [
+          "e20b9878dcc1e88173e2354508ff603823c3ea990ef5a4df3eea06e4e38efb52",
+          1232,
+          88
+        ],
+        "ko": [
+          "a1bca57157956322ffe8a65cbd33964a9cde72f709484f5eff676685ba9b94f6",
+          1232,
+          84
+        ],
+        "kum": [
+          "147d2c2af29233eaccaadf5f6c9ebacf5884380dd9a2035fe46caf05225218ba",
+          1232,
+          80
+        ],
+        "kwm": [
+          "e20b9878dcc1e88173e2354508ff603823c3ea990ef5a4df3eea06e4e38efb52",
+          1232,
+          88
+        ],
+        "lg": [
+          "5ef72bbddaa7be46df187447324ddbdb9fe3c01b29422b964e86eb8654e11986",
+          1232,
+          87
+        ],
+        "mhr": [
+          "147d2c2af29233eaccaadf5f6c9ebacf5884380dd9a2035fe46caf05225218ba",
+          1232,
+          80
+        ],
+        "ms": [
+          "8f9930614b424d840fa58000d038559fe9a2fa59e43f4c141cbdd335951a5afa",
+          1232,
+          76
+        ],
+        "ng": [
+          "e20b9878dcc1e88173e2354508ff603823c3ea990ef5a4df3eea06e4e38efb52",
+          1232,
+          88
+        ],
+        "nr": [
+          "e20b9878dcc1e88173e2354508ff603823c3ea990ef5a4df3eea06e4e38efb52",
+          1232,
+          88
+        ],
+        "om": [
+          "e20b9878dcc1e88173e2354508ff603823c3ea990ef5a4df3eea06e4e38efb52",
+          1232,
+          88
+        ],
+        "os": [
+          "147d2c2af29233eaccaadf5f6c9ebacf5884380dd9a2035fe46caf05225218ba",
+          1232,
+          80
+        ],
+        "rn": [
+          "e20b9878dcc1e88173e2354508ff603823c3ea990ef5a4df3eea06e4e38efb52",
+          1232,
+          88
+        ],
+        "ru": [
+          "61d93e731b17a571a068218b5b17ea1d98b227907baf9ca43dd3567511d9e197",
+          1232,
+          70
+        ],
+        "rw": [
+          "e20b9878dcc1e88173e2354508ff603823c3ea990ef5a4df3eea06e4e38efb52",
+          1232,
+          88
+        ],
+        "sel": [
+          "147d2c2af29233eaccaadf5f6c9ebacf5884380dd9a2035fe46caf05225218ba",
+          1232,
+          80
+        ],
+        "sn": [
+          "e20b9878dcc1e88173e2354508ff603823c3ea990ef5a4df3eea06e4e38efb52",
+          1232,
+          88
+        ],
+        "ss": [
+          "e20b9878dcc1e88173e2354508ff603823c3ea990ef5a4df3eea06e4e38efb52",
+          1232,
+          88
+        ],
+        "st": [
+          "e20b9878dcc1e88173e2354508ff603823c3ea990ef5a4df3eea06e4e38efb52",
+          1232,
+          88
+        ],
+        "sw": [
+          "e20b9878dcc1e88173e2354508ff603823c3ea990ef5a4df3eea06e4e38efb52",
+          1232,
+          88
+        ],
+        "ts": [
+          "e20b9878dcc1e88173e2354508ff603823c3ea990ef5a4df3eea06e4e38efb52",
+          1232,
+          88
+        ],
+        "uz": [
+          "e20b9878dcc1e88173e2354508ff603823c3ea990ef5a4df3eea06e4e38efb52",
+          1232,
+          88
+        ],
+        "xh": [
+          "e20b9878dcc1e88173e2354508ff603823c3ea990ef5a4df3eea06e4e38efb52",
+          1232,
+          88
+        ],
+        "za": [
+          "e20b9878dcc1e88173e2354508ff603823c3ea990ef5a4df3eea06e4e38efb52",
+          1232,
+          88
+        ],
+        "zu": [
+          "e20b9878dcc1e88173e2354508ff603823c3ea990ef5a4df3eea06e4e38efb52",
+          1232,
+          88
+        ]
+      },
+      "style": "normal",
+      "weight": 600
+    },
+    {
+      "defaultLanguage": "ko",
+      "family": "Arita Dotum KR",
+      "name": "Arita Dotum KR Bold",
+      "samples": {
+        "bem": [
+          "408a562a0099e1a96f21b20ea89623bd6a71181e78eab2b44957906fec35cd6d",
+          1232,
+          87
+        ],
+        "bg": [
+          "2f976985987b831a1bf4827ab0e94c0cddb85cdbea15c51f3a786c3b4cf6b546",
+          1232,
+          64
+        ],
+        "fj": [
+          "408a562a0099e1a96f21b20ea89623bd6a71181e78eab2b44957906fec35cd6d",
+          1232,
+          87
+        ],
+        "ho": [
+          "408a562a0099e1a96f21b20ea89623bd6a71181e78eab2b44957906fec35cd6d",
+          1232,
+          87
+        ],
+        "ia": [
+          "408a562a0099e1a96f21b20ea89623bd6a71181e78eab2b44957906fec35cd6d",
+          1232,
+          87
+        ],
+        "io": [
+          "408a562a0099e1a96f21b20ea89623bd6a71181e78eab2b44957906fec35cd6d",
+          1232,
+          87
+        ],
+        "kj": [
+          "408a562a0099e1a96f21b20ea89623bd6a71181e78eab2b44957906fec35cd6d",
+          1232,
+          87
+        ],
+        "ko": [
+          "4485b7ef9ede1b8af9f5ae2f0ba20b6498f05851d68e80d648d0f45e8e7504d5",
+          1232,
+          85
+        ],
+        "kum": [
+          "75d9d8158aafbd316ef5ea3dc2f77b7ced7bfef4eb06c981a1f177bb35518838",
+          1232,
+          79
+        ],
+        "kwm": [
+          "408a562a0099e1a96f21b20ea89623bd6a71181e78eab2b44957906fec35cd6d",
+          1232,
+          87
+        ],
+        "lg": [
+          "a363eb88b90dd108c7174d04144e382f6ba5baf2268b88b7d1fdb899c22b91d4",
+          1232,
+          87
+        ],
+        "mhr": [
+          "75d9d8158aafbd316ef5ea3dc2f77b7ced7bfef4eb06c981a1f177bb35518838",
+          1232,
+          79
+        ],
+        "ms": [
+          "39f4fc20d50bb7bd63c80bee6bf88c39f5b6bd2a5b62b6f484b3efb181158303",
+          1232,
+          75
+        ],
+        "ng": [
+          "408a562a0099e1a96f21b20ea89623bd6a71181e78eab2b44957906fec35cd6d",
+          1232,
+          87
+        ],
+        "nr": [
+          "408a562a0099e1a96f21b20ea89623bd6a71181e78eab2b44957906fec35cd6d",
+          1232,
+          87
+        ],
+        "om": [
+          "408a562a0099e1a96f21b20ea89623bd6a71181e78eab2b44957906fec35cd6d",
+          1232,
+          87
+        ],
+        "os": [
+          "75d9d8158aafbd316ef5ea3dc2f77b7ced7bfef4eb06c981a1f177bb35518838",
+          1232,
+          79
+        ],
+        "rn": [
+          "408a562a0099e1a96f21b20ea89623bd6a71181e78eab2b44957906fec35cd6d",
+          1232,
+          87
+        ],
+        "ru": [
+          "d165e30d4ac535c7ac19ae6ff0affa61cca0daaf404b40e466fd2305a103a1e7",
+          1232,
+          69
+        ],
+        "rw": [
+          "408a562a0099e1a96f21b20ea89623bd6a71181e78eab2b44957906fec35cd6d",
+          1232,
+          87
+        ],
+        "sel": [
+          "75d9d8158aafbd316ef5ea3dc2f77b7ced7bfef4eb06c981a1f177bb35518838",
+          1232,
+          79
+        ],
+        "sn": [
+          "408a562a0099e1a96f21b20ea89623bd6a71181e78eab2b44957906fec35cd6d",
+          1232,
+          87
+        ],
+        "ss": [
+          "408a562a0099e1a96f21b20ea89623bd6a71181e78eab2b44957906fec35cd6d",
+          1232,
+          87
+        ],
+        "st": [
+          "408a562a0099e1a96f21b20ea89623bd6a71181e78eab2b44957906fec35cd6d",
+          1232,
+          87
+        ],
+        "sw": [
+          "408a562a0099e1a96f21b20ea89623bd6a71181e78eab2b44957906fec35cd6d",
+          1232,
+          87
+        ],
+        "ts": [
+          "408a562a0099e1a96f21b20ea89623bd6a71181e78eab2b44957906fec35cd6d",
+          1232,
+          87
+        ],
+        "uz": [
+          "408a562a0099e1a96f21b20ea89623bd6a71181e78eab2b44957906fec35cd6d",
+          1232,
+          87
+        ],
+        "xh": [
+          "408a562a0099e1a96f21b20ea89623bd6a71181e78eab2b44957906fec35cd6d",
+          1232,
+          87
+        ],
+        "za": [
+          "408a562a0099e1a96f21b20ea89623bd6a71181e78eab2b44957906fec35cd6d",
+          1232,
+          87
+        ],
+        "zu": [
+          "408a562a0099e1a96f21b20ea89623bd6a71181e78eab2b44957906fec35cd6d",
+          1232,
+          87
+        ]
+      },
+      "style": "normal",
+      "weight": 700
+    }
+  ],
+  "package": "amorepacific.arita-dotum",
+  "previewKey": "e1d6985578dc3374c84cadcff6517e24ec043bcc41f2b484a50cbf642d5afd3e",
+  "schema": 1
+}
