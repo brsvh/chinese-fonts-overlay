@@ -94,6 +94,8 @@ let
 
   alimamaPackages = mkVendorPackages "alimama";
 
+  amorepacificPackages = mkVendorPackages "amorepacific";
+
   applePackages = mkVendorPackages "apple";
 
   ayaka14732Packages = mkVendorPackages "ayaka14732";
@@ -193,6 +195,8 @@ let
       tangut-yinchuan
       tangut-yinchuan-inverse
     ];
+
+  bookkPackages = mkVendorPackages "bookk";
 
   buttaiwanBpmfPackages = with buttaiwanPackages; [
     bpmf-genryumin
@@ -317,6 +321,10 @@ let
       or null
     ) == "paid";
 
+  gyeonggiPackages = mkVendorPackages "gyeonggi";
+
+  hankyorehPackages = mkVendorPackages "hankyoreh";
+
   hanwangPackages = mkVendorPackages "hanwang";
 
   harmonyosSansPackages = with huaweiPackages; [
@@ -363,6 +371,8 @@ let
   kingnamPackages = mkVendorPackages "kingnam";
 
   kopusPackages = mkVendorPackages "kopus";
+
+  kpipaPackages = mkVendorPackages "kpipa";
 
   lingdongPackages = mkVendorPackages "lingdong";
 
@@ -543,6 +553,8 @@ let
     retro-pixel-thick
   ];
 
+  ridiPackages = mkVendorPackages "ridi";
+
   slidefontPackages = mkVendorPackages "slidefont";
 
   takushunPackages = mkVendorPackages "takushun";
@@ -569,6 +581,8 @@ let
   wenquanyiPackages = mkVendorPackages "wenquanyi";
 
   xiaomiPackages = mkVendorPackages "xiaomi";
+
+  yoondesignPackages = mkVendorPackages "yoondesign";
 
   zevacodePackages = with chironPackages; [
     zevacode-cascode
@@ -597,9 +611,11 @@ in
   inherit
     alibabaPackages
     alimamaPackages
+    amorepacificPackages
     applePackages
     ayaka14732Packages
     babelstonePackages
+    bookkPackages
     buttaiwanPackages
     chenyuPackages
     chilltypePackages
@@ -613,6 +629,8 @@ in
     fancytypePackages
     fontdasuPackages
     foundertypePackages
+    gyeonggiPackages
+    hankyorehPackages
     hanwangPackages
     huaweiPackages
     huayuanPackages
@@ -624,6 +642,7 @@ in
     justfontPackages
     kingnamPackages
     kopusPackages
+    kpipaPackages
     lib
     lingdongPackages
     lxgwPackages
@@ -633,6 +652,7 @@ in
     naverPackages
     oppoPackages
     projectccsPackages
+    ridiPackages
     slidefontPackages
     takushunPackages
     takwolfPackages
@@ -643,6 +663,7 @@ in
     tsangertypePackages
     wenquanyiPackages
     xiaomiPackages
+    yoondesignPackages
     ;
 
   inherit (microsoftPackages)
@@ -652,6 +673,10 @@ in
   alibaba-fonts = alibabaPackages.combine (_: true);
 
   alimama-fonts = alimamaPackages.combine (_: true);
+
+  amorepacific-fonts =
+    amorepacificPackages.combine
+      (_: true);
 
   apple-fonts = applePackages.combine (_: true);
 
@@ -701,6 +726,8 @@ in
     babelstonePackages.combine'
       "babelstone-tangut-fonts"
       (drv: elem drv babelstoneTangutPackages);
+
+  bookk-fonts = bookkPackages.combine (_: true);
 
   buttaiwan-bpmf-fonts =
     buttaiwanPackages.combine' "buttaiwan-bpmf-fonts"
@@ -813,6 +840,14 @@ in
     takwolfPackages.combine' "fusion-poke-pixel-fonts"
       (drv: elem drv fusionPokePixelPackages);
 
+  gyeonggi-fonts = gyeonggiPackages.combine (
+    _: true
+  );
+
+  hankyoreh-fonts = hankyorehPackages.combine (
+    _: true
+  );
+
   hanwang-fonts = hanwangPackages.combine (_: true);
 
   harmonyos-sans-fonts =
@@ -855,6 +890,8 @@ in
 
   kopus-fonts = kopusPackages.combine (_: true);
 
+  kpipa-fonts = kpipaPackages.combine (_: true);
+
   lingdong-fonts = lingdongPackages.combine (
     _: true
   );
@@ -886,6 +923,8 @@ in
   retro-pixel-fonts =
     takwolfPackages.combine' "retro-pixel-fonts"
       (drv: elem drv retroPixelPackages);
+
+  ridi-fonts = ridiPackages.combine (_: true);
 
   slidefont-fonts = slidefontPackages.combine (
     _: true
@@ -947,6 +986,10 @@ in
   );
 
   xiaomi-fonts = xiaomiPackages.combine (_: true);
+
+  yoondesign-fonts = yoondesignPackages.combine (
+    _: true
+  );
 
   zevacode-fonts =
     chironPackages.combine' "zevacode-fonts"

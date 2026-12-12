@@ -85,6 +85,7 @@
               inherit (pkgs)
                 alibaba-fonts
                 alimama-fonts
+                amorepacific-fonts
                 apple-fonts
                 ayaka14732-fonts
                 babelstone-fonts
@@ -96,6 +97,7 @@
                 babelstone-runic-fonts
                 babelstone-symbols-fonts
                 babelstone-tangut-fonts
+                bookk-fonts
                 buttaiwan-bpmf-fonts
                 buttaiwan-fonts
                 buttaiwan-taigi-fonts
@@ -122,6 +124,8 @@
                 foundertype-paid-fonts
                 fusion-pixel-fonts
                 fusion-poke-pixel-fonts
+                gyeonggi-fonts
+                hankyoreh-fonts
                 hanwang-fonts
                 harmonyos-sans-fonts
                 harmonyos-sans-vf-fonts
@@ -136,6 +140,7 @@
                 kinghwa-oldsong-fonts
                 kingnam-fonts
                 kopus-fonts
+                kpipa-fonts
                 lingdong-fonts
                 lxgw-fonts
                 maoken-fonts
@@ -146,6 +151,7 @@
                 oppo-fonts
                 projectccs-fonts
                 retro-pixel-fonts
+                ridi-fonts
                 slidefont-fonts
                 takushun-fonts
                 takushun-vf-fonts
@@ -160,6 +166,7 @@
                 wenquanyi-fonts
                 windows-fonts
                 xiaomi-fonts
+                yoondesign-fonts
                 zevacode-fonts
                 zevacode-vf-fonts
                 ;
