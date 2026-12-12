@@ -50,6 +50,14 @@
     url = "https://www.yuque.com/alimama_ai-font/vfse9w/msvuh9i9895org09";
   };
 
+  amorepacific-arita-license = {
+    free = false;
+    fullName = "아모레퍼시픽 아리따 글꼴 라이선스";
+    redistributable = false;
+    shortName = "amorepacific-arita-license";
+    url = "https://www.apgroup.com/int/ko/about-us/visual-identity/arita-typeface/arita-typeface.html";
+  };
+
   apple-fonts-license = {
     free = false;
     fullName = "Apple Fonts License Agreement";
@@ -80,6 +88,14 @@
     redistributable = false;
     shortName = "babelstone-tangut-yinchuan-license";
     url = "https://www.babelstone.co.uk/Fonts/Yinchuan.html";
+  };
+
+  bookk-font-license = {
+    free = false;
+    fullName = "부크크 서체 라이선스";
+    redistributable = false;
+    shortName = "bookk-font-license";
+    url = "https://bookk.co.kr/font";
   };
 
   chilltype-bitmap-7px-license = {
@@ -162,6 +178,22 @@
     url = "https://www.foundertype.com/index.php/About/powerPer.html";
   };
 
+  gyeonggi-cheonnyeon-font-license = {
+    free = false;
+    fullName = "경기도 서체(경기천년체) 저작권 안내";
+    redistributable = true;
+    shortName = "gyeonggi-cheonnyeon-font-license";
+    url = "https://www.gg.go.kr/contents/contents.do?ciIdx=679&menuId=2457";
+  };
+
+  hankyoreh-gyeol-font-license = {
+    free = false;
+    fullName = "한겨레결체 사용규칙";
+    redistributable = true;
+    shortName = "hankyoreh-gyeol-font-license";
+    url = "https://company.hani.co.kr/cifont.html";
+  };
+
   harmonyos-sans-fonts-license = {
     free = false;
     fullName = "HarmonyOS Sans Fonts License Agreement";
@@ -232,6 +264,14 @@
     redistributable = false;
     shortName = "kopus-kopub-font-license";
     url = "https://www.kopus.org/wp-content/uploads/2021/04/%EC%84%9C%EC%B2%B4_%EB%9D%BC%EC%9D%B4%EC%84%A0%EC%8A%A4.pdf";
+  };
+
+  kpipa-sunbatang-license = {
+    free = false;
+    fullName = "한국출판문화산업진흥원 순바탕 라이선스";
+    redistributable = false;
+    shortName = "kpipa-sunbatang-license";
+    url = "https://baro.kpipa.or.kr/font/license/";
   };
 
   lxgw-fasmart-gothic-license = {
@@ -328,5 +368,13 @@
     redistributable = true;
     shortName = "tsangertype-freefont-license";
     url = "https://tsanger.cn/%E4%BB%93%E8%80%B3%E5%AD%97%E5%BA%93%E5%85%8D%E8%B4%B9%E5%95%86%E7%94%A8%E5%AD%97%E4%BD%93%E6%8E%88%E6%9D%83%E5%A3%B0%E6%98%8E.pdf";
+  };
+
+  yoondesign-hangeuljaemin-license = {
+    free = false;
+    fullName = "윤디자인 한글재민체 4.0 라이선스";
+    redistributable = false;
+    shortName = "yoondesign-hangeuljaemin-license";
+    url = "https://font.co.kr/collection/sub?family_idx=10658";
   };
 }

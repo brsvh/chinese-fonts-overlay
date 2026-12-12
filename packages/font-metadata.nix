@@ -55,9 +55,11 @@ let
   vendors = {
     alibaba = "Alibaba Design（阿里巴巴）";
     alimama = "Alimama（阿里妈妈）";
+    amorepacific = "AMOREPACIFIC（爱茉莉太平洋）";
     apple = "Apple（苹果）";
     ayaka14732 = "ayaka14732（繁媛字體）";
     babelstone = "BabelStone";
+    bookk = "BOOKK（부크크）";
     buttaiwan = "ZiHi（字嗨）";
     chenyu = "劉韋辰／王立宇（辰宇落雁體）";
     chilltype = "ChillType（寒蝉字型）";
@@ -71,6 +73,8 @@ let
     fancytype = "Fancytype（字言字型 / Luke Liu）";
     fontdasu = "FONTDASU（只野凡字）";
     foundertype = "FounderType（方正字库）";
+    gyeonggi = "Gyeonggi Province（京畿道）";
+    hankyoreh = "Hankyoreh（韩民族日报）";
     hanwang = "H.T.Wang Free Fonts（王漢宗自由字型）";
     huawei = "Huawei（华为）";
     huayuan = "Kevin Wu（桦源黑体）";
@@ -82,6 +86,7 @@ let
     justfont = "justfont";
     kingnam = "荆南字坊（Kingnam Type）";
     kopus = "KOPUS（韩国出版人会议）";
+    kpipa = "KPIPA（韩国出版文化产业振兴院）";
     lingdong = "LingDong Huang（令東）";
     lxgw = "LXGW（落霞孤鹜）";
     maoken = "猫啃网开源字体（Maoken Fonts）";
@@ -90,6 +95,7 @@ let
     naver = "NAVER";
     oppo = "OPPO";
     projectccs = "汉字研究计划（project-ccs）";
+    ridi = "RIDI（리디）";
     slidefont = "演示字体（SlideFont）";
     takushun = "takushun（文津／文渊字体）";
     takwolf = "TakWolf（像素字体工房）";
@@ -100,6 +106,7 @@ let
     tsangertype = "TsangerType（仓耳字库）";
     wenquanyi = "文泉驿项目（WenQuanYi）";
     xiaomi = "Xiaomi（小米）";
+    yoondesign = "YoonDesign（윤디자인）";
   };
 
   stringList =
