@@ -102,6 +102,7 @@
                 buttaiwan-fonts
                 buttaiwan-taigi-fonts
                 buttaiwan-vf-fonts
+                bytedance-fonts
                 chenyu-fonts
                 chill-jinshu-fonts
                 chill-movable-type-fonts
@@ -141,6 +142,7 @@
                 kingnam-fonts
                 kopus-fonts
                 kpipa-fonts
+                line-fonts
                 lingdong-fonts
                 lxgw-fonts
                 maoken-fonts
@@ -167,6 +169,7 @@
                 windows-fonts
                 xiaomi-fonts
                 yoondesign-fonts
+                zcool-fonts
                 zevacode-fonts
                 zevacode-vf-fonts
                 ;

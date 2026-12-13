@@ -229,6 +229,8 @@ let
     lesson-one-vf
   ];
 
+  bytedancePackages = mkVendorPackages "bytedance";
+
   chenyuPackages = mkVendorPackages "chenyu";
 
   chillJinshuPackages = with chilltypePackages; [
@@ -373,6 +375,8 @@ let
   kopusPackages = mkVendorPackages "kopus";
 
   kpipaPackages = mkVendorPackages "kpipa";
+
+  linePackages = mkVendorPackages "line";
 
   lingdongPackages = mkVendorPackages "lingdong";
 
@@ -584,6 +588,8 @@ let
 
   yoondesignPackages = mkVendorPackages "yoondesign";
 
+  zcoolPackages = mkVendorPackages "zcool";
+
   zevacodePackages = with chironPackages; [
     zevacode-cascode
     zevacode-cascode-nf
@@ -617,6 +623,7 @@ in
     babelstonePackages
     bookkPackages
     buttaiwanPackages
+    bytedancePackages
     chenyuPackages
     chilltypePackages
     chironPackages
@@ -644,6 +651,7 @@ in
     kopusPackages
     kpipaPackages
     lib
+    linePackages
     lingdongPackages
     lxgwPackages
     maokenPackages
@@ -664,6 +672,7 @@ in
     wenquanyiPackages
     xiaomiPackages
     yoondesignPackages
+    zcoolPackages
     ;
 
   inherit (microsoftPackages)
@@ -744,6 +753,10 @@ in
   buttaiwan-vf-fonts =
     buttaiwanPackages.combine' "buttaiwan-vf-fonts"
       (drv: elem drv buttaiwanVfPackages);
+
+  bytedance-fonts = bytedancePackages.combine (
+    _: true
+  );
 
   chenyu-fonts = chenyuPackages.combine (_: true);
 
@@ -892,6 +905,8 @@ in
 
   kpipa-fonts = kpipaPackages.combine (_: true);
 
+  line-fonts = linePackages.combine (_: true);
+
   lingdong-fonts = lingdongPackages.combine (
     _: true
   );
@@ -990,6 +1005,8 @@ in
   yoondesign-fonts = yoondesignPackages.combine (
     _: true
   );
+
+  zcool-fonts = zcoolPackages.combine (_: true);
 
   zevacode-fonts =
     chironPackages.combine' "zevacode-fonts"
