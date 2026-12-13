@@ -61,6 +61,7 @@ let
     babelstone = "BabelStone";
     bookk = "BOOKK（부크크）";
     buttaiwan = "ZiHi（字嗨）";
+    bytedance = "ByteDance（字节跳动）";
     chenyu = "劉韋辰／王立宇（辰宇落雁體）";
     chilltype = "ChillType（寒蝉字型）";
     chiron = "Chiron Fonts（昭源字體）";
@@ -87,6 +88,7 @@ let
     kingnam = "荆南字坊（Kingnam Type）";
     kopus = "KOPUS（韩国出版人会议）";
     kpipa = "KPIPA（韩国出版文化产业振兴院）";
+    line = "LINE";
     lingdong = "LingDong Huang（令東）";
     lxgw = "LXGW（落霞孤鹜）";
     maoken = "猫啃网开源字体（Maoken Fonts）";
@@ -107,6 +109,7 @@ let
     wenquanyi = "文泉驿项目（WenQuanYi）";
     xiaomi = "Xiaomi（小米）";
     yoondesign = "YoonDesign（윤디자인）";
+    zcool = "ZCOOL（站酷）";
   };
 
   stringList =
