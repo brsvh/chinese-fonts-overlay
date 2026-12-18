@@ -12,12 +12,7 @@ let
     ;
 
   pname = "yinshui-zhuquefang";
-  version = "0.140";
-
-  boldSrc = fetchurl {
-    hash = "sha256-Z+bGW3guWZ+Zw8ZbaiVOUawPsPQrIqMDdcSbYJe5HRQ=";
-    url = "https://github.com/CTeX-org/yinshui/releases/download/v${version}/YinshuiZhuqueFang-Bold.ttf";
-  };
+  version = "0.150";
 
   licenseSrc = fetchurl {
     hash = "sha256-FtV7qnD381M4xYt2fPUYA7lEOMD0C2N9Dill8A6lUac=";
@@ -25,7 +20,7 @@ let
   };
 
   meta = {
-    description = "Yinshui ZhuqueFang TrueType Chinese fangsong fonts from CTeX-org";
+    description = "Yinshui ZhuqueFang TrueType Chinese fangsong font from CTeX-org";
 
     homepage = [
       "https://github.com/CTeX-org/yinshui"
@@ -34,12 +29,11 @@ let
     license = licenses.ofl;
 
     longDescription = ''
-      Provides Yinshui ZhuqueFang Regular and Bold from CTeX-org, a fallback
-      Chinese fangsong family for ctex-kit derived from Zhuque Fangsong 0.212
-      with permission from TrionesType for typesetting metric adjustments.
-      Raises and slightly enlarges CJK glyphs to align with Yinshui Song,
-      separates the midline ellipsis glyph, and synthesizes the Bold weight
-      by thickening Regular strokes.
+      Provides Yinshui ZhuqueFang Regular from CTeX-org, a fallback Chinese
+      fangsong font for ctex-kit derived from Zhuque Fangsong 0.212 with
+      permission from TrionesType for typesetting metric adjustments. Raises
+      and slightly enlarges CJK glyphs to align with Yinshui Song and
+      separates the midline ellipsis glyph.
     '';
 
     maintainers = with maintainers; [ brsvh ];
@@ -48,7 +42,7 @@ let
   };
 
   regularSrc = fetchurl {
-    hash = "sha256-idSJIi06zHhQOPdOnFtzWpzZUM+QIkRNjHTcubpwjYY=";
+    hash = "sha256-nuh5y2zehyrA4Tk8FNSjRmWOCn/ljBoPu0PpV9Qgi28=";
     url = "https://github.com/CTeX-org/yinshui/releases/download/v${version}/YinshuiZhuqueFang-Regular.ttf";
   };
 in
@@ -66,7 +60,6 @@ stdenvNoCC.mkDerivation {
 
     fontDir=$out/share/fonts/truetype/ctex
     docDir=$out/share/doc/${pname}
-    install -Dm444 ${boldSrc} "$fontDir/YinshuiZhuqueFang-Bold.ttf"
     install -Dm444 ${regularSrc} "$fontDir/YinshuiZhuqueFang-Regular.ttf"
     install -Dm444 ${licenseSrc} "$docDir/OFL.txt"
 
@@ -256,7 +249,7 @@ stdenvNoCC.mkDerivation {
           level = "note";
 
           text = ''
-            当前 v0.140 为面向 CTAN 正式发布前的预发布版（公测版），底本朱雀仿宋 0.212 亦为预发布版。CTeX-org 已于 2026 年 11 月征得璇玑造字同意对中文字形位置与字面大小及居中省略号（U+22EF）作排版调整；Bold 字重由常规体均匀加粗笔画合成，并非独立设计的粗体。
+            底本朱雀仿宋 0.212 仍为上游预发布版。CTeX-org 已于 2026 年 11 月征得璇玑造字同意，仅对中文字形位置与字面大小及居中省略号（U+22EF）作排版调整。
           '';
 
           url = "https://github.com/CTeX-org/yinshui#%E8%AE%B8%E5%8F%AF%E8%AF%81";
