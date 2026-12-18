@@ -12,12 +12,7 @@ let
     ;
 
   pname = "yinshui-wenkai";
-  version = "0.140";
-
-  boldSrc = fetchurl {
-    hash = "sha256-V8XbUajOSdliewOg2LQ5Cn9C8+R6x7J7rX1vy/ndycc=";
-    url = "https://github.com/CTeX-org/yinshui/releases/download/v${version}/YinshuiWenKai-Bold.ttf";
-  };
+  version = "0.150";
 
   licenseSrc = fetchurl {
     hash = "sha256-FtV7qnD381M4xYt2fPUYA7lEOMD0C2N9Dill8A6lUac=";
@@ -25,7 +20,7 @@ let
   };
 
   meta = {
-    description = "Yinshui WenKai TrueType Chinese kai fonts from CTeX-org";
+    description = "Yinshui WenKai TrueType Chinese kai font from CTeX-org";
 
     homepage = [
       "https://github.com/CTeX-org/yinshui"
@@ -34,10 +29,9 @@ let
     license = licenses.ofl;
 
     longDescription = ''
-      Provides Yinshui WenKai Regular and Bold from CTeX-org, a fallback
-      Chinese kai family for ctex-kit derived from LXGW WenKai GB Lite 1.530.
-      Raises and slightly enlarges CJK glyphs to align with Yinshui Song, and
-      synthesizes the Bold weight by thickening Regular strokes.
+      Provides Yinshui WenKai Regular from CTeX-org, a fallback Chinese kai
+      font for ctex-kit derived from LXGW WenKai GB Lite 1.530. Raises and
+      slightly enlarges CJK glyphs to align with Yinshui Song.
     '';
 
     maintainers = with maintainers; [ brsvh ];
@@ -46,7 +40,7 @@ let
   };
 
   regularSrc = fetchurl {
-    hash = "sha256-y1AL6kFBENFcUUHp/hw9inX7t3n2btBTHFqErWADHq0=";
+    hash = "sha256-v/ldYZicDLFhY78JlndDm9mmKFk0mBU6Akk9R9TetoA=";
     url = "https://github.com/CTeX-org/yinshui/releases/download/v${version}/YinshuiWenKai-Regular.ttf";
   };
 in
@@ -64,7 +58,6 @@ stdenvNoCC.mkDerivation {
 
     fontDir=$out/share/fonts/truetype/ctex
     docDir=$out/share/doc/${pname}
-    install -Dm444 ${boldSrc} "$fontDir/YinshuiWenKai-Bold.ttf"
     install -Dm444 ${regularSrc} "$fontDir/YinshuiWenKai-Regular.ttf"
     install -Dm444 ${licenseSrc} "$docDir/OFL.txt"
 
@@ -272,7 +265,7 @@ stdenvNoCC.mkDerivation {
           level = "note";
 
           text = ''
-            当前 v0.140 为面向 CTAN 正式发布前的预发布版（公测版）。本字体基于霞鹜文楷 GB 轻便版 1.530 调整中文字形重心与字面大小；Bold 字重由常规体均匀加粗笔画合成，并非独立设计的粗体。
+            本字体基于霞鹜文楷 GB 轻便版 1.530 调整中文字形重心与字面大小，以配合饮水宋体在 TeX 中混排。
           '';
 
           url = "https://github.com/CTeX-org/yinshui";
