@@ -12,10 +12,10 @@ let
     ;
 
   pname = "yinshui-hei";
-  version = "0.140";
+  version = "0.150";
 
   boldSrc = fetchurl {
-    hash = "sha256-eKp0Rv91dji1/OwTd8JdLAp5aBIS56XNKTIcBPbnFEU=";
+    hash = "sha256-4Q19xAeSTa0N0ecC8zBscJYmuBCj5wtaqoyUUH+aYiY=";
     url = "https://github.com/CTeX-org/yinshui/releases/download/v${version}/YinshuiHei-Bold.ttf";
   };
 
@@ -46,7 +46,7 @@ let
   };
 
   regularSrc = fetchurl {
-    hash = "sha256-v9lbdT6EKwCXvwfCMPUiAhKTc6miNtXQc7f2ri2oL+c=";
+    hash = "sha256-oLdt4D3XKFM4dcuTxP1Yjpm3t7MNlsKjdeZ0ZPGuO7E=";
     url = "https://github.com/CTeX-org/yinshui/releases/download/v${version}/YinshuiHei-Regular.ttf";
   };
 in
@@ -189,7 +189,7 @@ stdenvNoCC.mkDerivation {
           level = "note";
 
           text = ''
-            当前 v0.140 为面向 CTAN 正式发布前的预发布版（公测版）。本字体由思源黑体 2.005 转换而来，转为无 hinting 的 TrueType 轮廓以便 pdfLaTeX 等 TeX 引擎嵌入，并调整了破折号（U+2014）与居中省略号（U+22EF）。
+            本字体由思源黑体 2.005 转换而来，转为无 hinting 的 TrueType 轮廓以便 pdfLaTeX 等 TeX 引擎嵌入，并调整了破折号（U+2014）与居中省略号（U+22EF）。
           '';
 
           url = "https://github.com/CTeX-org/yinshui";
