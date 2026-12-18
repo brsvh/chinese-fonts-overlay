@@ -12,10 +12,10 @@ let
     ;
 
   pname = "yinshui-song";
-  version = "0.140";
+  version = "0.150";
 
   boldSrc = fetchurl {
-    hash = "sha256-MHOtomPtGYE/0jI2MX7ar51h7u8g6CRj4arEWiLmXGw=";
+    hash = "sha256-/0bGCesae4K9uj601yiFNc6q9ROL/zSgFpGi8Pt/k3c=";
     url = "https://github.com/CTeX-org/yinshui/releases/download/v${version}/YinshuiSong-Bold.ttf";
   };
 
@@ -46,7 +46,7 @@ let
   };
 
   regularSrc = fetchurl {
-    hash = "sha256-ywG6unub7lRMczpaCpU7igfIKaf7exlRMwu0tYPrKh8=";
+    hash = "sha256-i+GQRHVcN7ONpQVUDp3vyHRgFAv4eD40sUqzEIvOoKw=";
     url = "https://github.com/CTeX-org/yinshui/releases/download/v${version}/YinshuiSong-Regular.ttf";
   };
 in
@@ -189,7 +189,7 @@ stdenvNoCC.mkDerivation {
           level = "note";
 
           text = ''
-            当前 v0.140 为面向 CTAN 正式发布前的预发布版（公测版）。本字体由思源宋体 2.003 转换而来，转为无 hinting 的 TrueType 轮廓以便 pdfLaTeX 等 TeX 引擎嵌入，并调整了破折号（U+2014）与居中省略号（U+22EF）。
+            本字体由思源宋体 2.003 转换而来，转为无 hinting 的 TrueType 轮廓以便 pdfLaTeX 等 TeX 引擎嵌入，并调整了破折号（U+2014）与居中省略号（U+22EF）。
           '';
 
           url = "https://github.com/CTeX-org/yinshui";
