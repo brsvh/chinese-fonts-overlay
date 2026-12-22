@@ -71,12 +71,14 @@ let
     cubic11 = "Cubic 11 项目（ACh-K）";
     cwtex = "cwTeX Q";
     dingtalk = "DingTalk（钉钉）";
+    douyu = "DouYu（斗鱼）";
     fancytype = "Fancytype（字言字型 / Luke Liu）";
     fontdasu = "FONTDASU（只野凡字）";
     foundertype = "FounderType（方正字库）";
     gyeonggi = "Gyeonggi Province（京畿道）";
     hankyoreh = "Hankyoreh（韩民族日报）";
     hanwang = "H.T.Wang Free Fonts（王漢宗自由字型）";
+    hanyi = "Hanyi Fonts（汉仪字库）";
     huawei = "Huawei（华为）";
     huayuan = "Kevin Wu（桦源黑体）";
     huozicool = "Huozicool（特里活字库）";

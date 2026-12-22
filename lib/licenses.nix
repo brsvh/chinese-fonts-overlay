@@ -130,6 +130,14 @@
     url = "https://event.chosun.com/100/100font.html";
   };
 
+  douyu-font-license = {
+    free = false;
+    fullName = "斗鱼追光体使用规范";
+    redistributable = false;
+    shortName = "douyu-font-license";
+    url = "https://www.douyu.com/topic/douyuZGT";
+  };
+
   fcfl-1-0 = {
     free = false;
     fullName = "Free For Commercial Use Font License 1.0";
@@ -192,6 +200,14 @@
     redistributable = true;
     shortName = "hankyoreh-gyeol-font-license";
     url = "https://company.hani.co.kr/cifont.html";
+  };
+
+  hanyi-xianerti-license = {
+    free = false;
+    fullName = "汉仪字库与北京龙泉寺动漫中心《贤二体》免费商用声明";
+    redistributable = false;
+    shortName = "hanyi-xianerti-license";
+    url = "http://www.hanyi.com.cn/productdetail.php?id=3102";
   };
 
   harmonyos-sans-fonts-license = {
