@@ -116,6 +116,7 @@
                 cubic11-fonts
                 cwtex-fonts
                 dingtalk-fonts
+                douyu-fonts
                 fancytype-fonts
                 fontdasu-fonts
                 foundertype-ctex-fonts
@@ -128,6 +129,7 @@
                 gyeonggi-fonts
                 hankyoreh-fonts
                 hanwang-fonts
+                hanyi-fonts
                 harmonyos-sans-fonts
                 harmonyos-sans-vf-fonts
                 huawei-fonts

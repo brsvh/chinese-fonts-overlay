@@ -283,6 +283,8 @@ let
 
   dingtalkPackages = mkVendorPackages "dingtalk";
 
+  douyuPackages = mkVendorPackages "douyu";
+
   fancytypePackages = mkVendorPackages "fancytype";
 
   fontdasuPackages = mkVendorPackages "fontdasu";
@@ -328,6 +330,8 @@ let
   hankyorehPackages = mkVendorPackages "hankyoreh";
 
   hanwangPackages = mkVendorPackages "hanwang";
+
+  hanyiPackages = mkVendorPackages "hanyi";
 
   harmonyosSansPackages = with huaweiPackages; [
     harmonyos-sans
@@ -633,12 +637,14 @@ in
     cubic11Packages
     cwtexPackages
     dingtalkPackages
+    douyuPackages
     fancytypePackages
     fontdasuPackages
     foundertypePackages
     gyeonggiPackages
     hankyorehPackages
     hanwangPackages
+    hanyiPackages
     huaweiPackages
     huayuanPackages
     huozicoolPackages
@@ -797,6 +803,8 @@ in
     _: true
   );
 
+  douyu-fonts = douyuPackages.combine (_: true);
+
   fancytype-fonts = fancytypePackages.combine (
     _: true
   );
@@ -862,6 +870,8 @@ in
   );
 
   hanwang-fonts = hanwangPackages.combine (_: true);
+
+  hanyi-fonts = hanyiPackages.combine (_: true);
 
   harmonyos-sans-fonts =
     huaweiPackages.combine' "harmonyos-sans-fonts"
